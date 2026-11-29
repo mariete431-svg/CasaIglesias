@@ -12,6 +12,7 @@ import { countVisit } from "@/lib/visitas";
 // El resto de páginas se descargan solo cuando se visitan
 const CvPage = lazy(() => import("@/pages/CvPage"));
 const BuilderPage = lazy(() => import("@/pages/BuilderPage"));
+const PortfolioPage = lazy(() => import("@/pages/PortfolioPage"));
 const AdminPage = lazy(() => import("@/pages/AdminPage"));
 const PrivacyPage = lazy(() => import("@/pages/PrivacyPage"));
 const BriefPage = lazy(() => import("@/pages/BriefPage"));
@@ -66,6 +67,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/cv" element={<CvPage />} />
           <Route path="/crear-cv" element={<BuilderPage />} />
+          <Route path="/crear-portfolio" element={<PortfolioPage />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="/privacidad" element={<PrivacyPage />} />
           <Route path="/cuestionario" element={<BriefPage />} />
