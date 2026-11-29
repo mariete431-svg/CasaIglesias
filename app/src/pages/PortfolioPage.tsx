@@ -21,6 +21,7 @@ const MAX_PROJECTS = 12;
 const STEPS = t.steps.length;
 const NAME_STEP = 1;
 const WORKS_STEP = 4;
+const STYLE_STEP = 6;
 
 type Saved = { data: PortfolioData; logo: string | null; color: string; layout: PortfolioLayout; look?: PortfolioLook; topic?: string; step?: number };
 const emptyData: PortfolioData = { name: "", role: "", bio: "", email: "", phone: "", web: "", location: "", projects: [] };
@@ -103,14 +104,35 @@ export default function PortfolioPage() {
     return () => window.clearTimeout(saveTimer.current);
   }, [data, logo, color, layout, look, topicId, step, loaded]);
 
-  // Al cambiar de paso: el cursor va al primer campo y la vista previa enseña la página que se está rellenando
+  // La vista previa baja (o sube) hasta la hoja que se está rellenando. 0 = portada, 1 = primera hoja de trabajos…
+  const [livePage, setLivePage] = useState(0);
+  const showPage = (index: number) => {
+    setLivePage(index);
+    window.setTimeout(() => {
+      const box = previewBox.current;
+      const all = box?.querySelectorAll<HTMLElement>(".pf-page");
+      const target = all?.[Math.min(index, all.length - 1)];
+      if (box && target && box.scrollHeight > box.clientHeight) box.scrollTop = Math.max(0, target.offsetTop - 36);
+    }, 80);
+  };
+  const pageOf = (i: number) => 1 + Math.floor(i / PER_PAGE[layout]);
+  // Al añadir trabajos nuevos se enseña la hoja del último
+  const prevCount = useRef(-1);
+  useEffect(() => {
+    const n = data.projects.length;
+    if (loaded && prevCount.current >= 0 && n > prevCount.current) showPage(pageOf(n - 1));
+    if (loaded) prevCount.current = n;
+  }, [data.projects.length, loaded]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Al cambiar el diseño, se enseña cómo quedan los trabajos
+  useEffect(() => { if (loaded && step === STYLE_STEP && data.projects.length) showPage(1); }, [layout, look]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Al cambiar de paso: el cursor va al primer campo y la vista previa enseña la hoja que toca
   useEffect(() => {
     if (firstRender.current) { firstRender.current = false; return; }
     const timer = window.setTimeout(() => {
       stepBox.current?.querySelector<HTMLElement>("input:not([type=file]), textarea, h2")?.focus({ preventScroll: true });
-      const box = previewBox.current;
-      const target = box?.querySelectorAll<HTMLElement>(".pf-page")[step === WORKS_STEP && data.projects.length ? 1 : 0];
-      if (box && target && box.scrollHeight > box.clientHeight) box.scrollTo({ top: Math.max(0, target.offsetTop - 36), behavior: reduce ? "auto" : "smooth" });
+      const works = (step === WORKS_STEP || step === STYLE_STEP) && data.projects.length > 0;
+      showPage(works ? 1 : 0);
       // Si la pregunta nueva ha quedado por encima de la pantalla, se sube hasta ella
       const top = stepBox.current?.getBoundingClientRect().top ?? 0;
       if (top < 0) document.getElementById("editor")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
@@ -254,7 +276,8 @@ export default function PortfolioPage() {
           <input type="file" accept="image/*" multiple className="sr-only" onChange={e => { addPhotos(e.target.files); e.target.value = ""; }} />
         </label>}
         <AnimatePresence initial={false}>{data.projects.map((p, i) => <motion.div key={p.id} layout={!reduce} className="pfw-work"
-          initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0, marginTop: 0 }} transition={{ duration: .35 }}>
+          initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0, marginTop: 0 }} transition={{ duration: .35 }}
+          onFocusCapture={() => { if (livePage !== pageOf(i)) showPage(pageOf(i)); }}>
           <div className="pfw-work-row">
             <label className="pfw-thumb" title={p.photo ? t.changePhoto : t.addPhoto}>
               {p.photo ? <img src={p.photo} alt="" /> : <ImagePlus aria-hidden="true" />}
@@ -385,10 +408,11 @@ export default function PortfolioPage() {
           {saveFailed && <p className="form-note form-error" role="status">{t.saveError}</p>}
         </div>
 
-        <div className="builder-preview-wrap" ref={previewBox}>
+        {/* data-lenis-prevent: la rueda del ratón mueve las hojas, no la página entera */}
+        <div className="builder-preview-wrap" ref={previewBox} data-lenis-prevent>
           <span className="eyebrow" style={{ display: "block", marginBottom: 16 }}>{t.preview}</span>
           <div className="pf-pages" data-look={look} aria-label={t.previewLabel} style={{ "--pf-accent": color } as React.CSSProperties}>
-            <article className={`pf-page pf-cover${(step >= 1 && step <= 3) || step === 5 ? " is-live" : ""}`}>
+            <article className={`pf-page pf-cover${livePage === 0 && step >= 1 && step <= 5 ? " is-live" : ""}`}>
               <div className="pf-cover-top">
                 {logo ? <img className="pf-logo" src={logo} alt="" /> : <span />}
                 <span className="pf-kicker">{t.coverLabel}<small>{new Date().getFullYear()}</small></span>
@@ -402,8 +426,8 @@ export default function PortfolioPage() {
               {!!contact.length && <div className="pf-contact">{contact.map(c => <span key={c}>{c}</span>)}</div>}
             </article>
             {pages.length === 0 && <article className={`pf-page pf-empty${step === WORKS_STEP ? " is-live" : ""}`}><p className="placeholder">{t.phProjects}</p></article>}
-            <AnimatePresence initial={false}>{pages.map((group, pi) => <motion.article key={group[0].id} className={`pf-page${step === WORKS_STEP ? " is-live" : ""}`} data-layout={layout}
-              initial={reduce ? false : { opacity: 0, y: 24, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: .45, ease: [.22, 1, .36, 1] }}>
+            <AnimatePresence initial={false}>{pages.map((group, pi) => <motion.article key={group[0].id} className={`pf-page${(step === WORKS_STEP || step === STYLE_STEP) && livePage === pi + 1 ? " is-live" : ""}`} data-layout={layout}
+              initial={reduce ? false : { opacity: 0, y: 24, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: .45, ease: [.22, 1, .36, 1] }}>
               {layout === "minimal" && pi === 0 && <span className="pf-kicker">{t.worksLabel}</span>}
               {group.map((p, k) => {
                 const i = pi * per + k;
