@@ -71,6 +71,7 @@ export function Process() {
    ========================================================= */
 export function CvMagnet() {
   const t = useT().cv;
+  const lang = useLang();
   const local = useLocalize();
   return <section className="cv-magnet section-pad"><div className="section-wrap">
     <div className="cv-magnet-grid">
@@ -80,6 +81,7 @@ export function CvMagnet() {
         <p>{t.text}</p>
         <ul>{t.points.map(x => <li key={x}>{x}</li>)}</ul>
         <Button variant="luxury" size="lg" asChild><Link to={local("/crear-cv")} data-cursor={useT().cursor.create}>{t.cta} <ArrowUpRight /></Link></Button>
+        {lang === "es" && <p className="cv-magnet-more">¿Haces fotos, dibujos, uñas, tatuajes o música? <Link to="/crear-portfolio">Crea tu portfolio gratis</Link> y llévatelo en PDF o en imágenes para Instagram.</p>}
       </div></Reveal>
       <Reveal delay={.1}><Link to={local("/crear-cv")} className="cv-magnet-paper" aria-hidden="true" tabIndex={-1}>
         <span className="cv-magnet-logo" aria-hidden="true">{t.yourLogo}</span>

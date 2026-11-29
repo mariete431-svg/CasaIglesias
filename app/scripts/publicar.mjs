@@ -11,6 +11,7 @@ import { it } from "../src/i18n/it.ts";
 import { de } from "../src/i18n/de.ts";
 import { fr } from "../src/i18n/fr.ts";
 import { he } from "../src/i18n/he.ts";
+import { PF } from "../src/content/portfolio.ts";
 import { BRAND_PRICES, EXTRA_PRICES, PACK_PRICES, PROJECTS, euros } from "../src/content/portada.ts";
 
 const app = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -36,6 +37,7 @@ const pages = {
     description: "Herramienta gratuita para crear tu CV en directo y guardarlo en PDF. Sin registrarte y sin enviar tus datos a ningún sitio.",
     index: true,
   },
+  "crear-portfolio": { title: PF.title, description: PF.description, index: true },
   privacidad: {
     title: "Privacidad y aviso legal — Casa Iglesias",
     description: "Qué datos guarda la web de Mario Iglesias, para qué se usan y cómo pedir que se borren.",
@@ -199,7 +201,8 @@ function homeContent(lang) {
       <section id="crear-cv">
         <p>${escape(t.cv.pill)}</p>${heading("h2", t.cv)}
         <p>${escape(t.cv.text)}</p>${list(t.cv.points.map(escape))}
-        <p><a href="${BASE}${pre}crear-cv/">${escape(t.cv.cta)}</a></p>
+        <p><a href="${BASE}${pre}crear-cv/">${escape(t.cv.cta)}</a></p>${lang === "es" ? `
+        <p><a href="${BASE}crear-portfolio/">Crea tu portfolio gratis</a>: fotos, dibujos, uñas, tatuajes o música, en PDF o en imágenes para Instagram.</p>` : ""}
       </section>
       <section id="preguntas">
         <p>${escape(t.faq.label)}</p>${heading("h2", t.faq)}
@@ -238,7 +241,27 @@ function privacyContent(lang) {
       ${t.legal.map(x => `<p>${fill(x)}</p>`).join("\n      ")}
     </div>`;
 }
-const contentFor = (route, lang) => route === "" ? homeContent(lang) : route === "crear-cv" ? builderContent(lang) : route === "privacidad" ? privacyContent(lang) : undefined;
+function portfolioContent() {
+  return `<div class="seo-fallback is-full">
+      <p>${escape(PF.eyebrow)}</p>
+      <h1>Crea tu portfolio gratis</h1>
+      <p>${escape(PF.subtitle)}</p>
+      <h2>Cómo hacer tu portafolio en ${PF.steps.length} pasos</h2>
+      <ol>${PF.steps.map(x => `<li>${escape(x)}</li>`).join("")}</ol>
+      <h2>Un portfolio para lo que hagas</h2>${list(PF.topics.map(x => `<strong>${escape(x.label)}:</strong> ${escape(x.ideas.join(", "))}`))}
+      <h2>Preguntas frecuentes</h2>
+      ${PF.faq.map(x => `<h3>${escape(x.q)}</h3><p>${escape(x.a)}</p>`).join("\n      ")}
+      <p><a href="${BASE}">Casa Iglesias</a> · <a href="${BASE}crear-cv/">${escape(PF.cvLinkCta)}</a> · ${emailLink}</p>
+    </div>`;
+}
+// Ficha para buscadores: herramienta gratuita + preguntas frecuentes
+const portfolioJson = () => JSON.stringify([
+  { "@context": "https://schema.org", "@type": "WebApplication", name: "Crea tu portfolio gratis", alternateName: "Creador de portafolios gratis", description: PF.description,
+    url: `${SITE}crear-portfolio/`, inLanguage: "es", applicationCategory: "DesignApplication", operatingSystem: "Web",
+    isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" }, creator: { "@id": `${SITE}#estudio` } },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: PF.faq.map(x => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) },
+]);
+const contentFor = (route, lang) => route === "" ? homeContent(lang) : route === "crear-cv" ? builderContent(lang) : route === "crear-portfolio" ? portfolioContent() : route === "privacidad" ? privacyContent(lang) : undefined;
 const template = readFileSync(join(dist, "index.html"), "utf8");
 
 const rssLink = `\n    <link rel="alternate" type="application/rss+xml" title="Blog de Casa Iglesias" href="${SITE}blog/feed.xml" />`;
@@ -305,7 +328,7 @@ const heroPreload = `
 // content: HTML propio para el bloque de buscadores (los artículos llevan su texto completo)
 function pageHtml(route, { title, description, index, jsonLd, content, ogType }, lang = "es") {
   const url = pageUrl(lang, route);
-  const ld = route === "" ? studioJson(lang, description) : route === "crear-cv" ? cvToolJson(lang, title, description) : jsonLd;
+  const ld = route === "" ? studioJson(lang, description) : route === "crear-cv" ? cvToolJson(lang, title, description) : route === "crear-portfolio" ? portfolioJson() : jsonLd;
   let html = template
     .replace('<meta property="og:type" content="website" />', `<meta property="og:type" content="${ogType ?? "website"}" />`)
     .replace(/<title>[^<]*<\/title>/, `<title>${escape(title)}</title>`)

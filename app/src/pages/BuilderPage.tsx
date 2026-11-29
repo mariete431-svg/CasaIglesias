@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/EditorialEffects";
 import { PageHero, SectionHeading, usePageTitle } from "@/components/SiteChrome";
 import { newId, readStored, writeStored } from "@/lib/utils";
-import { useT } from "@/i18n";
+import { useLang, useT } from "@/i18n";
+import { Link } from "react-router-dom";
 import { DEFAULT_STYLE, type CvStyle } from "@/lib/cvStyle";
 
 const PHOTO_KEY = "mi-cv-foto";
@@ -68,6 +69,7 @@ function Choice({ label, value, options, names, onChange }: {
 export default function BuilderPage() {
   const tr = useT();
   const t = tr.builder;
+  const lang = useLang();
   usePageTitle(tr.meta.builder);
   const [cv, setCv] = useState<Draft>(loadDraft);
   const [photo, setPhoto] = useState<string | null>(() => readStored<string | null>(PHOTO_KEY, null));
@@ -250,6 +252,7 @@ export default function BuilderPage() {
             <Button variant="outlineLuxury" size="lg" onClick={printPreview}><Printer /> {t.print}</Button>
             <Button variant="text" size="lg" onClick={reset}><RotateCcw /> {t.reset}</Button>
             <p className="form-note" style={{ flexBasis: "100%" }}>{t.downloadNote}</p>
+            {lang === "es" && <p className="form-note" style={{ flexBasis: "100%" }}>¿Quieres enseñar tus trabajos? <Link to="/crear-portfolio">Crea tu portfolio gratis</Link></p>}
           </div>
         </div>
 

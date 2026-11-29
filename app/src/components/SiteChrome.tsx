@@ -82,6 +82,7 @@ function NavItem({ to, className, onClick, children }: { to: string; className?:
 
 export function SiteHeader() {
   const t = useT().chrome;
+  const lang = useLang();
   const navigation = useNavigation();
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
@@ -127,6 +128,7 @@ export function SiteHeader() {
       <motion.div className="mobile-menu-main" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .05, duration: .45 }}>
         <NavItem to="/#reservar" className="mobile-cta mobile-cta-dark" onClick={() => setMenuOpen(false)}><small>{t.menuBookSmall}</small>{t.menuBook}<ArrowUpRight /></NavItem>
         <NavItem to="/crear-cv" className="mobile-cta" onClick={() => setMenuOpen(false)}><small>{t.menuCvSmall}</small>{t.menuCv}<ArrowUpRight /></NavItem>
+        {lang === "es" && <NavItem to="/crear-portfolio" className="mobile-cta" onClick={() => setMenuOpen(false)}><small>HERRAMIENTA GRATIS</small>Crea tu portfolio<ArrowUpRight /></NavItem>}
       </motion.div>
       {navigation.map((item, i) => <motion.div key={item.label} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .12 + i * .05, duration: .45 }}><NavItem to={item.to} onClick={() => setMenuOpen(false)}><span>0{i + 1}</span>{item.label}<ArrowUpRight /></NavItem></motion.div>)}
       <LanguageSwitcher compact />
@@ -137,10 +139,12 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   const t = useT().chrome;
+  const lang = useLang();
   const local = useLocalize();
   return <footer className="footer"><div className="section-wrap">
     <span className="footer-brand"><BrandSeal size={26} />{t.footer}</span>
     <nav aria-label={t.legalNav}>
+      {lang === "es" && <Link to="/crear-portfolio">Crear portfolio gratis</Link>}
       <Link to="/blog">{t.nav.blog}</Link>
       <Link to={local("/privacidad")}>{t.privacy}</Link>
     </nav>
