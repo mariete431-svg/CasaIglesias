@@ -478,3 +478,40 @@ body { background: #F3ECDF; color: #2A1519; }
 #pagina .bg-primary.border-primary { background: #5E1624; color: #FBF6EE; border-color: #5E1624; border-radius: 999px; }
 #pagina .bg-primary.border-primary:hover { background: #3A0D16; }
 #pagina .border-border.bg-background { border-radius: 999px; }
+
+/* =====================================================================
+   ARREGLOS DE LA AUDITORÍA (7/12/2026)
+   ===================================================================== */
+/* Contraste: los textos suaves se leen bien sobre el marfil */
+#pagina, .site-header, .mobile-menu, .skip-link { --ci-faint: #2A1519a6; }
+.ci-paper small { color: #6d5a56; }
+.ci-paper-badge { background: #F7E49A; color: #2A1519; }
+.form-row input::placeholder, .form-row textarea::placeholder, .lux-input::placeholder,
+.pfw-big::placeholder, .pfw-work-title::placeholder { color: #2A1519a0; opacity: 1; }
+.pf-page .placeholder, .cv-paper .placeholder { opacity: 1; }
+/* Letra pequeña: nada por debajo de 11–12 px */
+.ci-home .eyebrow, .ci-facts dt, .ci-footer-cols h2 { font-size: 12px; }
+.ci-pill, .ci-plan-tag { font-size: 11.5px; }
+.ci-process-dot { font-size: 11px; }
+.mobile-menu .mobile-cta small { font-size: 11px; }
+/* Enlaces fáciles de tocar con el dedo (mínimo 32 px de alto) */
+.ci-footer-cols nav { gap: 2px; }
+.ci-footer-cols nav > a, .ci-footer-cols nav > span, .ci-footer-legal a { display: inline-flex; align-items: center; min-height: 32px; }
+/* Pantallas muy estrechas (320–380 px): la cabecera, Instagram y el correo caben */
+.ci-insta-profile { min-width: 0; }
+.ci-insta-profile > span { min-width: 0; }
+.ci-insta-profile strong { font-size: clamp(20px, 6vw, 30px); overflow-wrap: anywhere; }
+@media (max-width: 560px) { .ci-mail { font-size: clamp(20px, 6.2vw, 54px); gap: 8px; } .ci-mail svg { width: 20px; height: 20px; } }
+@media (max-width: 380px) {
+  .header-inner { gap: 6px; }
+  .brand-logo { gap: 7px; }
+  .brand-name { font-size: 11px; letter-spacing: .12em; }
+  .header-book { padding: 0 12px; font-size: 12px; }
+  .ci-insta-profile svg { width: 44px; height: 44px; flex: none; }
+}
+/* Más zona para tocar: «Ver web», «Desliza» y el menú de arriba */
+.ci-card > footer a, .ci-hero-bottom a { display: inline-flex; align-items: center; min-height: 32px; }
+.desktop-nav .nav-link { padding-block: 8px; }
+/* Rótulos pequeños de las páginas interiores, un poco más grandes */
+#pagina .eyebrow, #pagina .hero-eyebrow time { font-size: 11.5px; }
+.ci-footer-giant::before { content: attr(data-text); }

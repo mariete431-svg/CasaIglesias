@@ -409,7 +409,7 @@ export default function PortfolioPage() {
         </div>
 
         {/* data-lenis-prevent: la rueda del ratón mueve las hojas, no la página entera */}
-        <div className="builder-preview-wrap" ref={previewBox} data-lenis-prevent>
+        <div className="builder-preview-wrap" ref={previewBox} data-lenis-prevent tabIndex={0} role="region" aria-label={t.preview}>
           <span className="eyebrow" style={{ display: "block", marginBottom: 16 }}>{t.preview}</span>
           <div className="pf-pages" data-look={look} aria-label={t.previewLabel} style={{ "--pf-accent": color } as React.CSSProperties}>
             <article className={`pf-page pf-cover${livePage === 0 && step >= 1 && step <= 5 ? " is-live" : ""}`}>

@@ -12,7 +12,6 @@ function useNavigation() {
     { label: t.projects, to: "/#proyectos" },
     { label: t.prices, to: "/#precios" },
     { label: t.studio, to: "/#estudio" },
-    { label: t.reviews, to: "/#opiniones" },
     { label: t.blog, to: "/blog" },
     { label: t.contact, to: "/#contacto" },
   ];
@@ -47,7 +46,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
     {LANGS.map(l => <button key={l} type="button" lang={l} aria-pressed={l === lang} onClick={() => go(l)}>{LANG_NAMES[l]}</button>)}
   </div>;
   return <div className="lang-switch" ref={box}>
-    <button type="button" className="lang-button" aria-haspopup="true" aria-expanded={open} aria-label={`${t.chrome.language}: ${LANG_NAMES[lang]}`} onClick={() => setOpen(v => !v)}><Globe size={15} strokeWidth={1.5} /> {lang.toUpperCase()}</button>
+    <button type="button" className="lang-button" aria-haspopup="true" aria-expanded={open} aria-label={`${lang.toUpperCase()} · ${t.chrome.language}: ${LANG_NAMES[lang]}`} onClick={() => setOpen(v => !v)}><Globe size={15} strokeWidth={1.5} /> {lang.toUpperCase()}</button>
     {open && <ul className="lang-menu" role="menu">{LANGS.map(l => <li key={l} role="none"><button type="button" role="menuitemradio" aria-checked={l === lang} lang={l} onClick={() => go(l)}><span>{l.toUpperCase()}</span>{LANG_NAMES[l]}</button></li>)}</ul>}
   </div>;
 }
@@ -63,7 +62,7 @@ export function BrandSeal({ size = 34 }: { size?: number }) {
 
 /** Logo horizontal de la cabecera: sello + nombre del estudio. */
 export function BrandLogo() {
-  return <span className="brand-logo" aria-label={useT().chrome.brandLabel}><BrandSeal /><span className="brand-name" aria-hidden="true">Casa Iglesias</span></span>;
+  return <span className="brand-logo" role="img" aria-label={useT().chrome.brandLabel}><BrandSeal /><span className="brand-name" aria-hidden="true">Casa Iglesias</span></span>;
 }
 
 /** En la portada los enlaces de sección son anclas normales; en el resto, llevan a la portada. */
@@ -154,7 +153,6 @@ export function SiteFooter() {
         <NavItem to="/#proyectos">{nav.projects}</NavItem>
         <NavItem to="/#precios">{nav.prices}</NavItem>
         <NavItem to="/#estudio">{nav.studio}</NavItem>
-        <NavItem to="/#opiniones">{nav.reviews}</NavItem>
         <Link to="/blog">{nav.blog}</Link>
       </nav>
       <nav aria-label={t.footerFree}><h2>{t.footerFree}</h2>
@@ -171,7 +169,8 @@ export function SiteFooter() {
       <div><h2>{t.language}</h2><LanguageSwitcher compact /></div>
     </div>
     <div className="ci-footer-legal"><span>{t.footer}</span><nav aria-label={t.legalNav}><Link to={local("/privacidad")}>{t.privacy}</Link></nav></div>
-    <p className="ci-footer-giant" aria-hidden="true">Casa <em>Iglesias</em></p>
+    {/* Nombre gigante de adorno: va en CSS (data-text) para que no cuente como texto */}
+    <p className="ci-footer-giant" aria-hidden="true" data-text="Casa Iglesias" />
   </div></footer>;
 }
 

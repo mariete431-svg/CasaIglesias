@@ -4,7 +4,6 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Plus } from "lucide-
 import { EditorialMarquee, Entrance, introPending, Reveal, Stamp, useMotionPreference } from "@/components/EditorialEffects";
 import { Contact, CvMagnet, Faq, InstagramFeed, Newsletter, Process, SectionHead, sectionLabel } from "@/components/HomeSections";
 import { BrandSeal, usePageTitle } from "@/components/SiteChrome";
-import { Testimonials } from "@/components/Testimonials";
 import { asset, loadSupabase } from "@/lib/asset";
 import { capitalize, dayKey } from "@/lib/appointments";
 import { LOCALES, useLang, useLocalize, useT } from "@/i18n";
@@ -50,14 +49,21 @@ function Hero({ ready }: { ready: boolean }) {
     return () => window.clearInterval(id);
   }, [reduced, paused, ready]);
   const current = SHOTS[active]!;
+  // Solo se descargan la captura que se ve y la siguiente (no las cuatro a la vez)
+  const [loaded, setLoaded] = useState<Set<number>>(() => new Set([0]));
+  useEffect(() => {
+    if (!ready) return;
+    setLoaded(prev => prev.has(active) && prev.has((active + 1) % SHOTS.length) ? prev : new Set([...prev, active, (active + 1) % SHOTS.length]));
+  }, [active, ready]);
   const show = ready ? { opacity: 1, y: 0 } : undefined;
   const enter = (delay: number) => ({ initial: { opacity: 0, y: 18 }, animate: show, transition: { delay, duration: .8, ease: EASE } });
 
   return <section className="ci-hero" aria-labelledby="hero-title"><div className="ci-wrap ci-hero-grid">
     <div className="ci-hero-text">
       <motion.p className="eyebrow ci-hero-eyebrow" {...enter(.1)}><span>{t.hero.eyebrow}</span> <span className="ci-pill"><i aria-hidden="true" />{t.hero.available}</span></motion.p>
-      <motion.h1 id="hero-title" {...enter(.2)}><Emphasize text={t.hero.seoTitle} /></motion.h1>
-      <motion.p className="ci-lead" {...enter(.35)}><strong>{t.hero.subtitle1}</strong> {t.hero.subtitle2}</motion.p>
+      {/* El titular sale ya visible (sin animación): es lo primero que se pinta en el móvil */}
+      <h1 id="hero-title"><Emphasize text={t.hero.seoTitle} /></h1>
+      <p className="ci-lead"><strong>{t.hero.subtitle1}</strong> {t.hero.subtitle2}</p>
       <motion.div className="ci-actions" {...enter(.5)}>
         <a className="ci-btn is-yellow" href="#reservar" data-cursor={t.cursor.book}>{t.hero.book} <ArrowUpRight /></a>
         <a className="ci-btn is-line" href="#proyectos">{t.hero.projects} <ArrowUpRight /></a>
@@ -68,11 +74,12 @@ function Hero({ ready }: { ready: boolean }) {
     <motion.div className="ci-showcase" initial={{ opacity: 0, y: 30 }} animate={show} transition={{ delay: .3, duration: 1.1, ease: EASE }}
       onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
       <div className="ci-device ci-laptop" aria-hidden="true"><span className="ci-device-bar"><i /><i /><i /></span>
-        <div className="ci-screen">{SHOTS.map((p, i) => <img key={p.key} className={i === active ? "is-on" : ""} src={asset(`proyectos/${p.shot}.webp`)} alt="" width={1200} height={750}
-          {...(i === 0 ? { fetchPriority: "high" as const } : { loading: "lazy" as const })} decoding="async" />)}</div>
+        <div className="ci-screen">{SHOTS.map((p, i) => loaded.has(i) && <img key={p.key} className={i === active ? "is-on" : ""} src={asset(`proyectos/${p.shot}.webp`)}
+          srcSet={`${asset(`proyectos/${p.shot}-640.webp`)} 640w, ${asset(`proyectos/${p.shot}.webp`)} 1200w`} sizes="(max-width: 1000px) 88vw, 46vw" alt="" width={1200} height={750}
+          {...(i === 0 ? { fetchPriority: "high" as const } : {})} decoding="async" />)}</div>
       </div>
       <div className="ci-device ci-phone" aria-hidden="true">
-        <div className="ci-screen">{SHOTS.map((p, i) => <img key={p.key} className={i === active ? "is-on" : ""} src={asset(`proyectos/${p.shot}-movil.webp`)} alt="" width={360} height={720} loading={i === 0 ? undefined : "lazy"} decoding="async" />)}</div>
+        <div className="ci-screen">{SHOTS.map((p, i) => loaded.has(i) && <img key={p.key} className={i === active ? "is-on" : ""} src={asset(`proyectos/${p.shot}-movil.webp`)} alt="" width={360} height={720} decoding="async" />)}</div>
       </div>
       <div className="ci-showcase-caption">
         <a href="#proyectos"><strong>{current.name}</strong><span>{kindLabel(current.kinds)}</span></a>
@@ -198,19 +205,19 @@ function Projects({ label }: { label: string }) {
         const description = t.items[project.key];
         const external = project.to.startsWith("http");
         const linkProps = external ? { href: project.to, target: "_blank", rel: "noopener noreferrer" } : { href: project.to };
-        return <motion.article key={project.key} role="listitem" className={`ci-card ${project.shot ? "" : "is-own"}`} layout
+        return <motion.div key={project.key} role="listitem" className={`ci-card ${project.shot ? "" : "is-own"}`} layout
           initial={{ opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .97 }} transition={{ duration: .4, ease: EASE }}>
           {project.shot ? <>
             <header><h3>{project.name}</h3><span>{kindLabel(project.kinds)}</span></header>
             <a className="ci-stage" {...linkProps} tabIndex={-1} aria-hidden="true">
-              <span className="ci-device ci-laptop"><span className="ci-device-bar"><i /><i /><i /></span><img src={asset(`proyectos/${project.shot}.webp`)} alt="" width={1200} height={750} loading="lazy" decoding="async" /></span>
+              <span className="ci-device ci-laptop"><span className="ci-device-bar"><i /><i /><i /></span><img src={asset(`proyectos/${project.shot}.webp`)} srcSet={`${asset(`proyectos/${project.shot}-640.webp`)} 640w, ${asset(`proyectos/${project.shot}.webp`)} 1200w`} sizes="(max-width: 1000px) 90vw, 560px" alt="" width={1200} height={750} loading="lazy" decoding="async" /></span>
               <span className="ci-device ci-phone"><img src={asset(`proyectos/${project.shot}-movil.webp`)} alt="" width={360} height={720} loading="lazy" decoding="async" /></span>
             </a>
             <footer><p>{description}</p><a {...linkProps} aria-label={`${project.name}: ${t.visit}${external ? ` (${t.newTab})` : ""}`}>{t.visit} <ArrowUpRight /></a></footer>
           </> : <a className="ci-own" href={project.to.startsWith("#") ? project.to : local(project.to)}>
             <BrandSeal size={84} /><h3>Casa <em>Iglesias</em></h3><p>{description}</p>
           </a>}
-        </motion.article>;
+        </motion.div>;
       })}</AnimatePresence>
     </div>
   </section>;
@@ -285,11 +292,10 @@ export default function Home() {
       <EditorialMarquee />
       <Studio label={sectionLabel(t.studio.label, 5)} />
       <CvMagnet />
-      <Testimonials label={sectionLabel(t.reviews.label, 6)} />
-      <Faq label={sectionLabel(t.faq.label, 7)} />
+      <Faq label={sectionLabel(t.faq.label, 6)} />
       <InstagramFeed />
       <Newsletter />
-      <Contact label={sectionLabel(t.contact.label, 8)} />
+      <Contact label={sectionLabel(t.contact.label, 7)} />
     </main>
   </>;
 }
