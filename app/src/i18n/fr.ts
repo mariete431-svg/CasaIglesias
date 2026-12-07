@@ -22,6 +22,8 @@ export const fr: Dict = {
     scrollHint: "Faites défiler pour découvrir",
     language: "Langue",
     blogOnlySpanish: "(en espagnol)",
+    footerCta: "On commence", footerCtaEm: "votre site ?",
+    footerStudio: "Studio", footerFree: "Gratuit", footerContact: "Contact",
   },
   cursor: { book: "Réserver", see: "Voir", open: "Ouvrir", close: "Fermer", write: "Écrire", create: "Créer" },
   effects: {
@@ -39,6 +41,7 @@ export const fr: Dict = {
     subtitle2: "Le souci du détail, la discrétion et le travail bien fait.",
     book: "Réserver un appel", prices: "Voir les tarifs",
     bottomLeft: "CASA IGLESIAS · PAR MARIO IGLESIAS",
+    projects: "Voir les projets",
   },
   start: {
     label: "01 / COMMENCER ICI",
@@ -102,6 +105,7 @@ export const fr: Dict = {
     intro: "Des projets menés de A à Z : design, marque et site web.",
     filter: "Filtrer les projets par type",
     newTab: "s'ouvre dans un nouvel onglet",
+    prev: "Projet précédent", next: "Projet suivant", visit: "Voir le site", gallery: "Projets de Casa Iglesias",
     items: {
       brizna: "Mon premier client : site avec vidéo, savon sur mesure, rendez-vous et avis, et l'identité de marque d'une boutique de savons artisanaux.",
       obra: "Site pour une entreprise de rénovation, avec simulateur de devis et avant/après (projet d'entraînement).",

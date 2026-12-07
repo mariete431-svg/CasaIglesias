@@ -9,11 +9,11 @@ import { LANGS, LANG_NAMES, type Lang, loadLang, localize, stripLang, useLang, u
 function useNavigation() {
   const t = useT().chrome.nav;
   return [
+    { label: t.projects, to: "/#proyectos" },
     { label: t.prices, to: "/#precios" },
     { label: t.studio, to: "/#estudio" },
-    { label: t.projects, to: "/#proyectos" },
-    { label: t.blog, to: "/blog" },
     { label: t.reviews, to: "/#opiniones" },
+    { label: t.blog, to: "/blog" },
     { label: t.contact, to: "/#contacto" },
   ];
 }
@@ -139,15 +139,39 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   const t = useT().chrome;
+  const nav = t.nav;
+  const tr = useT();
   const lang = useLang();
   const local = useLocalize();
-  return <footer className="footer"><div className="section-wrap">
-    <span className="footer-brand"><BrandSeal size={26} />{t.footer}</span>
-    <nav aria-label={t.legalNav}>
-      {lang === "es" && <Link to="/crear-portfolio">Crear portfolio gratis</Link>}
-      <Link to="/blog">{t.nav.blog}</Link>
-      <Link to={local("/privacidad")}>{t.privacy}</Link>
-    </nav>
+  return <footer className="ci-footer"><div className="ci-wrap">
+    <div className="ci-footer-cta">
+      <p className="ci-footer-title">{t.footerCta} <em>{t.footerCtaEm}</em></p>
+      <NavItem to="/#reservar" className="ci-btn is-yellow">{t.menuBook} <ArrowUpRight size={16} strokeWidth={1.6} /></NavItem>
+    </div>
+    <div className="ci-footer-cols">
+      <div className="ci-footer-brand"><BrandLogo /><p>{tr.hero.subtitle1}</p></div>
+      <nav aria-label={t.footerStudio}><h2>{t.footerStudio}</h2>
+        <NavItem to="/#proyectos">{nav.projects}</NavItem>
+        <NavItem to="/#precios">{nav.prices}</NavItem>
+        <NavItem to="/#estudio">{nav.studio}</NavItem>
+        <NavItem to="/#opiniones">{nav.reviews}</NavItem>
+        <Link to="/blog">{nav.blog}</Link>
+      </nav>
+      <nav aria-label={t.footerFree}><h2>{t.footerFree}</h2>
+        <Link to={local("/crear-cv")}>{t.menuCv}</Link>
+        {lang === "es" && <Link to="/crear-portfolio">Crea tu portfolio</Link>}
+        <Link to={local("/cuestionario")}>{tr.contact.brief.replace(/^.*\?\s*/, "")}</Link>
+      </nav>
+      <nav aria-label={t.footerContact}><h2>{t.footerContact}</h2>
+        <a href="mailto:hola@casaiglesias.es">hola@casaiglesias.es</a>
+        <a href="https://wa.me/34691886942" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://www.instagram.com/casaiglesias.studio/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <span>Santa Cruz de Tenerife</span>
+      </nav>
+      <div><h2>{t.language}</h2><LanguageSwitcher compact /></div>
+    </div>
+    <div className="ci-footer-legal"><span>{t.footer}</span><nav aria-label={t.legalNav}><Link to={local("/privacidad")}>{t.privacy}</Link></nav></div>
+    <p className="ci-footer-giant" aria-hidden="true">Casa <em>Iglesias</em></p>
   </div></footer>;
 }
 

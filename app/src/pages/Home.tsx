@@ -1,17 +1,14 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, CalendarDays, Plus } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { AnimatePresence } from "framer-motion";
-import { EditorialMarquee, Entrance, HeroDepth, introPending, Magnetic, ProfileParallax, ProjectPreview, Reveal, Stamp, Tilt, TypeTitle } from "@/components/EditorialEffects";
-import { Contact, CvMagnet, Faq, HeroBackdrop, InstagramFeed, Newsletter, Process } from "@/components/HomeSections";
-import { usePageTitle } from "@/components/SiteChrome";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Plus } from "lucide-react";
+import { EditorialMarquee, Entrance, introPending, Reveal, Stamp, useMotionPreference } from "@/components/EditorialEffects";
+import { Contact, CvMagnet, Faq, InstagramFeed, Newsletter, Process, SectionHead, sectionLabel } from "@/components/HomeSections";
+import { BrandSeal, usePageTitle } from "@/components/SiteChrome";
 import { Testimonials } from "@/components/Testimonials";
 import { asset, loadSupabase } from "@/lib/asset";
 import { capitalize, dayKey } from "@/lib/appointments";
 import { LOCALES, useLang, useLocalize, useT } from "@/i18n";
-import { BRAND_PLANS, BRAND_PRICES, EXTRA_PRICES, PACK_PRICES, PROJECTS as projects, WEB_PLANS, euros, type Kind, type PlanId } from "@/content/portada";
+import { BRAND_PLANS, BRAND_PRICES, EXTRA_PRICES, PACK_PRICES, PROJECTS, WEB_PLANS, euros, type Kind, type PlanId } from "@/content/portada";
 import { QuoteWizard, type QuotePlan } from "@/components/QuoteWizard";
 
 // El calendario de reservas solo se descarga al abrir su desplegable
@@ -19,66 +16,81 @@ const Booking = lazy(() => import("@/components/Booking").then(m => ({ default: 
 
 export const CV_PDF = asset("cv-mario-iglesias.pdf");
 
-// Tipos para los filtros: así cada cliente encuentra rápido lo que necesita
-const KIND_FILTERS = [["todo", "all"], ["web", "web"], ["reservas", "bookings"], ["marca", "brand"]] as const;
+const SHOTS = PROJECTS.filter(p => p.shot);
+const EASE = [.22, 1, .36, 1] as const;
 
-function KindFilter({ value, onChange, label }: { value: string; onChange: (v: "todo" | Kind) => void; label: string }) {
-  const t = useT().kinds;
-  return <div className="filter-row kind-filter" role="group" aria-label={label}>
-    {KIND_FILTERS.map(([id, key]) => <button key={id} type="button" className="chip" aria-pressed={value === id} onClick={() => onChange(id)}>{t[key]}</button>)}
-  </div>;
+/** Pone en cursiva amarilla la palabra «web» del titular (en hebreo no hay, y se queda tal cual). */
+function Emphasize({ text }: { text: string }) {
+  const parts = text.split(/(\S*web\S*)/i);
+  return <>{parts.map((part, i) => i % 2 ? <em key={i}>{part}</em> : part)}</>;
 }
 
-/* ---------- Servicios y precios de Casa Iglesias ---------- */
+/** Etiquetas de cada proyecto: «Webs · Marca». */
+function useKindLabel() {
+  const k = useT().kinds;
+  const names: Record<Kind, string> = { web: k.web, reservas: k.bookings, marca: k.brand };
+  return (kinds: Kind[]) => kinds.map(x => names[x]).join(" · ");
+}
 
-type Pack = { id: PlanId; name: string; price: number; time: string; tag?: string; items: string[] };
-function PriceCard({ pack, delay, onQuote }: { pack: Pack; delay: number; onQuote: (plan: QuotePlan) => void }) {
+/* =========================================================
+   Inicio: titular a la izquierda y, a la derecha, las webs
+   reales de los proyectos en un ordenador y un móvil que van
+   cambiando solos (se paran al pasar el ratón, al elegir una
+   con los puntos o con «reducir movimiento»).
+   ========================================================= */
+function Hero({ ready }: { ready: boolean }) {
   const t = useT();
-  return <Reveal delay={delay}><article className={`price-card ${pack.tag ? "is-featured" : ""}`}>
-    {pack.tag && <span className="price-tag">{pack.tag}</span>}
-    <span className="eyebrow">{pack.name.toUpperCase()}</span>
-    <p className="price-amount">{euros(pack.price)}<small> {t.pricing.tax}</small></p>
-    <p className="price-time">{t.pricing.delivery} {pack.time}</p>
-    <ul>{pack.items.map(item => <li key={item}>{item}</li>)}</ul>
-    <Button type="button" variant={pack.tag ? "luxury" : "outlineLuxury"} size="lg" data-cursor={t.cursor.open} onClick={() => onQuote({ id: pack.id, name: pack.name, price: pack.price })}>{t.pricing.quote} <ArrowUpRight /></Button>
-  </article></Reveal>;
+  const reduced = useMotionPreference();
+  const kindLabel = useKindLabel();
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (reduced || paused || !ready) return;
+    const id = window.setInterval(() => setActive(i => (i + 1) % SHOTS.length), 3600);
+    return () => window.clearInterval(id);
+  }, [reduced, paused, ready]);
+  const current = SHOTS[active]!;
+  const show = ready ? { opacity: 1, y: 0 } : undefined;
+  const enter = (delay: number) => ({ initial: { opacity: 0, y: 18 }, animate: show, transition: { delay, duration: .8, ease: EASE } });
+
+  return <section className="ci-hero" aria-labelledby="hero-title"><div className="ci-wrap ci-hero-grid">
+    <div className="ci-hero-text">
+      <motion.p className="eyebrow ci-hero-eyebrow" {...enter(.1)}><span>{t.hero.eyebrow}</span> <span className="ci-pill"><i aria-hidden="true" />{t.hero.available}</span></motion.p>
+      <motion.h1 id="hero-title" {...enter(.2)}><Emphasize text={t.hero.seoTitle} /></motion.h1>
+      <motion.p className="ci-lead" {...enter(.35)}><strong>{t.hero.subtitle1}</strong> {t.hero.subtitle2}</motion.p>
+      <motion.div className="ci-actions" {...enter(.5)}>
+        <a className="ci-btn is-yellow" href="#reservar" data-cursor={t.cursor.book}>{t.hero.book} <ArrowUpRight /></a>
+        <a className="ci-btn is-line" href="#proyectos">{t.hero.projects} <ArrowUpRight /></a>
+      </motion.div>
+      <motion.p className="ci-signature" {...enter(.65)}><BrandSeal size={34} /><span>{t.hero.bottomLeft}</span></motion.p>
+    </div>
+
+    <motion.div className="ci-showcase" initial={{ opacity: 0, y: 30 }} animate={show} transition={{ delay: .3, duration: 1.1, ease: EASE }}
+      onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+      <div className="ci-device ci-laptop" aria-hidden="true"><span className="ci-device-bar"><i /><i /><i /></span>
+        <div className="ci-screen">{SHOTS.map((p, i) => <img key={p.key} className={i === active ? "is-on" : ""} src={asset(`proyectos/${p.shot}.webp`)} alt="" width={1200} height={750}
+          {...(i === 0 ? { fetchPriority: "high" as const } : { loading: "lazy" as const })} decoding="async" />)}</div>
+      </div>
+      <div className="ci-device ci-phone" aria-hidden="true">
+        <div className="ci-screen">{SHOTS.map((p, i) => <img key={p.key} className={i === active ? "is-on" : ""} src={asset(`proyectos/${p.shot}-movil.webp`)} alt="" width={360} height={720} loading={i === 0 ? undefined : "lazy"} decoding="async" />)}</div>
+      </div>
+      <div className="ci-showcase-caption">
+        <a href="#proyectos"><strong>{current.name}</strong><span>{kindLabel(current.kinds)}</span></a>
+        <div className="ci-dots" role="group" aria-label={t.projects.gallery}>{SHOTS.map((p, i) =>
+          <button key={p.key} type="button" aria-label={p.name} aria-pressed={i === active} onClick={() => { setActive(i); setPaused(true); }} />)}</div>
+      </div>
+      <div className="ci-hero-stamp"><Stamp show={ready} /></div>
+    </motion.div>
+  </div>
+    <div className="ci-hero-bottom"><div className="ci-wrap"><span>{t.hero.bottomLeft}</span><a href="#reservar">{t.chrome.scrollHint.toUpperCase()} ↓</a></div></div>
+  </section>;
 }
 
-function Pricing() {
-  const t = useT().pricing;
-  const packages = PACK_PRICES.map((p, i) => ({ ...p, id: WEB_PLANS[i]!, ...t.packages[i]! }));
-  const brandPackages = BRAND_PRICES.map((price, i) => ({ price, id: BRAND_PLANS[i]!, ...t.brandPackages[i]! }));
-  const [quote, setQuote] = useState<QuotePlan | null>(null);
-  const [kind, setKind] = useState<"todo" | Kind>("todo");
-  const webs = packages.filter(p => kind === "todo" || p.kind === kind);
-  const showBrand = kind === "todo" || kind === "marca";
-  return <section id="precios" className="pricing-section section-pad"><div className="section-wrap">
-    <Reveal><div className="section-heading"><span className="eyebrow">{t.label}</span><span className="section-rule" /></div>
-      <div className="intro-row"><h2>{t.title1}<br /><em>{t.titleEm}</em></h2><p>{t.intro}</p></div>
-      <KindFilter value={kind} onChange={setKind} label={t.filter} /></Reveal>
-    <AnimatePresence mode="popLayout" initial={false}>
-      {webs.length > 0 && <motion.div key={`webs-${kind}`} className="pricing-grid" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: .4, ease: [.22, 1, .36, 1] }}>{webs.map((pack, i) => <PriceCard key={pack.name} pack={pack} delay={i * .06} onQuote={setQuote} />)}</motion.div>}
-      {showBrand && <motion.div key="marca" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: .4, ease: [.22, 1, .36, 1] }}>
-        <Reveal><div className="pricing-subhead" style={kind === "marca" ? { marginTop: 0 } : undefined}><h3>{t.brandTitle} <em>{t.brandTitleEm}</em></h3><p>{t.brandIntro}</p></div></Reveal>
-        <div className="pricing-grid">{brandPackages.map((pack, i) => <PriceCard key={pack.name} pack={pack} delay={i * .06} onQuote={setQuote} />)}</div>
-      </motion.div>}
-    </AnimatePresence>
-    <Reveal><div className="pricing-more">
-      <div><span className="eyebrow">{t.maintenanceLabel}</span><p><strong>{t.maintenancePrice}</strong> {t.maintenance}</p></div>
-      <div><span className="eyebrow">{t.extrasLabel}</span><p>{t.extras.map((name, i) => <span key={name}>{name} · <strong>{euros(EXTRA_PRICES[i]!)}</strong></span>)}</p></div>
-      <div><span className="eyebrow">{t.launchLabel}</span><p><strong>{t.launchStrong}</strong>{t.launch}</p></div>
-    </div></Reveal>
-    <AnimatePresence>{quote && <QuoteWizard key={quote.id} plan={quote} onClose={() => setQuote(null)} />}</AnimatePresence>
-  </div></section>;
-}
-
-/* ---------- Lo principal: el desplegable para reservar una reunión ---------- */
-type Panel = "reservar" | null;
-
-function StartHere() {
+/* ---------- 01 · Reservar una reunión (desplegable con el calendario real) ---------- */
+function StartHere({ label }: { label: string }) {
   const t = useT();
   const shortDay = new Intl.DateTimeFormat(LOCALES[useLang()], { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
-  const [open, setOpen] = useState<Panel>(null);
+  const [open, setOpen] = useState(false);
   const [days, setDays] = useState<string[] | null>(null);
 
   // Los próximos huecos se piden al acercarse a esta sección, para no retrasar la portada
@@ -112,13 +124,13 @@ function StartHere() {
     };
   }, [near]);
 
-  // Cualquier enlace a #reservar (cabecera, botones, otras páginas) abre el calendario
+  // Cualquier enlace a #reservar (cabecera, botones, sello, otras páginas) abre el calendario
   useEffect(() => {
-    const openIfBooking = () => { if (window.location.hash === "#reservar") setOpen("reservar"); };
+    const openIfBooking = () => { if (window.location.hash === "#reservar") setOpen(true); };
     const onClick = (event: MouseEvent) => {
       const link = (event.target as Element).closest?.("a[href$='#reservar']");
       if (!link) return;
-      setOpen("reservar");
+      setOpen(true);
       // Bajar siempre hasta el calendario, aunque la dirección ya terminara en #reservar
       window.setTimeout(() => document.getElementById("reservar")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
     };
@@ -128,100 +140,156 @@ function StartHere() {
     return () => { window.removeEventListener("hashchange", openIfBooking); document.removeEventListener("click", onClick); };
   }, []);
 
-  const toggle = (panel: Exclude<Panel, null>) => setOpen(current => current === panel ? null : panel);
   const nextDays = days === null ? t.start.checking
     : days.length ? `${t.start.next}: ${days.map(d => capitalize(shortDay.format(new Date(`${d}T12:00:00Z`)).replace(".", ""))).join(" · ")}`
       : t.start.seeCalendar;
 
-  return <section ref={sectionRef} id="servicios" className="start-section"><div className="section-wrap">
-    <Reveal><div className="section-heading"><span className="eyebrow">{t.start.label}</span><span className="section-rule" /></div></Reveal>
+  return <section ref={sectionRef} id="servicios" className="ci-section ci-start-section"><div className="ci-wrap">
+    <SectionHead label={label} />
     <h2 className="sr-only">{t.start.srTitle}</h2>
-    <div className="start-list">
-      <Reveal><div id="reservar" className={`start-item ${open === "reservar" ? "is-open" : ""}`}>
-        <button type="button" className="start-toggle" aria-expanded={open === "reservar"} aria-controls="start-reservar" onClick={() => toggle("reservar")} data-cursor={open === "reservar" ? t.cursor.close : t.cursor.open}>
-          <span className="start-icon"><CalendarDays strokeWidth={1.2} /></span>
-          <span className="start-text"><strong>{t.start.title1} <em>{t.start.titleEm}</em></strong><small>{t.start.meta} · {nextDays}</small></span>
-          <span className="start-plus" aria-hidden="true"><Plus /></span>
-        </button>
-        <motion.div id="start-reservar" className="start-panel" inert={open !== "reservar"} initial={false} animate={{ height: open === "reservar" ? "auto" : 0, opacity: open === "reservar" ? 1 : 0 }} transition={{ duration: .55, ease: [.22, 1, .36, 1] }}>
-          {open === "reservar" && <div className="start-panel-inner"><Suspense fallback={<p className="status-text">{t.start.opening}</p>}><Booking compact /></Suspense></div>}
-        </motion.div>
-      </div></Reveal>
-
-    </div>
+    <Reveal><div id="reservar" className={`ci-start ${open ? "is-open" : ""}`}>
+      <button type="button" className="ci-start-toggle" aria-expanded={open} aria-controls="start-reservar" onClick={() => setOpen(v => !v)} data-cursor={open ? t.cursor.close : t.cursor.open}>
+        <span className="ci-start-icon" aria-hidden="true"><CalendarDays strokeWidth={1.2} /></span>
+        <span className="ci-start-text"><strong>{t.start.title1} <em>{t.start.titleEm}</em></strong><small>{t.start.meta} · {nextDays}</small></span>
+        <span className="ci-start-plus" aria-hidden="true"><Plus /></span>
+      </button>
+      <motion.div id="start-reservar" className="ci-start-panel" inert={!open} initial={false} animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }} transition={{ duration: .55, ease: EASE }}>
+        {open && <div className="ci-start-inner"><Suspense fallback={<p className="status-text">{t.start.opening}</p>}><Booking compact /></Suspense></div>}
+      </motion.div>
+    </div></Reveal>
   </div></section>;
 }
 
-function Projects() {
+/* ---------- 02 · Proyectos: tarjetas con capturas reales que se pasan de lado ---------- */
+const KIND_FILTERS = [["todo", "all"], ["web", "web"], ["reservas", "bookings"], ["marca", "brand"]] as const;
+
+function KindFilter({ value, onChange, label }: { value: string; onChange: (v: "todo" | Kind) => void; label: string }) {
+  const t = useT().kinds;
+  return <div className="ci-chips" role="group" aria-label={label}>
+    {KIND_FILTERS.map(([id, key]) => <button key={id} type="button" className="chip" aria-pressed={value === id} onClick={() => onChange(id)}>{t[key]}</button>)}
+  </div>;
+}
+
+function Projects({ label }: { label: string }) {
   const t = useT().projects;
-  const [kind, setKind] = useState<"todo" | Kind>("todo");
   const local = useLocalize();
-  const visible = projects.filter(p => kind === "todo" || p.kinds.includes(kind));
-  return <section id="proyectos" className="projects-section section-pad"><div className="section-wrap"><Reveal><div className="section-heading"><span className="eyebrow">{t.label}</span><span className="section-rule" /></div><div className="intro-row"><h2>{t.title1}<br /><em>{t.titleEm}</em></h2><p>{t.intro}</p></div>
-    <KindFilter value={kind} onChange={setKind} label={t.filter} /></Reveal>
-    <motion.div layout className="project-list"><AnimatePresence initial={false} mode="popLayout">{visible.map((project, i) => {
-      const description = t.items[project.key];
-      const inner = <><span className="project-number">0{i + 1}</span><strong>{project.name}</strong><span className="project-description">{description}</span></>;
-      return <motion.div key={project.name} layout initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: 24 }} transition={{ duration: .4, ease: [.22, 1, .36, 1] }}><ProjectPreview name={project.name}>{project.to.startsWith("http")
-        ? <a className="project-row" href={project.to} target="_blank" rel="noopener noreferrer" aria-label={`${project.name}: ${description} (${t.newTab})`}>{inner}<ArrowUpRight className="project-arrow" strokeWidth={1.25} /></a>
-        : project.to.startsWith("#")
-          ? <a className="project-row" href={project.to}>{inner}<ArrowUpRight className="project-arrow" strokeWidth={1.25} /></a>
-          : <Link className="project-row" to={local(project.to)}>{inner}<ArrowUpRight className="project-arrow" strokeWidth={1.25} /></Link>}
-      </ProjectPreview></motion.div>;
-    })}</AnimatePresence></motion.div></div></section>;
+  const kindLabel = useKindLabel();
+  const [kind, setKind] = useState<"todo" | Kind>("todo");
+  const track = useRef<HTMLDivElement>(null);
+  const visible = PROJECTS.filter(p => kind === "todo" || p.kinds.includes(kind));
+  const move = (dir: 1 | -1) => {
+    const el = track.current;
+    const card = el?.querySelector<HTMLElement>(".ci-card");
+    if (!el || !card) return;
+    const rtl = getComputedStyle(el).direction === "rtl" ? -1 : 1;
+    el.scrollBy({ left: dir * rtl * (card.offsetWidth + 22), behavior: "smooth" });
+  };
+  const change = (k: "todo" | Kind) => { setKind(k); track.current?.scrollTo({ left: 0, behavior: "smooth" }); };
+
+  return <section id="proyectos" className="ci-section is-deep">
+    <div className="ci-wrap">
+      <SectionHead label={label} />
+      <Reveal><div className="ci-intro"><h2>{t.title1}<br /><em>{t.titleEm}</em></h2><p>{t.intro}</p></div></Reveal>
+      <div className="ci-controls"><KindFilter value={kind} onChange={change} label={t.filter} />
+        <div className="ci-arrows"><button type="button" onClick={() => move(-1)} aria-label={t.prev}><ArrowLeft /></button><button type="button" onClick={() => move(1)} aria-label={t.next}><ArrowRight /></button></div></div>
+    </div>
+    <div ref={track} className="ci-gallery" role="list" aria-label={t.gallery}>
+      <AnimatePresence initial={false} mode="popLayout">{visible.map(project => {
+        const description = t.items[project.key];
+        const external = project.to.startsWith("http");
+        const linkProps = external ? { href: project.to, target: "_blank", rel: "noopener noreferrer" } : { href: project.to };
+        return <motion.article key={project.key} role="listitem" className={`ci-card ${project.shot ? "" : "is-own"}`} layout
+          initial={{ opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .97 }} transition={{ duration: .4, ease: EASE }}>
+          {project.shot ? <>
+            <header><h3>{project.name}</h3><span>{kindLabel(project.kinds)}</span></header>
+            <a className="ci-stage" {...linkProps} tabIndex={-1} aria-hidden="true">
+              <span className="ci-device ci-laptop"><span className="ci-device-bar"><i /><i /><i /></span><img src={asset(`proyectos/${project.shot}.webp`)} alt="" width={1200} height={750} loading="lazy" decoding="async" /></span>
+              <span className="ci-device ci-phone"><img src={asset(`proyectos/${project.shot}-movil.webp`)} alt="" width={360} height={720} loading="lazy" decoding="async" /></span>
+            </a>
+            <footer><p>{description}</p><a {...linkProps} aria-label={`${project.name}: ${t.visit}${external ? ` (${t.newTab})` : ""}`}>{t.visit} <ArrowUpRight /></a></footer>
+          </> : <a className="ci-own" href={project.to.startsWith("#") ? project.to : local(project.to)}>
+            <BrandSeal size={84} /><h3>Casa <em>Iglesias</em></h3><p>{description}</p>
+          </a>}
+        </motion.article>;
+      })}</AnimatePresence>
+    </div>
+  </section>;
+}
+
+/* ---------- 03 · Servicios y precios (cada plan abre el presupuesto por WhatsApp) ---------- */
+type Pack = { id: PlanId; name: string; price: number; time: string; tag?: string; items: string[] };
+
+function PriceCard({ pack, featured, onQuote }: { pack: Pack; featured?: boolean; onQuote: (plan: QuotePlan) => void }) {
+  const t = useT();
+  return <Reveal><article className={`ci-plan ${featured ? "is-featured" : ""}`}>
+    {pack.tag && <span className="ci-plan-tag">{pack.tag}</span>}
+    <span className="eyebrow">{pack.name}</span>
+    <p className="ci-plan-price">{euros(pack.price)}<small>{t.pricing.tax}</small></p>
+    <p className="ci-plan-time">{t.pricing.delivery} {pack.time}</p>
+    <ul>{pack.items.map(item => <li key={item}>{item}</li>)}</ul>
+    <button type="button" className={`ci-btn ${featured ? "is-dark" : pack.tag ? "is-yellow" : "is-line"}`} data-cursor={t.cursor.open}
+      onClick={() => onQuote({ id: pack.id, name: pack.name, price: pack.price })}>{t.pricing.quote} <ArrowUpRight /></button>
+  </article></Reveal>;
+}
+
+function Pricing({ label }: { label: string }) {
+  const t = useT().pricing;
+  const packages: Pack[] = PACK_PRICES.map((p, i) => ({ ...p, id: WEB_PLANS[i]!, ...t.packages[i]! }));
+  const brandPackages: Pack[] = BRAND_PRICES.map((price, i) => ({ price, id: BRAND_PLANS[i]!, ...t.brandPackages[i]! }));
+  const [quote, setQuote] = useState<QuotePlan | null>(null);
+  return <section id="precios" className="ci-section"><div className="ci-wrap">
+    <SectionHead label={label} />
+    <Reveal><div className="ci-intro"><h2>{t.title1}<br /><em>{t.titleEm}</em></h2><p>{t.intro}</p></div></Reveal>
+    <div className="ci-plans">{packages.map(pack => <PriceCard key={pack.id} pack={pack} featured={pack.id === "reservas"} onQuote={setQuote} />)}</div>
+    <Reveal><div className="ci-subhead"><h3>{t.brandTitle} <em>{t.brandTitleEm}</em></h3><p>{t.brandIntro}</p></div></Reveal>
+    <div className="ci-plans">{brandPackages.map(pack => <PriceCard key={pack.id} pack={pack} onQuote={setQuote} />)}</div>
+    <Reveal><div className="ci-more">
+      <div><span className="eyebrow">{t.maintenanceLabel}</span><p><strong>{t.maintenancePrice}</strong> {t.maintenance}</p></div>
+      <div><span className="eyebrow">{t.extrasLabel}</span><p>{t.extras.map((name, i) => <span key={name}>{name} · <strong>{euros(EXTRA_PRICES[i]!)}</strong></span>)}</p></div>
+      <div><span className="eyebrow">{t.launchLabel}</span><p><strong>{t.launchStrong}</strong>{t.launch}</p></div>
+    </div></Reveal>
+    <AnimatePresence>{quote && <QuoteWizard key={quote.id} plan={quote} onClose={() => setQuote(null)} />}</AnimatePresence>
+  </div></section>;
+}
+
+/* ---------- 05 · El estudio ---------- */
+function Studio({ label }: { label: string }) {
+  const t = useT().studio;
+  return <section id="estudio" className="ci-section"><div className="ci-wrap">
+    <SectionHead label={label} />
+    <div className="ci-studio">
+      <Reveal><figure className="ci-portrait"><img src={asset("foto.jpg")} alt={t.portraitAlt} width={480} height={640} loading="lazy" decoding="async" /><figcaption>Mario Iglesias</figcaption></figure></Reveal>
+      <Reveal delay={.08}><div>
+        <h2>{t.title1}<br /><em>{t.titleEm}</em></h2>
+        <blockquote>{t.quote}</blockquote>
+        <p>{t.p1}</p><p>{t.p2}</p>
+        <dl className="ci-facts">{t.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </div></Reveal>
+    </div>
+  </div></section>;
 }
 
 export default function Home() {
   const t = useT();
   usePageTitle(t.meta.home);
-  // Mientras está la foto de entrada, el titular espera para escribirse cuando la foto se va
+  // Mientras está la foto de entrada, el inicio espera para aparecer cuando la foto se va
   const [heroReady, setHeroReady] = useState(() => !introPending());
-  const show = heroReady ? { opacity: 1, y: 0 } : undefined;
   return <>
     <Entrance onReveal={() => setHeroReady(true)} />
-    <main id="inicio">
-      <section className="hero section-wrap" aria-labelledby="hero-title">
-        <HeroBackdrop />
-        <HeroDepth className="hero-content"><Reveal immediate><p className="eyebrow hero-eyebrow"><span className="eyebrow-line" /> {t.hero.eyebrow} <span className="status-pill"><i aria-hidden="true" />{t.hero.available}</span></p></Reveal>
-          <TypeTitle lines={["Casa", "Iglesias."]} play={heroReady} delay={.45} extra={t.hero.seoTitle} />
-          <motion.p className="hero-subtitle" initial={{ opacity: 0, y: 12 }} animate={show} transition={{ delay: .75, duration: .8 }}>{t.hero.subtitle1}<br className="desktop-break" /> {t.hero.subtitle2}</motion.p>
-          <motion.div className="hero-actions" initial={{ opacity: 0, y: 12 }} animate={show} transition={{ delay: .9, duration: .8 }}><Magnetic><Button variant="luxury" size="lg" asChild><a href="#reservar" data-cursor={t.cursor.book}>{t.hero.book} <ArrowUpRight /></a></Button></Magnetic><Magnetic><Button variant="outlineLuxury" size="lg" asChild><a href="#precios" data-cursor={t.cursor.see}>{t.hero.prices} <ArrowUpRight /></a></Button></Magnetic></motion.div>
-        </HeroDepth>
-        <div className="hero-stamp"><Stamp show={heroReady} /></div>
-        <div className="hero-bottom"><span>{t.hero.bottomLeft}</span><a href="#servicios">{t.chrome.scrollHint.toUpperCase()} <ArrowDown size={15} strokeWidth={1.5} /></a></div>
-      </section>
-
-      <StartHere />
-
-      <Pricing />
-
-      <Process />
-
-      <section id="estudio" className="profile-section section-pad"><div className="section-wrap">
-        <Reveal><div className="section-heading"><span className="eyebrow">{t.studio.label}</span><span className="section-rule" /></div></Reveal>
-        <div className="profile-grid"><div className="profile-quote"><ProfileParallax direction={-1}><Reveal><h2>{t.studio.title1}<br /><em>{t.studio.titleEm}</em></h2><blockquote>{t.studio.quote}</blockquote></Reveal></ProfileParallax></div>
-          <div className="profile-details"><Reveal><p>{t.studio.p1}</p><p>{t.studio.p2}</p></Reveal>
-            <ProfileParallax><Reveal><Tilt max={8}><div className="portrait"><motion.img src={asset("foto.jpg")} alt={t.studio.portraitAlt} loading="lazy" initial={{ scale: 1.14 }} whileInView={{ scale: 1.03 }} viewport={{ once: true }} transition={{ duration: 2.2, ease: [.2, .7, .2, 1] }} /></div></Tilt></Reveal></ProfileParallax>
-          </div></div>
-        <Reveal><div className="facts">{t.studio.facts.map(([k, v]) => <div key={k}><span>{k}</span><strong>{v}</strong></div>)}</div></Reveal>
-      </div></section>
-
+    <main id="inicio" className="ci-home">
+      <Hero ready={heroReady} />
+      <StartHere label={sectionLabel(t.start.label, 1)} />
+      <Projects label={sectionLabel(t.projects.label, 2)} />
+      <Pricing label={sectionLabel(t.pricing.label, 3)} />
+      <Process label={sectionLabel(t.process.label, 4)} />
       <EditorialMarquee />
-
-      <Projects />
-
-
+      <Studio label={sectionLabel(t.studio.label, 5)} />
       <CvMagnet />
-
-      <Testimonials label={t.reviews.label} />
-
-      <Faq />
-
+      <Testimonials label={sectionLabel(t.reviews.label, 6)} />
+      <Faq label={sectionLabel(t.faq.label, 7)} />
       <InstagramFeed />
-
       <Newsletter />
-
-      <Contact />
+      <Contact label={sectionLabel(t.contact.label, 8)} />
     </main>
   </>;
 }

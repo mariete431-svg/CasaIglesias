@@ -23,6 +23,8 @@ export const es = {
     scrollHint: "Desliza para descubrir",
     language: "Idioma",
     blogOnlySpanish: "",
+    footerCta: "¿Empezamos", footerCtaEm: "tu web?",
+    footerStudio: "Estudio", footerFree: "Gratis", footerContact: "Contacto",
   },
   cursor: { book: "Reservar", see: "Ver", open: "Abrir", close: "Cerrar", write: "Escribir", create: "Crear" },
   effects: {
@@ -40,6 +42,7 @@ export const es = {
     subtitle2: "Detalle, discreción y trabajo bien hecho.",
     book: "Reservar una reunión", prices: "Ver precios",
     bottomLeft: "CASA IGLESIAS · POR MARIO IGLESIAS",
+    projects: "Ver proyectos",
   },
   start: {
     label: "01 / EMPIEZA AQUÍ",
@@ -103,6 +106,7 @@ export const es = {
     intro: "Trabajos hechos de principio a fin: diseño, marca y web.",
     filter: "Filtrar proyectos por tipo",
     newTab: "se abre en otra pestaña",
+    prev: "Proyecto anterior", next: "Proyecto siguiente", visit: "Ver web", gallery: "Proyectos de Casa Iglesias",
     items: {
       brizna: "Mi primer cliente: web con vídeo, jabón a tu gusto, citas y reseñas, e identidad de marca para una tienda de jabones artesanales.",
       obra: "Web para una empresa de reformas, con calculadora de presupuesto y antes y después (proyecto de práctica).",
