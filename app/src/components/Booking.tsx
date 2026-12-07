@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Download } from "lucide-react";
@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useMotionPreference } from "@/components/EditorialEffects";
 import { dayKey, downloadCalendarEvent, formatDay, formatTime } from "@/lib/appointments";
 import { bookingClient } from "@/lib/supabase";
+import { loadSupabase } from "@/lib/asset";
 import { LOCALES, useLang, useLocalize, useT, type Dict } from "@/i18n";
 
 // Los mismos límites que la base de datos, para que nunca rechace algo que aquí parecía válido
@@ -23,6 +24,9 @@ type Form = { name: string; email: string; phone: string; topic: string; consent
 // Tipo de reunión: así Mario llega preparado
 const MEETING_TYPES = ["primera", "presupuesto", "seguimiento"] as const;
 type MeetingType = typeof MEETING_TYPES[number];
+// Pasos: 0 día · 1 hora · 2 datos · 3 proyecto (cuestionario) · 4 confirmación.
+// El cuestionario se salta en las reuniones de seguimiento (ya es cliente).
+const PROJECT = 3, DONE = 4;
 
 /** compact: versión reducida para mostrarla dentro del desplegable de la portada. */
 export function Booking({ compact = false }: { compact?: boolean }) {
@@ -55,6 +59,32 @@ export function Booking({ compact = false }: { compact?: boolean }) {
   const [confirmedEmail, setConfirmedEmail] = useState("");
   const [retryDays, setRetryDays] = useState(0);
   const [retrySlots, setRetrySlots] = useState(0);
+  // Al cambiar de paso, si el principio del calendario quedó arriba (fuera de la vista), se vuelve a él
+  const panel = useRef<HTMLDivElement>(null);
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) { firstRender.current = false; return; }
+    const top = panel.current?.getBoundingClientRect().top ?? 0;
+    if (top < 0) panel.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  }, [step]);
+  // Cuestionario del proyecto (las mismas preguntas que /cuestionario)
+  const tb = useT().brief;
+  const withProject = meetingType !== "seguimiento";
+  const questions = tb.blocks.map(b => ({ ...b, questions: b.questions.filter(q => q.id !== "telefono") }));
+  const [business, setBusiness] = useState("");
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [projectErrors, setProjectErrors] = useState<Record<string, string>>({});
+  const [briefFailed, setBriefFailed] = useState(false);
+  const setAnswer = (id: string, value: string) => { setAnswers(prev => ({ ...prev, [id]: value.slice(0, 800) })); setProjectErrors(prev => ({ ...prev, [id]: "" })); };
+  const toggleMulti = (id: string, option: string) => {
+    const current = (answers[id] ?? "").split(", ").filter(Boolean);
+    setAnswer(id, (current.includes(option) ? current.filter(o => o !== option) : [...current, option]).join(", "));
+  };
+  // Lo que se enseña arriba: sin el paso «proyecto» si es de seguimiento
+  const stepLabels = withProject ? t.steps : t.steps.filter((_, i) => i !== PROJECT);
+  const shown = withProject || step < PROJECT ? step : step - 1;
+  const total = stepLabels.length;
+  const counter = `${String(shown + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
 
   const currentMonth = useMemo(() => {
     const [year = 2026, month = 1] = today.split("-").map(Number);
@@ -106,17 +136,46 @@ export function Booking({ compact = false }: { compact?: boolean }) {
     setSubmitError("");
   };
 
-  const submit = async (event: React.FormEvent) => {
-    event.preventDefault();
-    if (submitting || !selectedSlot) return;
+  const checkDetails = () => {
     const result = makeSchema(t.v).safeParse(form);
     if (!result.success) {
       const next: Partial<Record<Field, string>> = {};
       result.error.issues.forEach(issue => { const field = issue.path[0] as Field; if (!next[field]) next[field] = issue.message; });
       setErrors(next);
+      return null;
+    }
+    return result.data;
+  };
+
+  /** Paso «Tus datos»: si hay cuestionario, pasa a él; si no, reserva ya. */
+  const submitDetails = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!checkDetails()) return;
+    if (withProject) setStep(PROJECT);
+    else void book();
+  };
+
+  /** Paso «Tu proyecto»: negocio, a qué se dedica y qué necesita son obligatorios. */
+  const submitProject = (event: React.FormEvent) => {
+    event.preventDefault();
+    const next: Record<string, string> = {};
+    if (!business.trim()) next.business = tb.errBusiness;
+    if (!(answers.sector ?? "").trim()) next.sector = t.needSector;
+    if (!(answers.servicio ?? "").trim()) next.servicio = t.needService;
+    setProjectErrors(next);
+    if (Object.keys(next).length) {
+      document.getElementById(`bk-${Object.keys(next)[0]}`)?.focus();
       return;
     }
-    if (trap) { setConfirmedEmail(result.data.email); setStep(3); return; }
+    void book();
+  };
+
+  const book = async () => {
+    if (submitting || !selectedSlot) return;
+    const data = checkDetails();
+    if (!data) { setStep(2); return; }
+    if (trap) { setConfirmedEmail(data.email); setStep(DONE); return; }
+    const result = { data };
     setSubmitting(true);
     setSubmitError("");
     const { error } = await bookingClient.rpc("book_appointment", {
@@ -144,20 +203,30 @@ export function Booking({ compact = false }: { compact?: boolean }) {
       } else setSubmitError(t.failed);
       return;
     }
+    // Las respuestas del cuestionario van a «briefs», como las de /cuestionario
+    if (withProject) {
+      const { publicClient } = await loadSupabase();
+      const clean = Object.fromEntries(Object.entries(answers).filter(([, v]) => v.trim()));
+      if (result.data.phone) clean.telefono = result.data.phone;
+      clean.reunion = `${typeLabel} · ${fDay(selectedDay)} · ${fTime(selectedSlot)}`;
+      const { error: briefError } = await publicClient.from("briefs").insert({ name: result.data.name.slice(0, 80), email: result.data.email.slice(0, 120), business: business.trim().slice(0, 120), answers: clean, lang });
+      setBriefFailed(!!briefError);
+    }
     setConfirmedEmail(result.data.email);
-    setStep(3);
+    setStep(DONE);
   };
 
   const reset = () => {
     setSelectedDay(""); setSelectedSlot(""); setConfirmedEmail(""); setErrors({}); setSubmitError("");
     setForm({ name: "", email: "", phone: "", topic: "", consent: false }); setTrap(""); setMeetingType("primera");
+    setBusiness(""); setAnswers({}); setProjectErrors({}); setBriefFailed(false);
     setMonthOffset(0); setRetryDays(value => value + 1); setStep(0);
   };
 
-  return <div className={`booking-panel ${compact ? "booking-compact" : ""}`}>
-    <div className="booking-progress" aria-label={t.stepOf(step + 1)}>
-      <div className="booking-step-labels">{t.steps.map((label, index) => <span key={label} className={index === step ? "active" : index < step ? "complete" : ""}><small>{index + 1}</small> {label}</span>)}</div>
-      <div className="progress-track"><div style={{ width: `${((step + 1) / 4) * 100}%` }} /></div>
+  return <div ref={panel} className={`booking-panel ${compact ? "booking-compact" : ""}`}>
+    <div className="booking-progress" aria-label={t.stepOf(shown + 1, total)}>
+      <div className="booking-step-labels">{stepLabels.map((label, index) => <span key={label} className={index === shown ? "active" : index < shown ? "complete" : ""}><small>{index + 1}</small> {label}</span>)}</div>
+      <div className="progress-track"><div style={{ width: `${((shown + 1) / total) * 100}%` }} /></div>
     </div>
     <div className="booking-grid">
       <aside className="booking-summary">
@@ -175,7 +244,7 @@ export function Booking({ compact = false }: { compact?: boolean }) {
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={step} initial={reduced ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={reduced ? {} : { opacity: 0, y: -8 }} transition={{ duration: .26 }}>
             {step === 0 && <>
-              <span className="eyebrow">01 / 04</span><h3>{t.step1}</h3>
+              <span className="eyebrow">{counter}</span><h3>{t.step1}</h3>
               <div className="calendar-heading"><strong>{monthLabel}</strong><div><Button variant="calendarNav" size="icon" aria-label={t.prevMonth} disabled={monthOffset === 0} onClick={() => setMonthOffset(value => value - 1)}><ChevronLeft /></Button><Button variant="calendarNav" size="icon" aria-label={t.nextMonth} disabled={monthOffset === 2} onClick={() => setMonthOffset(value => value + 1)}><ChevronRight /></Button></div></div>
               <div className="calendar-grid" role="group" aria-label={t.availability(monthLabel)}>
                 {t.weekdays.map(day => <span className="weekday" key={day} aria-hidden="true">{day}</span>)}
@@ -186,7 +255,7 @@ export function Booking({ compact = false }: { compact?: boolean }) {
               {!daysLoading && !daysError && available.length === 0 && <p className="status-text">{t.noDays}</p>}
             </>}
             {step === 1 && <>
-              <span className="eyebrow">02 / 04</span><h3>{t.step2}</h3>
+              <span className="eyebrow">{counter}</span><h3>{t.step2}</h3>
               <p className="step-subtitle">{selectedDay && fDay(selectedDay)} · {t.canaryTime}</p>
               {submitError && <p className="status-text error" role="alert">{submitError}</p>}
               {slotsLoading ? <div className="slots-grid">{Array.from({ length: 8 }, (_, i) => <span className="slot-skeleton" key={i} />)}</div> : <>
@@ -197,9 +266,9 @@ export function Booking({ compact = false }: { compact?: boolean }) {
               <Button variant="text" className="back-button" onClick={() => { setSelectedSlot(""); setStep(0); }}><ArrowLeft /> {t.backDay}</Button>
             </>}
             {step === 2 && <>
-              <span className="eyebrow">03 / 04</span><h3>{t.step3}</h3>
+              <span className="eyebrow">{counter}</span><h3>{t.step3}</h3>
               <p className="step-subtitle">{t.step3sub}</p>
-              <form className="booking-form" onSubmit={submit} noValidate>
+              <form className="booking-form" onSubmit={submitDetails} noValidate>
                 <fieldset className="meeting-types"><legend>{t.typeLegend}</legend>
                   {MEETING_TYPES.map(id => <label key={id} className={`meeting-type ${meetingType === id ? "is-selected" : ""}`}>
                     <input type="radio" name="meeting-type" value={id} checked={meetingType === id} onChange={() => setMeetingType(id)} />
@@ -214,13 +283,52 @@ export function Booking({ compact = false }: { compact?: boolean }) {
                 <label className="consent-row"><input type="checkbox" checked={form.consent} onChange={e => setField("consent", e.target.checked)} aria-invalid={!!errors.consent} aria-required="true" /><span>{t.consent}<Link to={local("/privacidad")} target="_blank" rel="noopener">{t.privacyLink}<span className="sr-only">{t.newTab}</span></Link>.</span></label>
                 {errors.consent && <small className="form-error" role="alert">{errors.consent}</small>}
                 {submitError && <p className="form-error" role="alert">{submitError}</p>}
-                <div className="form-actions"><Button type="button" variant="text" onClick={() => setStep(1)}><ArrowLeft /> {t.backTime}</Button><Button type="submit" variant="luxury" disabled={submitting}>{submitting ? t.confirming : t.confirmMeeting} {!submitting && <ArrowRight />}</Button></div>
+                <div className="form-actions"><Button type="button" variant="text" onClick={() => setStep(1)}><ArrowLeft /> {t.backTime}</Button>{withProject
+                  ? <Button type="submit" variant="luxury">{t.nextProject} <ArrowRight /></Button>
+                  : <Button type="submit" variant="luxury" disabled={submitting}>{submitting ? t.confirming : t.confirmMeeting} {!submitting && <ArrowRight />}</Button>}</div>
               </form>
             </>}
-            {step === 3 && <div className="confirmation">
+            {step === PROJECT && <>
+              <span className="eyebrow">{counter}</span><h3>{t.step3b}</h3>
+              <p className="step-subtitle">{t.step3bsub}</p>
+              <form className="booking-form booking-project" onSubmit={submitProject} noValidate>
+                <div className="form-row"><label htmlFor="bk-business">{tb.business} <span aria-hidden="true">*</span></label>
+                  <input id="bk-business" autoComplete="organization" maxLength={120} value={business} aria-required="true" aria-invalid={!!projectErrors.business} aria-describedby={projectErrors.business ? "bk-business-error" : undefined}
+                    onChange={e => { setBusiness(e.target.value); setProjectErrors(prev => ({ ...prev, business: "" })); }} />
+                  {projectErrors.business && <small id="bk-business-error" role="alert">{projectErrors.business}</small>}</div>
+                {questions.map(block => <div key={block.em} className="booking-project-block">
+                  <h4>{block.title} <em>{block.em}</em></h4>
+                  {block.questions.map(q => {
+                    const value = answers[q.id] ?? "";
+                    const required = q.id === "sector" || q.id === "servicio";
+                    const err = projectErrors[q.id];
+                    if (q.type === "choice" || q.type === "multi") return <fieldset key={q.id} className="form-row kind-row" aria-invalid={!!err}>
+                      <legend>{q.label}{required && <span aria-hidden="true"> *</span>}{q.type === "multi" && <span className="optional">{tb.multi}</span>}</legend>
+                      <div className="filter-row">{q.options!.map((o, i) => {
+                        const on = q.type === "multi" ? value.split(", ").includes(o) : value === o;
+                        return <button type="button" key={o} id={i === 0 ? `bk-${q.id}` : undefined} className="chip" aria-pressed={on} onClick={() => q.type === "multi" ? toggleMulti(q.id, o) : setAnswer(q.id, on ? "" : o)}>{o}</button>;
+                      })}</div>
+                      {err && <small className="form-error" role="alert">{err}</small>}
+                    </fieldset>;
+                    return <div key={q.id} className="form-row"><label htmlFor={`bk-${q.id}`}>{q.label}{required && <span aria-hidden="true"> *</span>}</label>
+                      {q.hint && <small className="form-hint">{q.hint}</small>}
+                      {q.type === "area"
+                        ? <textarea id={`bk-${q.id}`} rows={3} maxLength={800} value={value} onChange={e => setAnswer(q.id, e.target.value)} />
+                        : <input id={`bk-${q.id}`} type="text" maxLength={300} value={value} aria-required={required || undefined} aria-invalid={!!err} onChange={e => setAnswer(q.id, e.target.value)} />}
+                      {err && <small role="alert">{err}</small>}
+                    </div>;
+                  })}
+                </div>)}
+                <p className="form-note">{tb.noNeed}</p>
+                {submitError && <p className="form-error" role="alert">{submitError}</p>}
+                <div className="form-actions"><Button type="button" variant="text" onClick={() => setStep(2)}><ArrowLeft /> {t.backData}</Button><Button type="submit" variant="luxury" disabled={submitting}>{submitting ? t.confirming : t.confirmMeeting} {!submitting && <ArrowRight />}</Button></div>
+              </form>
+            </>}
+            {step === DONE && <div className="confirmation">
               <motion.div className="confirmation-check" initial={reduced ? false : { opacity: 0, scale: .9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .55 }}><motion.svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><motion.path d="M5 12.5l4.3 4.2L19 7" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" initial={reduced ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: .25, duration: .75, ease: "easeInOut" }} /></motion.svg></motion.div>
-              <span className="eyebrow">04 / 04</span><h3>{t.step4}</h3>
+              <span className="eyebrow">{counter}</span><h3>{t.step4}</h3>
               <p>{t.booked(typeLabel, fDay(selectedDay), fTime(selectedSlot))}<strong>{confirmedEmail}</strong>{t.booked2}</p>
+              {briefFailed && <p className="status-text error" role="alert"><Link to={local("/cuestionario")}>{t.briefFailed}</Link></p>}
               <div className="confirmation-actions"><Button variant="luxury" onClick={() => downloadCalendarEvent(selectedSlot, { summary: t.icsSummary(typeLabel), description: t.icsDescription, alarm: t.icsAlarm })}><Download /> {t.addCalendar}</Button><Button variant="outlineLuxury" onClick={reset}>{t.another} <ArrowRight /></Button></div>
             </div>}
           </motion.div>
