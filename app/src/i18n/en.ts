@@ -22,6 +22,8 @@ export const en: Dict = {
     scrollHint: "Scroll to discover",
     language: "Language",
     blogOnlySpanish: "(in Spanish)",
+    footerCta: "Shall we start", footerCtaEm: "your website?",
+    footerStudio: "Studio", footerFree: "Free tools", footerContact: "Contact",
   },
   cursor: { book: "Book", see: "View", open: "Open", close: "Close", write: "Write", create: "Create" },
   effects: {
@@ -39,6 +41,7 @@ export const en: Dict = {
     subtitle2: "Attention to detail, discretion and work done right.",
     book: "Book a call", prices: "See pricing",
     bottomLeft: "CASA IGLESIAS · BY MARIO IGLESIAS",
+    projects: "See projects",
   },
   start: {
     label: "01 / START HERE",
@@ -102,6 +105,7 @@ export const en: Dict = {
     intro: "Work done from start to finish: design, branding and website.",
     filter: "Filter projects by type",
     newTab: "opens in a new tab",
+    prev: "Previous project", next: "Next project", visit: "Visit site", gallery: "Casa Iglesias projects",
     items: {
       brizna: "My first client: a website with video, a build-your-own-soap tool, appointments and reviews, plus the brand identity for a handmade soap shop.",
       obra: "Website for a renovation company, with a quote calculator and before-and-after photos (practice project).",

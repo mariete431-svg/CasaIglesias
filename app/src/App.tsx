@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { CustomCursor, ScrollAtmosphere, useMotionPreference } from "@/components/EditorialEffects";
+import { ScrollAtmosphere, useMotionPreference } from "@/components/EditorialEffects";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { ToastProvider } from "@/components/Toast";
@@ -48,18 +48,16 @@ export default function App() {
 
   return <ToastProvider>
     <ScrollAtmosphere />
-    <CustomCursor />
     <SiteHeader />
     <AnimatePresence mode="wait" initial={false} onExitComplete={() => scrollToLocation(window.location.hash)}>
       <motion.div
         id="pagina"
         key={location.pathname}
-        // Cambio de página con profundidad: la que se va se aleja, la nueva llega de frente
-        initial={reduced ? false : { opacity: 0, y: 40, scale: .985, rotateX: 5 }}
-        animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
-        exit={reduced ? { opacity: 0 } : { opacity: 0, y: -14, scale: .97, rotateX: -3 }}
-        transition={{ type: "spring", bounce: 0, duration: .6, opacity: { duration: .35 } }}
-        style={{ transformPerspective: 1600, transformOrigin: "50% 0%" }}
+        // Cambio de página suave: se funde y sube un poco
+        initial={reduced ? false : { opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: .4, ease: [.22, 1, .36, 1] }}
       >
         <ErrorBoundary key={location.pathname}>
         <Suspense fallback={<div style={{ minHeight: "100svh" }} />}>

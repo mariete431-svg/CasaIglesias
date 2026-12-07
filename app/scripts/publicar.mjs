@@ -156,24 +156,24 @@ function homeContent(lang) {
   const t = DICTS[lang];
   const pre = lang === "es" ? "" : `${lang}/`;
   const p = t.pricing;
-  // La foto del inicio va ya en el HTML: así se ve en cuanto llega la página, sin esperar a la parte animada
+  // La captura del inicio va ya en el HTML: así se ve en cuanto llega la página, sin esperar a la parte animada
   // (es lo más grande de la pantalla, y Google mide la velocidad por ella)
   return `<div class="seo-fallback is-full" id="inicio">
       <div class="fallback-hero">
-        <div class="hero-backdrop" aria-hidden="true">
-          <picture>
-            <source media="(max-width: 700px)" srcset="${BASE}estudio-movil.webp" type="image/webp" />
-            <source media="(max-width: 700px)" srcset="${BASE}estudio-movil.jpg" />
-            <source srcset="${BASE}estudio.webp" type="image/webp" />
-            <img src="${BASE}estudio.jpg" alt="" fetchpriority="high" decoding="async" />
-          </picture>
-          <span class="hero-backdrop-shade"></span>
+        <div class="fallback-hero-text">
+          <p>${escape(t.hero.eyebrow)}</p>
+          <h1>${escape(t.hero.seoTitle)}</h1>
+          <p>${escape(t.hero.subtitle1)} ${escape(t.hero.subtitle2)}</p>
+          <p class="fallback-actions"><a href="#contacto">${escape(t.hero.book)}</a> <a href="#proyectos">${escape(t.hero.projects)}</a></p>
         </div>
-        <p>${escape(t.hero.eyebrow)}</p>
-        <h1>${escape(t.hero.seoTitle)}</h1>
-        <p>${escape(t.hero.subtitle1)} ${escape(t.hero.subtitle2)}</p>
-        <p><a href="#contacto">${escape(t.hero.book)}</a> · <a href="#precios">${escape(t.hero.prices)}</a></p>
+        <div class="fallback-hero-shot" aria-hidden="true">
+          <img src="${BASE}proyectos/brizna.webp" alt="" width="1200" height="750" fetchpriority="high" decoding="async" />
+        </div>
       </div>
+      <section id="proyectos">
+        <p>${escape(t.projects.label)}</p>${heading("h2", t.projects)}
+        <p>${escape(t.projects.intro)}</p>${list(PROJECTS.map(pr => `<a href="${pr.to.startsWith("#") ? `${BASE}${pre}` : pr.to}">${escape(pr.name)}</a>: ${escape(t.projects.items[pr.key])}`))}
+      </section>
       <section id="precios">
         <p>${escape(p.label)}</p>${heading("h2", p)}
         <p>${escape(p.intro)}</p>${priceBlock(p.packages, PACK_PRICES.map(x => x.price), p)}
@@ -193,10 +193,6 @@ function homeContent(lang) {
         <blockquote>${escape(t.studio.quote)}</blockquote>
         <p>${escape(t.studio.p1)}</p>
         <p>${escape(t.studio.p2)}</p>${list(t.studio.facts.map(([k, v]) => `<strong>${escape(k)}</strong>: ${escape(v)}`))}
-      </section>
-      <section id="proyectos">
-        <p>${escape(t.projects.label)}</p>${heading("h2", t.projects)}
-        <p>${escape(t.projects.intro)}</p>${list(PROJECTS.map(pr => `<a href="${pr.to.startsWith("#") ? `${BASE}${pre}` : pr.to}">${escape(pr.name)}</a>: ${escape(t.projects.items[pr.key])}`))}
       </section>
       <section id="crear-cv">
         <p>${escape(t.cv.pill)}</p>${heading("h2", t.cv)}
@@ -320,10 +316,9 @@ const hreflang = (route) => !LOCALIZED.includes(route) ? "" : LANGS.map(l => `
   + `
     <link rel="alternate" hreflang="x-default" href="${pageUrl("es", route)}" />`;
 
-// La foto del inicio se pide nada más empezar (es lo más grande que se ve al abrir la web)
+// La captura del inicio se pide nada más empezar (en ordenador es lo más grande que se ve al abrir la web)
 const heroPreload = `
-    <link rel="preload" as="image" href="${BASE}estudio-movil.webp" type="image/webp" media="(max-width: 700px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="${BASE}estudio.webp" type="image/webp" media="(min-width: 701px)" fetchpriority="high" />`;
+    <link rel="preload" as="image" href="${BASE}proyectos/brizna.webp" type="image/webp" media="(min-width: 1001px)" fetchpriority="high" />`;
 
 // content: HTML propio para el bloque de buscadores (los artículos llevan su texto completo)
 function pageHtml(route, { title, description, index, jsonLd, content, ogType }, lang = "es") {

@@ -22,6 +22,8 @@ export const de: Dict = {
     scrollHint: "Scrollen und entdecken",
     language: "Sprache",
     blogOnlySpanish: "(auf Spanisch)",
+    footerCta: "Starten wir", footerCtaEm: "deine Website?",
+    footerStudio: "Studio", footerFree: "Kostenlos", footerContact: "Kontakt",
   },
   cursor: { book: "Buchen", see: "Ansehen", open: "Öffnen", close: "Schließen", write: "Schreiben", create: "Erstellen" },
   effects: {
@@ -39,6 +41,7 @@ export const de: Dict = {
     subtitle2: "Liebe zum Detail, Diskretion und saubere Arbeit.",
     book: "Gespräch buchen", prices: "Preise ansehen",
     bottomLeft: "CASA IGLESIAS · VON MARIO IGLESIAS",
+    projects: "Projekte ansehen",
   },
   start: {
     label: "01 / HIER STARTEN",
@@ -102,6 +105,7 @@ export const de: Dict = {
     intro: "Projekte von Anfang bis Ende: Design, Marke und Website.",
     filter: "Projekte nach Art filtern",
     newTab: "öffnet in einem neuen Tab",
+    prev: "Vorheriges Projekt", next: "Nächstes Projekt", visit: "Website ansehen", gallery: "Projekte von Casa Iglesias",
     items: {
       brizna: "Mein erster Kunde: Website mit Video, Seife nach Wunsch, Terminen und Bewertungen sowie die Markenidentität für einen Laden für handgemachte Seifen.",
       obra: "Website für einen Renovierungsbetrieb, mit Kostenrechner und Vorher-nachher-Fotos (Übungsprojekt).",

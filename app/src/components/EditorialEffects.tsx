@@ -344,7 +344,7 @@ export function Stamp({ text: custom, href = "#reservar", show = true }: { text?
   const reduced = useMotionPreference();
   const t = useT();
   const text = custom ?? t.effects.stamp;
-  return <motion.a href={href} className="stamp" aria-label={t.effects.stampLabel} data-cursor={t.cursor.book}
+  return <motion.a href={href} className="stamp" aria-label={text.replace(/\s*✦\s*/g, ", ").replace(/[,\s]+$/, "")} data-cursor={t.cursor.book}
     initial={{ opacity: 0, scale: .6, rotate: -40 }} animate={show ? { opacity: 1, scale: 1, rotate: 0 } : undefined}
     transition={{ type: "spring", bounce: .25, duration: 1.1, delay: 1.1 }} whileTap={{ scale: .94 }}>
     <svg viewBox="0 0 200 200" aria-hidden="true" className={reduced ? "" : "stamp-spin"}>

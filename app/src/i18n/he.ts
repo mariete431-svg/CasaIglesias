@@ -23,6 +23,8 @@ export const he: Dict = {
     scrollHint: "גללו כדי לגלות",
     language: "שפה",
     blogOnlySpanish: "(בספרדית)",
+    footerCta: "נתחיל", footerCtaEm: "את האתר שלך?",
+    footerStudio: "הסטודיו", footerFree: "בחינם", footerContact: "יצירת קשר",
   },
   cursor: { book: "לקבוע", see: "לצפייה", open: "לפתוח", close: "לסגור", write: "לכתוב", create: "ליצור" },
   effects: {
@@ -40,6 +42,7 @@ export const he: Dict = {
     subtitle2: "תשומת לב לפרטים, דיסקרטיות ועבודה עשויה היטב.",
     book: "לקביעת שיחה", prices: "למחירים",
     bottomLeft: "CASA IGLESIAS · מאת מריו איגלסיאס",
+    projects: "לצפייה בפרויקטים",
   },
   start: {
     label: "01 / מתחילים כאן",
@@ -103,6 +106,7 @@ export const he: Dict = {
     intro: "עבודות מההתחלה ועד הסוף: עיצוב, מיתוג ואתר.",
     filter: "סינון פרויקטים לפי סוג",
     newTab: "נפתח בלשונית חדשה",
+    prev: "הפרויקט הקודם", next: "הפרויקט הבא", visit: "לאתר", gallery: "הפרויקטים של Casa Iglesias",
     items: {
       brizna: "הלקוח הראשון שלי: אתר עם וידאו, סבון בהתאמה אישית, תורים וביקורות, וזהות מותג לחנות סבונים בעבודת יד.",
       obra: "אתר לחברת שיפוצים, עם מחשבון הצעות מחיר ותמונות לפני ואחרי (פרויקט תרגול).",

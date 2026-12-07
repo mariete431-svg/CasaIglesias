@@ -22,6 +22,8 @@ export const it: Dict = {
     scrollHint: "Scorri per scoprire",
     language: "Lingua",
     blogOnlySpanish: "(in spagnolo)",
+    footerCta: "Iniziamo", footerCtaEm: "il tuo sito?",
+    footerStudio: "Studio", footerFree: "Gratis", footerContact: "Contatti",
   },
   cursor: { book: "Prenota", see: "Vedi", open: "Apri", close: "Chiudi", write: "Scrivi", create: "Crea" },
   effects: {
@@ -39,6 +41,7 @@ export const it: Dict = {
     subtitle2: "Cura del dettaglio, discrezione e lavoro fatto bene.",
     book: "Prenota una call", prices: "Vedi i prezzi",
     bottomLeft: "CASA IGLESIAS · DI MARIO IGLESIAS",
+    projects: "Vedi i progetti",
   },
   start: {
     label: "01 / INIZIA DA QUI",
@@ -102,6 +105,7 @@ export const it: Dict = {
     intro: "Lavori fatti dall'inizio alla fine: design, brand e sito.",
     filter: "Filtra i progetti per tipo",
     newTab: "si apre in una nuova scheda",
+    prev: "Progetto precedente", next: "Progetto successivo", visit: "Vedi il sito", gallery: "Progetti di Casa Iglesias",
     items: {
       brizna: "Il mio primo cliente: sito con video, saponi su misura, appuntamenti e recensioni, più l'identità del brand per un negozio di saponi artigianali.",
       obra: "Sito per un'impresa di ristrutturazioni, con calcolatore di preventivi e prima e dopo (progetto di prova).",
