@@ -1,4 +1,16 @@
+# casaiglesias.es — Casa Iglesias, estudio de diseño web en Santa Cruz de Tenerife
+#
+# Todos los buscadores y asistentes de IA pueden leer la web:
+# Googlebot, Bingbot, OAI-SearchBot (búsqueda de ChatGPT), PerplexityBot, Claude-SearchBot...
+# Los rastreadores que entrenan IA (GPTBot, ClaudeBot, Google-Extended) también están permitidos.
+# Para no dejar entrenar IA con la web, añade un bloque así por cada uno:
+#   User-agent: GPTBot
+#   Disallow: /
+
 User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
 Allow: /
 
 Sitemap: https://casaiglesias.es/sitemap.xml

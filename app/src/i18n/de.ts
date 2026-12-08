@@ -168,6 +168,8 @@ export const de: Dict = {
     intro: "Deine Frage ist nicht dabei? Schreib mir und ich antworte innerhalb von 24 Stunden.",
     ask: "Eine Frage stellen",
     items: [
+      { q: "Was kostet eine Website für ein Unternehmen?", a: "Bei Casa Iglesias kostet die Basis-Website 390 €, die Business-Website 790 € und die Buchungs-Website 1.290 €, jeweils zzgl. IGIC. Eine Marke gibt es ab 190 €. Die Wartung ist optional: 29 € im Monat." },
+      { q: "Welches Paket passt zu mir?", a: "Basis, wenn du bei Google gefunden werden und Anfragen bekommen willst. Business, wenn du deine Leistungen auf mehreren Seiten in Ruhe zeigen willst. Buchungen, wenn du mit Terminen arbeitest und deine Kunden selbst buchen sollen." },
       { q: "Wie lange dauert es, bis die Website fertig ist?", a: "Das hängt vom Paket ab: Basis dauert 1–2 Wochen, Business etwa 3 und Buchungen etwa 4. Im Angebot nenne ich dir die genauen Termine." },
       { q: "Wie wird bezahlt?", a: "Die Hälfte zum Start und die andere Hälfte, wenn die Website fertig ist und sie dir gefällt. Es sind Festpreise: Was im Angebot steht, zahlst du." },
       { q: "Ich habe keine Texte und keine Fotos. Ist das ein Problem?", a: "Nein. Ich helfe dir beim Schreiben der Texte und sage dir, welche Fotos nötig sind und wie du sie mit dem Handy machst. Hast du keine, suchen wir hochwertige Fotos, die zu deinem Unternehmen passen." },

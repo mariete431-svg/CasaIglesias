@@ -169,6 +169,8 @@ export const es = {
     intro: "¿No encuentras la tuya? Escríbeme y te respondo en menos de 24 horas.",
     ask: "Hacer una pregunta",
     items: [
+      { q: "¿Cuánto cuesta una web para un negocio?", a: "Con Casa Iglesias, la web Esencial cuesta 390 €, la de Negocio 790 € y la de Reservas 1.290 €, más IGIC. La marca va desde 190 €. El mantenimiento es opcional: 29 € al mes." },
+      { q: "¿Qué paquete me conviene?", a: "La Esencial, si quieres empezar a salir en Google y que te escriban. La de Negocio, si quieres enseñar tus servicios con calma en varias páginas. La de Reservas, si trabajas con cita y quieres que tus clientes reserven solos." },
       { q: "¿Cuánto se tarda en tener la web?", a: "Depende del paquete: la Esencial está en 1–2 semanas, la de Negocio en unas 3 y la de Reservas en unas 4. En la propuesta te doy las fechas exactas." },
       { q: "¿Cómo se paga?", a: "La mitad al empezar y la otra mitad cuando la web está lista y te gusta. Los precios son cerrados: lo que pone el presupuesto es lo que pagas." },
       { q: "No tengo textos ni fotos, ¿es un problema?", a: "No. Te ayudo a escribir los textos y te digo qué fotos hacen falta y cómo hacerlas con el móvil. Si no tienes, buscamos fotos de calidad que encajen con tu negocio." },

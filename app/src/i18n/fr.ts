@@ -168,6 +168,8 @@ export const fr: Dict = {
     intro: "Vous ne trouvez pas la vôtre ? Écrivez-moi et je vous réponds en moins de 24 heures.",
     ask: "Poser une question",
     items: [
+      { q: "Combien coûte un site pour une entreprise ?", a: "Chez Casa Iglesias, le site Essentiel coûte 390 €, le site Business 790 € et le site Réservations 1 290 €, plus IGIC. L'identité de marque commence à 190 €. La maintenance est facultative : 29 € par mois." },
+      { q: "Quel pack me convient ?", a: "L'Essentiel, si vous voulez apparaître sur Google et recevoir des messages. Le Business, si vous voulez présenter vos services en détail sur plusieurs pages. Réservations, si vous travaillez sur rendez-vous et voulez que vos clients réservent seuls." },
       { q: "Combien de temps faut-il pour avoir le site ?", a: "Cela dépend du pack : l'Essentiel prend 1 à 2 semaines, le Business environ 3 et celui avec Réservations environ 4. Je vous donne les dates exactes dans la proposition." },
       { q: "Comment se passe le paiement ?", a: "La moitié au début et l'autre moitié quand le site est prêt et qu'il vous plaît. Les prix sont fixes : ce qui figure sur le devis, c'est ce que vous payez." },
       { q: "Je n'ai ni textes ni photos, est-ce un problème ?", a: "Non. Je vous aide à rédiger les textes et je vous dis quelles photos il faut et comment les prendre avec votre téléphone. Si vous n'en avez pas, nous trouvons des photos de qualité adaptées à votre activité." },

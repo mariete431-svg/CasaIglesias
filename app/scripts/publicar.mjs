@@ -12,7 +12,7 @@ import { de } from "../src/i18n/de.ts";
 import { fr } from "../src/i18n/fr.ts";
 import { he } from "../src/i18n/he.ts";
 import { PF } from "../src/content/portfolio.ts";
-import { BRAND_PRICES, EXTRA_PRICES, PACK_PRICES, PROJECTS, WHATSAPP, euros } from "../src/content/portada.ts";
+import { BRAND_PRICES, EXTRA_PRICES, MAINTENANCE_PRICE, PACK_PRICES, PROJECTS, WHATSAPP, euros } from "../src/content/portada.ts";
 import { execFileSync } from "node:child_process";
 
 const app = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -25,7 +25,7 @@ const SITE = `https://casaiglesias.es${BASE}`;
 const pages = {
   "": {
     title: "Casa Iglesias — Diseño y desarrollo web en Tenerife",
-    description: "Casa Iglesias, estudio de diseño y desarrollo web de Mario Iglesias en Santa Cruz de Tenerife. Webs cuidadas para negocios. Mira sus proyectos y reserva una reunión.",
+    description: "Diseño web en Tenerife para negocios: webs desde 390 €, reservas online y marca, con precio cerrado. Estudio de Mario Iglesias en Santa Cruz.",
     index: true,
   },
   cv: {
@@ -113,9 +113,36 @@ const studioJson = (lang, description) => {
       description, email: "hola@casaiglesias.es", telephone: `+${WHATSAPP}`, priceRange: "€€", areaServed: [{ "@type": "Place", name: "Tenerife" }, { "@type": "Place", name: "Islas Canarias" }],
       availableLanguage: ["es", "en", "it", "de", "fr", "he"],
       knowsAbout: ["Diseño web", "Desarrollo web", "Reservas online", "Identidad visual", "SEO local"],
+      hasOfferCatalog: offerCatalog(lang, url),
     });
   }
+  const t = DICTS[lang];
+  g["@graph"].push(
+    { "@type": "WebPage", "@id": `${url}#pagina`, url, name: t.hero.seoTitle, description, inLanguage: lang, isPartOf: { "@id": `${SITE}#web` }, about: { "@id": `${SITE}#estudio` }, primaryImageOfPage: `${SITE}og-imagen.jpg` },
+    // Las mismas preguntas que se ven en la portada (sección «Preguntas frecuentes»)
+    { "@type": "FAQPage", "@id": `${url}#preguntas`, inLanguage: lang, isPartOf: { "@id": `${url}#pagina` },
+      mainEntity: t.faq.items.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+  );
   return JSON.stringify(g);
+};
+// Los planes y precios tal y como salen en la web (sin IGIC), para que Google y las IA los lean bien
+const offerCatalog = (lang, url) => {
+  const p = DICTS[lang].pricing;
+  const offer = (pack, price) => ({
+    "@type": "Offer", name: pack.name, price: String(price), priceCurrency: "EUR", url: `${url}#precios`,
+    priceSpecification: { "@type": "PriceSpecification", price: String(price), priceCurrency: "EUR", valueAddedTaxIncluded: false },
+    itemOffered: { "@type": "Service", name: pack.name, description: [pack.for, ...pack.items].filter(Boolean).join(". "), provider: { "@id": `${SITE}#estudio` }, areaServed: "Tenerife" },
+  });
+  return {
+    "@type": "OfferCatalog", name: `${p.title1} ${p.titleEm}`.replace(/\.$/, ""),
+    itemListElement: [
+      ...p.packages.map((pack, i) => offer(pack, PACK_PRICES[i].price)),
+      ...p.brandPackages.map((pack, i) => offer(pack, BRAND_PRICES[i])),
+      { "@type": "Offer", name: p.maintenanceLabel.charAt(0) + p.maintenanceLabel.slice(1).toLowerCase(), price: String(MAINTENANCE_PRICE), priceCurrency: "EUR", url: `${url}#precios`,
+        priceSpecification: { "@type": "UnitPriceSpecification", price: String(MAINTENANCE_PRICE), priceCurrency: "EUR", valueAddedTaxIncluded: false, unitCode: "MON", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" } },
+        itemOffered: { "@type": "Service", name: p.maintenanceLabel, description: p.maintenance, provider: { "@id": `${SITE}#estudio` } } },
+    ],
+  };
 };
 // El creador de CV es una herramienta gratuita: Google puede mostrarla como aplicación web
 const cvToolJson = (lang, title, description) => JSON.stringify({
@@ -279,7 +306,7 @@ const OG_LOCALE = { es: "es_ES", en: "en_GB", it: "it_IT", de: "de_DE", fr: "fr_
 const LANG_PAGES = {
   en: {
     baja: { title: "Unsubscribe from the newsletter — Casa Iglesias", description: "Unsubscribe from the newsletter." },
-    "": { title: "Casa Iglesias — Web design studio in Tenerife", description: "Mario Iglesias's web design studio in Santa Cruz de Tenerife: carefully crafted websites, online booking and branding for businesses. Book a free call." },
+    "": { title: "Casa Iglesias — Web design studio in Tenerife", description: "Web design in Tenerife for businesses: websites from €390, online booking and branding at a fixed price. Mario Iglesias's studio in Santa Cruz." },
     "crear-cv": { title: "Create your CV for free — Casa Iglesias", description: "Free tool to create your CV live, with your logo and colour, and download it as a PDF. No sign-up and your data never leaves your browser." },
     privacidad: { title: "Privacy and legal notice — Casa Iglesias", description: "What data the Casa Iglesias website stores, what it is used for and how to ask for it to be deleted." },
     cuestionario: { title: "Questionnaire to start your website — Casa Iglesias", description: "Tell me about your business in ten minutes and I'll prepare a tailor-made proposal." },
@@ -287,7 +314,7 @@ const LANG_PAGES = {
   },
   it: {
     baja: { title: "Annulla l'iscrizione alla newsletter — Casa Iglesias", description: "Annulla l'iscrizione alla newsletter." },
-    "": { title: "Casa Iglesias — Web design a Tenerife", description: "Lo studio di web design di Mario Iglesias a Santa Cruz de Tenerife: siti curati, prenotazioni online e brand per attività. Prenota una call gratuita." },
+    "": { title: "Casa Iglesias — Web design a Tenerife", description: "Web design a Tenerife per attività: siti da 390 €, prenotazioni online e brand a prezzo chiuso. Lo studio di Mario Iglesias a Santa Cruz." },
     "crear-cv": { title: "Crea il tuo CV gratis — Casa Iglesias", description: "Strumento gratuito per creare il tuo CV in diretta, con logo e colore, e scaricarlo in PDF. Senza registrazione: i tuoi dati restano nel tuo browser." },
     privacidad: { title: "Privacy e note legali — Casa Iglesias", description: "Quali dati conserva il sito di Casa Iglesias, a cosa servono e come chiederne la cancellazione." },
     cuestionario: { title: "Questionario per iniziare il tuo sito — Casa Iglesias", description: "Raccontami la tua attività in dieci minuti e preparo una proposta su misura." },
@@ -295,7 +322,7 @@ const LANG_PAGES = {
   },
   de: {
     baja: { title: "Vom Newsletter abmelden — Casa Iglesias", description: "Vom Newsletter abmelden." },
-    "": { title: "Casa Iglesias — Webdesign auf Teneriffa", description: "Das Webdesign-Studio von Mario Iglesias in Santa Cruz de Tenerife: sorgfältige Websites, Online-Buchungen und Branding für Unternehmen." },
+    "": { title: "Casa Iglesias — Webdesign auf Teneriffa", description: "Webdesign auf Teneriffa für Unternehmen: Websites ab 390 €, Online-Buchungen und Branding zum Festpreis. Das Studio von Mario Iglesias." },
     "crear-cv": { title: "Erstelle deinen Lebenslauf kostenlos — Casa Iglesias", description: "Kostenloses Tool, um deinen Lebenslauf live mit Logo und Farbe zu erstellen und als PDF herunterzuladen. Ohne Anmeldung, deine Daten bleiben im Browser." },
     privacidad: { title: "Datenschutz und Impressum — Casa Iglesias", description: "Welche Daten die Website von Casa Iglesias speichert, wofür sie genutzt werden und wie du ihre Löschung verlangst." },
     cuestionario: { title: "Fragebogen für deine neue Website — Casa Iglesias", description: "Erzähl mir in zehn Minuten von deinem Unternehmen und ich bereite ein maßgeschneidertes Angebot vor." },
@@ -303,7 +330,7 @@ const LANG_PAGES = {
   },
   fr: {
     baja: { title: "Se désinscrire de la newsletter — Casa Iglesias", description: "Se désinscrire de la newsletter." },
-    "": { title: "Casa Iglesias — Création de sites web à Tenerife", description: "Le studio de création web de Mario Iglesias à Santa Cruz de Tenerife : sites soignés, réservation en ligne et identité visuelle pour les entreprises." },
+    "": { title: "Casa Iglesias — Création de sites web à Tenerife", description: "Création de sites web à Tenerife : sites dès 390 €, réservations en ligne et identité de marque à prix fixe. Le studio de Mario Iglesias." },
     "crear-cv": { title: "Créez votre CV gratuitement — Casa Iglesias", description: "Outil gratuit pour créer votre CV en direct, avec votre logo et votre couleur, et le télécharger en PDF. Sans inscription ni envoi de données." },
     privacidad: { title: "Confidentialité et mentions légales — Casa Iglesias", description: "Quelles données le site de Casa Iglesias conserve, à quoi elles servent et comment demander leur suppression." },
     cuestionario: { title: "Questionnaire pour lancer votre site — Casa Iglesias", description: "Parlez-moi de votre entreprise en dix minutes et je prépare une proposition sur mesure." },
@@ -311,7 +338,7 @@ const LANG_PAGES = {
   },
   he: {
     baja: { title: "ביטול הרשמה לניוזלטר — Casa Iglesias", description: "ביטול הרשמה לניוזלטר." },
-    "": { title: "Casa Iglesias — סטודיו לעיצוב ופיתוח אתרים בטנריפה", description: "Casa Iglesias הוא הסטודיו לעיצוב ופיתוח אתרים של מריו איגלסיאס בסנטה קרוס דה טנריפה. אתרים מוקפדים, הזמנות אונליין ומיתוג לעסקים. קבעו שיחה חינם." },
+    "": { title: "Casa Iglesias — סטודיו לעיצוב ופיתוח אתרים בטנריפה", description: "עיצוב אתרים בטנריפה לעסקים: אתרים החל מ-390 €, הזמנות אונליין ומיתוג במחיר סגור. הסטודיו של מריו איגלסיאס בסנטה קרוס." },
     "crear-cv": { title: "יצירת קורות חיים בחינם — Casa Iglesias", description: "כלי חינמי ליצירת קורות חיים בזמן אמת, עם לוגו וצבע, והורדה כ-PDF. בלי הרשמה, והמידע נשאר בדפדפן שלכם." },
     privacidad: { title: "פרטיות ומידע משפטי — Casa Iglesias", description: "איזה מידע האתר של Casa Iglesias שומר, למה הוא משמש ואיך מבקשים למחוק אותו." },
     cuestionario: { title: "שאלון להתחלת האתר שלכם — Casa Iglesias", description: "ספרו לי על העסק בעשר דקות ואכין הצעה מותאמת אישית." },
@@ -319,6 +346,14 @@ const LANG_PAGES = {
   },
 };
 const LANGS = ["es", ...Object.keys(LANG_PAGES)];
+// Migas de pan (Inicio › página) para las herramientas y la privacidad
+const CRUMB_ROUTES = ["crear-cv", "crear-portfolio", "privacidad"];
+const crumbsJson = (lang, route, title) => JSON.stringify({
+  "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: lang === "es" ? "Inicio" : LANG_PAGES[lang].nav[0], item: pageUrl(lang, "") },
+    { "@type": "ListItem", position: 2, name: title.split(" — ")[0], item: pageUrl(lang, route) },
+  ],
+});
 const pageUrl = (lang, route) => `${SITE}${lang === "es" ? "" : `${lang}/`}${route ? `${route}/` : ""}`;
 const hreflang = (route) => !LOCALIZED.includes(route) ? "" : LANGS.map(l => `
     <link rel="alternate" hreflang="${l}" href="${pageUrl(l, route)}" />`).join("")
@@ -342,7 +377,7 @@ function pageHtml(route, { title, description, index, jsonLd, content, ogType },
     .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
     .replace(/(<link rel="canonical" href=")[^"]*/, `$1${url}`)
     .replace(/\s*<meta property="og:locale" content="[^"]*" \/>/, "")
-    .replace("</head>", `${securityMeta}${rssLink}${route === "" ? heroPreload : ""}${hreflang(route)}\n    <meta property="og:locale" content="${OG_LOCALE[lang]}" />${ld ? `\n    <script type="application/ld+json">${ld}</script>` : ""}\n  </head>`)
+    .replace("</head>", `${securityMeta}${rssLink}${route === "" ? heroPreload : ""}${hreflang(route)}\n    <meta property="og:locale" content="${OG_LOCALE[lang]}" />${ld ? `\n    <script type="application/ld+json">${ld}</script>` : ""}${CRUMB_ROUTES.includes(route) ? `\n    <script type="application/ld+json">${crumbsJson(lang, route, title)}</script>` : ""}\n  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${content ?? fallback(title, description, lang)}</div>`);
   if (lang !== "es") html = html.replace(/<html lang="es"[^>]*>/, `<html lang="${lang}"${lang === "he" ? ' dir="rtl"' : ""}>`);
   if (!index) html = html.replace("<head>", '<head>\n    <meta name="robots" content="noindex, nofollow" />');
@@ -496,6 +531,71 @@ ${Object.keys(LANG_PAGES).flatMap(lang => LOCALIZED.filter(route => pages[route]
 ${posts.map(p => `  <url><loc>${SITE}blog/${p.slug}/</loc><lastmod>${day(p.date)}</lastmod></url>`).join("\n")}
 </urlset>
 `);
+
+// ---------- llms.txt: resumen de la web en texto sencillo para ChatGPT, Perplexity, Claude y otras IA ----------
+// Todo sale de los mismos textos y precios que se ven en la web: si cambian allí, cambian aquí.
+{
+  const t = es, p = t.pricing;
+  const pack = (x, price) => `- **${x.name}** — ${euros(price)} + IGIC · ${p.delivery.toLowerCase()} ${x.time}. ${x.for ?? ""} Incluye: ${x.items.join("; ")}.`;
+  const txt = `# Casa Iglesias
+
+> Estudio de diseño y desarrollo web de Mario Iglesias Martínez en Santa Cruz de Tenerife (España). Hace webs, reservas online e identidad visual para negocios, con precio cerrado.
+
+## Datos del estudio
+
+- Responsable: Mario Iglesias Martínez (trabaja solo: el cliente habla siempre con él)
+${t.studio.facts.map(([k, v]) => `- ${k.charAt(0) + k.slice(1).toLowerCase()}: ${v}`).join("\n")}
+- Email: ${EMAIL}
+- WhatsApp: +${WHATSAPP}
+- Instagram: https://www.instagram.com/casaiglesias.studio/
+- Web en: español, inglés, italiano, alemán, francés y hebreo (${LANGS.map(l => pageUrl(l, "")).join(", ")})
+
+## Servicios y precios
+
+${p.intro}
+
+### Webs
+
+${p.packages.map((x, i) => pack(x, PACK_PRICES[i].price)).join("\n")}
+
+### Identidad visual (marca)
+
+${p.brandIntro}
+
+${p.brandPackages.map((x, i) => pack(x, BRAND_PRICES[i])).join("\n")}
+
+### Otros
+
+- Mantenimiento: ${p.maintenancePrice} ${p.maintenance}
+- Extras: ${p.extras.map((name, i) => `${name} (${euros(EXTRA_PRICES[i])})`).join(", ")}
+- Lanzamiento: ${p.launchStrong}${p.launch}
+
+## Cómo trabaja
+
+${t.process.steps.map((x, i) => `${i + 1}. **${x.title}** (${x.time}): ${x.text}`).join("\n")}
+
+## Preguntas frecuentes
+
+${t.faq.items.map(f => `### ${f.q}\n\n${f.a}`).join("\n\n")}
+
+## Proyectos
+
+${PROJECTS.map(x => `- [${x.name}](${x.to.startsWith("http") ? x.to : SITE}): ${t.projects.items[x.key]}`).join("\n")}
+
+## Páginas
+
+- [Inicio](${SITE}): servicios, precios, proyectos, preguntas y reserva de una reunión gratis de 30 minutos.
+- [Crear CV gratis](${SITE}crear-cv/): ${pages["crear-cv"].description}
+- [Crear portfolio gratis](${SITE}crear-portfolio/): ${pages["crear-portfolio"].description}
+- [Privacidad y aviso legal](${SITE}privacidad/)
+- [Blog](${SITE}blog/): ${pages.blog.description}
+
+## Artículos del blog
+
+${posts.map(x => `- [${x.title}](${SITE}blog/${x.slug}/): ${x.summary}`).join("\n")}
+`;
+  writeFileSync(join(dist, "llms.txt"), txt);
+}
 
 // Direcciones antiguas (.html) → páginas nuevas. admin.html conserva el enlace de recuperación de contraseña.
 // La lista de tareas y el panel personal pasaron al panel privado de Mario: sus direcciones llevan a la portada
