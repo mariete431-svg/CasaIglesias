@@ -716,3 +716,6 @@ body { background: #F3ECDF; color: #2A1519; }
 /* Instagram: las fotos solo se cargan al pulsar */
 .ci-insta-load { display: grid; justify-items: start; gap: 12px; margin-top: 28px; padding: 26px; border: 1px dashed var(--ci-line); border-radius: 16px; }
 .ci-insta-load p { margin: 0; font-size: 14px; color: var(--ci-soft); }
+
+/* Panel: botones de arriba (copia + cerrar sesión) */
+.admin-top-actions { display: flex; gap: 12px; flex-wrap: wrap; }

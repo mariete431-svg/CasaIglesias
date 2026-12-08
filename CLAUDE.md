@@ -4,7 +4,7 @@ Mario habla español y está aprendiendo: explícale todo con pasos sencillos y 
 
 ## Cómo se trabaja
 
-- El código está en `app/` (React + Vite). `npm run build` (dentro de `app/`) genera la web y la copia a la raíz del repositorio, que es lo que publica GitHub Pages. Nunca edites a mano los archivos de la raíz generados (`index.html`, `assets/`, `blog/`, `cv/`…).
+- El código está en `app/` (React + Vite). `npm run build` (dentro de `app/`) genera la web y la copia a la raíz del repositorio, que es lo que publica GitHub Pages mediante la tarea «Publicar web» (`.github/workflows/publicar.yml`), que deja fuera `app/`, `CLAUDE.md`, `README.md` y `.github/`. Copia de los datos: botón «Descargar copia» del panel /admin (función `copia_datos`), una vez al mes. Nunca edites a mano los archivos de la raíz generados (`index.html`, `assets/`, `blog/`, `cv/`…).
 - Cada cambio va en una rama nueva desde `origin/main` y una propuesta (pull request). Mario la acepta él mismo; tú no puedes aceptarla. Antes de decir que algo está publicado, comprueba con `gh pr view` que la propuesta está en estado MERGED.
 - Colores (estilo C, desde el 7/12/2026): fondo marfil `#F3ECDF`, texto `#2A1519` y la palabra clave de los títulos en burdeos `#5E1624`, sin cursiva. Títulos en Inter fina. El pie va en burdeos con detalles amarillo bebé. Las reglas están al final de `app/src/casa.css` (que manda sobre `styles.css`). Nada de objetos volando: el movimiento es elegante y respeta "Reducir movimiento".
 

@@ -1,0 +1,41 @@
+# Publica casaiglesias.es en GitHub Pages cada vez que se fusiona un cambio en main.
+# Solo sube la web construida: el código (app/), las notas (CLAUDE.md, README.md)
+# y la configuración (.github/) se quedan fuera y ya no se pueden abrir desde la web.
+name: Publicar web
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Preparar solo la web (sin archivos internos)
+        run: |
+          mkdir _site
+          rsync -a ./ _site/ \
+            --exclude '/_site' --exclude '/.git' --exclude '/.github' --exclude '/app' \
+            --exclude '/CLAUDE.md' --exclude '/README.md' --exclude '/.gitignore'
+          test -f _site/index.html && test -f _site/CNAME && test -d _site/assets
+          echo "Archivos a publicar: $(find _site -type f | wc -l)"
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: despliegue
+        uses: actions/deploy-pages@v5

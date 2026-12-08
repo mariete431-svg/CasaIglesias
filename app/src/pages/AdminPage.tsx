@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { markOwnDevice } from "@/lib/visitas";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import { ArrowRight, Eye, EyeOff, LogOut, Trash2, X } from "lucide-react";
+import { ArrowRight, Download, Eye, EyeOff, LogOut, Trash2, X } from "lucide-react";
 import type { Session } from "@supabase/supabase-js";
 import { Button } from "@/components/ui/button";
 import { HeroTitle, Reveal } from "@/components/EditorialEffects";
@@ -182,6 +182,22 @@ function Dashboard({ email }: { email: string }) {
   }, []);
   useEffect(() => { loadPendingMessages(); }, [loadPendingMessages]);
 
+  // Copia de seguridad: Supabase gratis no guarda copias, así que Mario se descarga una al mes
+  const [saving, setSaving] = useState(false);
+  const downloadBackup = async () => {
+    setSaving(true);
+    const { data, error } = await supabase.rpc("copia_datos");
+    setSaving(false);
+    if (error || !data) return toast("No se ha podido preparar la copia.", true);
+    const day = new Date().toLocaleDateString("sv-SE", { timeZone: ZONE });
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = `copia-casaiglesias-${day}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast("Copia descargada. Guárdala en una carpeta segura.");
+  };
+
   const now = Date.now();
   const active = bookings.filter(b => b.status !== "cancelada");
   const pending = bookings.filter(b => b.status === "pendiente").length;
@@ -191,7 +207,10 @@ function Dashboard({ email }: { email: string }) {
   return <section className="section-pad" style={{ paddingTop: 150 }}><div className="section-wrap">
     <div className="admin-top">
       <div><Reveal immediate><p className="eyebrow hero-eyebrow"><span className="eyebrow-line" /> PANEL PRIVADO · {email.toUpperCase()}</p></Reveal><HeroTitle lines={["Hola,", "Mario."]} id="admin-title" delay={.1} /></div>
-      <Button variant="outlineLuxury" onClick={() => supabase.auth.signOut()}>Cerrar sesión <LogOut /></Button>
+      <div className="admin-top-actions">
+        <Button variant="outlineLuxury" onClick={downloadBackup} disabled={saving} title="Guarda en tu ordenador todos los datos de la web (hazlo una vez al mes)">{saving ? "Preparando…" : "Descargar copia"} <Download /></Button>
+        <Button variant="outlineLuxury" onClick={() => supabase.auth.signOut()}>Cerrar sesión <LogOut /></Button>
+      </div>
     </div>
 
     <Reveal><div className="admin-stats">
