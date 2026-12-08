@@ -1,17 +1,13 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Plus } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { EditorialMarquee, Entrance, introPending, Reveal, Stamp, useMotionPreference } from "@/components/EditorialEffects";
-import { Contact, CvMagnet, Faq, InstagramFeed, Newsletter, Process, SectionHead, sectionLabel } from "@/components/HomeSections";
+import { Contact, CvMagnet, Faq, InstagramFeed, Newsletter, Process, SectionHead, sectionLabel, WHATSAPP_URL } from "@/components/HomeSections";
 import { BrandSeal, usePageTitle } from "@/components/SiteChrome";
-import { asset, loadSupabase } from "@/lib/asset";
-import { capitalize, dayKey } from "@/lib/appointments";
-import { LOCALES, useLang, useLocalize, useT } from "@/i18n";
+import { asset } from "@/lib/asset";
+import { useLocalize, useT } from "@/i18n";
 import { BRAND_PLANS, BRAND_PRICES, EXTRA_PRICES, PACK_PRICES, PROJECTS, WEB_PLANS, euros, type Kind, type PlanId } from "@/content/portada";
 import { QuoteWizard, type QuotePlan } from "@/components/QuoteWizard";
-
-// El calendario de reservas solo se descarga al abrir su desplegable
-const BookingChat = lazy(() => import("@/components/BookingChat").then(m => ({ default: m.BookingChat })));
 
 export const CV_PDF = asset("cv-mario-iglesias.pdf");
 
@@ -68,6 +64,7 @@ function Hero({ ready }: { ready: boolean }) {
         <a className="ci-btn is-yellow" href="#reservar" data-cursor={t.cursor.book}>{t.hero.book} <ArrowUpRight /></a>
         <a className="ci-btn is-line" href="#proyectos">{t.hero.projects} <ArrowUpRight /></a>
       </motion.div>
+      <motion.p className="ci-hero-wa" {...enter(.58)}><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{t.hero.whatsapp} <ArrowRight /></a></motion.p>
       <motion.p className="ci-signature" {...enter(.65)}><BrandSeal size={34} /><span>{t.hero.bottomLeft}</span></motion.p>
     </div>
 
@@ -82,88 +79,25 @@ function Hero({ ready }: { ready: boolean }) {
         <div className="ci-screen">{SHOTS.map((p, i) => loaded.has(i) && <img key={p.key} className={i === active ? "is-on" : ""} src={asset(`proyectos/${p.shot}-movil.webp`)} alt="" width={360} height={720} decoding="async" />)}</div>
       </div>
       <div className="ci-showcase-caption">
-        <a href="#proyectos"><strong>{current.name}</strong><span>{kindLabel(current.kinds)}</span></a>
+        <a href="#proyectos"><strong>{current.name}</strong><span>{kindLabel(current.kinds)}</span><em className="ci-sample-tag">{current.sample ? t.hero.sample : t.hero.real}</em></a>
         <div className="ci-dots" role="group" aria-label={t.projects.gallery}>{SHOTS.map((p, i) =>
           <button key={p.key} type="button" aria-label={p.name} aria-pressed={i === active} onClick={() => { setActive(i); setPaused(true); }} />)}</div>
       </div>
       <div className="ci-hero-stamp"><Stamp show={ready} /></div>
     </motion.div>
   </div>
-    <div className="ci-hero-bottom"><div className="ci-wrap"><span>{t.hero.bottomLeft}</span><a href="#reservar">{t.chrome.scrollHint.toUpperCase()} ↓</a></div></div>
+    <div className="ci-hero-bottom"><div className="ci-wrap"><span aria-hidden="true" /><a href="#ventajas">{t.chrome.scrollHint.toUpperCase()} ↓</a></div></div>
   </section>;
 }
 
-/* ---------- 01 · Reservar una reunión (desplegable con el calendario real) ---------- */
-function StartHere({ label }: { label: string }) {
+/* ---------- 01 · Sin sorpresas: lo que el cliente sabe antes de empezar (todo sale de los precios y las preguntas) ---------- */
+function NoSurprises({ label }: { label: string }) {
   const t = useT();
-  const shortDay = new Intl.DateTimeFormat(LOCALES[useLang()], { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
-  const [open, setOpen] = useState(false);
-  const [days, setDays] = useState<string[] | null>(null);
-
-  // Los próximos huecos se piden al acercarse a esta sección, para no retrasar la portada
-  const sectionRef = useRef<HTMLElement>(null);
-  const [near, setNear] = useState(false);
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || !("IntersectionObserver" in window)) { setNear(true); return; }
-    const observer = new IntersectionObserver(entries => { if (entries[0]?.isIntersecting) { setNear(true); observer.disconnect(); } }, { rootMargin: "200px 0px" });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!near) return;
-    let active = true;
-    const load = () => {
-      const now = new Date();
-      const to = dayKey(new Date(now.getTime() + 45 * 86_400_000));
-      loadSupabase()
-        .then(({ bookingClient }) => bookingClient.rpc("get_available_days", { p_from: dayKey(now), p_to: to }))
-        .then(({ data, error }) => { if (active) setDays(!error && Array.isArray(data) ? data.slice(0, 3) : []); })
-        .catch(() => { if (active) setDays([]); });
-    };
-    // Safari antiguo no tiene requestIdleCallback: allí se espera un momento fijo
-    const hasIdle = typeof window.requestIdleCallback === "function";
-    const idle = hasIdle ? window.requestIdleCallback(load, { timeout: 3000 }) : window.setTimeout(load, 1500);
-    return () => {
-      active = false;
-      if (hasIdle) window.cancelIdleCallback(idle); else window.clearTimeout(idle);
-    };
-  }, [near]);
-
-  // Cualquier enlace a #reservar (cabecera, botones, sello, otras páginas) abre el calendario
-  useEffect(() => {
-    const openIfBooking = () => { if (window.location.hash === "#reservar") setOpen(true); };
-    const onClick = (event: MouseEvent) => {
-      const link = (event.target as Element).closest?.("a[href$='#reservar']");
-      if (!link) return;
-      setOpen(true);
-      // Bajar siempre hasta el calendario, aunque la dirección ya terminara en #reservar
-      window.setTimeout(() => document.getElementById("reservar")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
-    };
-    openIfBooking();
-    window.addEventListener("hashchange", openIfBooking);
-    document.addEventListener("click", onClick);
-    return () => { window.removeEventListener("hashchange", openIfBooking); document.removeEventListener("click", onClick); };
-  }, []);
-
-  const nextDays = days === null ? t.start.checking
-    : days.length ? `${t.start.next}: ${days.map(d => capitalize(shortDay.format(new Date(`${d}T12:00:00Z`)).replace(".", ""))).join(" · ")}`
-      : t.start.seeCalendar;
-
-  return <section ref={sectionRef} id="servicios" className="ci-section ci-start-section"><div className="ci-wrap">
+  return <section id="ventajas" className="ci-section ci-promise-section"><div className="ci-wrap">
     <SectionHead label={label} />
-    <h2 className="sr-only">{t.start.srTitle}</h2>
-    <Reveal><div id="reservar" className={`ci-start ${open ? "is-open" : ""}`}>
-      <button type="button" className="ci-start-toggle" aria-expanded={open} aria-controls="start-reservar" onClick={() => setOpen(v => !v)} data-cursor={open ? t.cursor.close : t.cursor.open}>
-        <span className="ci-start-icon" aria-hidden="true"><CalendarDays strokeWidth={1.2} /></span>
-        <span className="ci-start-text"><strong>{t.start.title1} <em>{t.start.titleEm}</em></strong><small>{t.start.meta} · {nextDays}</small></span>
-        <span className="ci-start-plus" aria-hidden="true"><Plus /></span>
-      </button>
-      <motion.div id="start-reservar" className="ci-start-panel" inert={!open} initial={false} animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }} transition={{ duration: .55, ease: EASE }}>
-        {open && <div className="ci-start-inner"><Suspense fallback={<p className="status-text">{t.start.opening}</p>}><BookingChat /></Suspense></div>}
-      </motion.div>
-    </div></Reveal>
+    <Reveal><div className="ci-intro"><h2>{t.promise.title1}<br /><em>{t.promise.titleEm}</em></h2></div></Reveal>
+    <ul className="ci-promise">{t.promise.items.map(([title, text], i) => <li key={title}><Reveal delay={i * .05}><strong>{title}</strong><p>{text}</p></Reveal></li>)}</ul>
+    <Reveal><p className="ci-promise-cta"><a className="ci-btn is-yellow" href="#reservar" data-cursor={t.cursor.book}>{t.hero.book} <ArrowUpRight /></a><span>{t.start.meta}</span></p></Reveal>
   </div></section>;
 }
 
@@ -179,6 +113,7 @@ function KindFilter({ value, onChange, label }: { value: string; onChange: (v: "
 
 function Projects({ label }: { label: string }) {
   const t = useT().projects;
+  const sampleLabel = useT().hero.sample;
   const local = useLocalize();
   const kindLabel = useKindLabel();
   const [kind, setKind] = useState<"todo" | Kind>("todo");
@@ -208,7 +143,7 @@ function Projects({ label }: { label: string }) {
         return <motion.div key={project.key} role="listitem" className={`ci-card ${project.shot ? "" : "is-own"}`} layout
           initial={{ opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .97 }} transition={{ duration: .4, ease: EASE }}>
           {project.shot ? <>
-            <header><h3>{project.name}</h3><span>{kindLabel(project.kinds)}</span></header>
+            <header><h3>{project.name}</h3><span>{kindLabel(project.kinds)}{project.sample && <em className="ci-sample-tag">{sampleLabel}</em>}</span></header>
             <a className="ci-stage" {...linkProps} tabIndex={-1} aria-hidden="true">
               <span className="ci-device ci-laptop"><span className="ci-device-bar"><i /><i /><i /></span><img src={asset(`proyectos/${project.shot}.webp`)} srcSet={`${asset(`proyectos/${project.shot}-640.webp`)} 640w, ${asset(`proyectos/${project.shot}.webp`)} 1200w`} sizes="(max-width: 1000px) 90vw, 560px" alt="" width={1200} height={750} loading="lazy" decoding="async" /></span>
               <span className="ci-device ci-phone"><img src={asset(`proyectos/${project.shot}-movil.webp`)} alt="" width={360} height={720} loading="lazy" decoding="async" /></span>
@@ -224,18 +159,19 @@ function Projects({ label }: { label: string }) {
 }
 
 /* ---------- 03 · Servicios y precios (cada plan abre el presupuesto por WhatsApp) ---------- */
-type Pack = { id: PlanId; name: string; price: number; time: string; tag?: string; items: string[] };
+type Pack = { id: PlanId; name: string; for?: string; price: number; time: string; tag?: string; items: string[] };
 
 function PriceCard({ pack, featured, onQuote }: { pack: Pack; featured?: boolean; onQuote: (plan: QuotePlan) => void }) {
   const t = useT();
   return <Reveal><article className={`ci-plan ${featured ? "is-featured" : ""}`}>
     {pack.tag && <span className="ci-plan-tag">{pack.tag}</span>}
     <span className="eyebrow">{pack.name}</span>
+    {pack.for && <p className="ci-plan-for">{pack.for}</p>}
     <p className="ci-plan-price">{euros(pack.price)}<small>{t.pricing.tax}</small></p>
     <p className="ci-plan-time">{t.pricing.delivery} {pack.time}</p>
     <ul>{pack.items.map(item => <li key={item}>{item}</li>)}</ul>
     <button type="button" className={`ci-btn ${featured ? "is-dark" : pack.tag ? "is-yellow" : "is-line"}`} data-cursor={t.cursor.open}
-      onClick={() => onQuote({ id: pack.id, name: pack.name, price: pack.price })}>{t.pricing.quote} <ArrowUpRight /></button>
+      onClick={() => onQuote({ id: pack.id, name: pack.name, price: pack.price })}>{t.pricing.choose(pack.name)} <ArrowUpRight /></button>
   </article></Reveal>;
 }
 
@@ -247,13 +183,13 @@ function Pricing({ label }: { label: string }) {
   return <section id="precios" className="ci-section"><div className="ci-wrap">
     <SectionHead label={label} />
     <Reveal><div className="ci-intro"><h2>{t.title1}<br /><em>{t.titleEm}</em></h2><p>{t.intro}</p></div></Reveal>
+    <Reveal><p className="ci-launch"><span className="eyebrow">{t.launchLabel}</span><span><strong>{t.launchStrong}</strong>{t.launch}</span></p></Reveal>
     <div className="ci-plans">{packages.map(pack => <PriceCard key={pack.id} pack={pack} featured={pack.id === "reservas"} onQuote={setQuote} />)}</div>
     <Reveal><div className="ci-subhead"><h3>{t.brandTitle} <em>{t.brandTitleEm}</em></h3><p>{t.brandIntro}</p></div></Reveal>
     <div className="ci-plans">{brandPackages.map(pack => <PriceCard key={pack.id} pack={pack} onQuote={setQuote} />)}</div>
     <Reveal><div className="ci-more">
       <div><span className="eyebrow">{t.maintenanceLabel}</span><p><strong>{t.maintenancePrice}</strong> {t.maintenance}</p></div>
       <div><span className="eyebrow">{t.extrasLabel}</span><p>{t.extras.map((name, i) => <span key={name}>{name} · <strong>{euros(EXTRA_PRICES[i]!)}</strong></span>)}</p></div>
-      <div><span className="eyebrow">{t.launchLabel}</span><p><strong>{t.launchStrong}</strong>{t.launch}</p></div>
     </div></Reveal>
     <AnimatePresence>{quote && <QuoteWizard key={quote.id} plan={quote} onClose={() => setQuote(null)} />}</AnimatePresence>
   </div></section>;
@@ -285,17 +221,17 @@ export default function Home() {
     <Entrance onReveal={() => setHeroReady(true)} />
     <main id="inicio" className="ci-home">
       <Hero ready={heroReady} />
-      <StartHere label={sectionLabel(t.start.label, 1)} />
+      <NoSurprises label={sectionLabel(t.promise.label, 1)} />
       <Projects label={sectionLabel(t.projects.label, 2)} />
       <Pricing label={sectionLabel(t.pricing.label, 3)} />
       <Process label={sectionLabel(t.process.label, 4)} />
       <EditorialMarquee />
       <Studio label={sectionLabel(t.studio.label, 5)} />
-      <CvMagnet />
       <Faq label={sectionLabel(t.faq.label, 6)} />
+      <Contact label={sectionLabel(t.contact.label, 7)} />
       <InstagramFeed />
       <Newsletter />
-      <Contact label={sectionLabel(t.contact.label, 7)} />
+      <CvMagnet />
     </main>
   </>;
 }

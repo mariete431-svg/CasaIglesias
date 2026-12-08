@@ -111,6 +111,9 @@ export function BookingChat() {
     else go("business", c.askBusiness);
   };
   const pickService = (option: string) => { setNeed(option); answer(option); go("day", c.slotsIntro); };
+  // A qué se dedica y qué necesita se pueden dejar para la reunión: así se reserva antes
+  const skipSector = () => { setSector(""); answer(c.skipLater); go("service", c.askService); };
+  const skipService = () => { setNeed(""); answer(c.skipLater); go("day", c.slotsIntro); };
   const pickDay = (key: string) => { setDay(key); setSlot(""); answer(longDay(key)); go("hour", c.pickHour(longDay(key))); };
   const pickSlot = (iso: string) => { setSlot(iso); answer(fTime(iso)); go(name ? "confirm" : "name", name ? c.ready : c.askName); };
   const otherDay = () => { setDay(""); setSlot(""); answer(c.otherDay); go("day", c.slotsIntro); };
@@ -219,6 +222,7 @@ export function BookingChat() {
 
         {stage === "service" && service?.options && <div className="ci-chat-chips">
           {service.options.map(o => <button key={o} type="button" onClick={() => pickService(o)}>{o}</button>)}
+          <button type="button" className="is-quiet" onClick={skipService}>{c.skipLater}</button>
         </div>}
 
         {stage === "day" && (days === null
@@ -238,6 +242,8 @@ export function BookingChat() {
               {slots.map(iso => <button key={iso} type="button" onClick={() => pickSlot(iso)}>{fTime(iso)}</button>)}
               <button type="button" className="is-quiet" onClick={otherDay}>{c.otherDay}</button>
             </div>)}
+
+        {stage === "sector" && <div className="ci-chat-chips"><button type="button" className="is-quiet" onClick={skipSector}>{c.skipLater}</button></div>}
 
         {stage === "phone" && <div className="ci-chat-chips"><button type="button" className="is-quiet" onClick={skipPhone}>{c.skipPhone}</button></div>}
 

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/EditorialEffects";
 import { PageHero, SectionHeading, usePageTitle } from "@/components/SiteChrome";
 import { newId, readStored, writeStored } from "@/lib/utils";
-import { useLang, useT } from "@/i18n";
+import { useLang, useLocalize, useT } from "@/i18n";
 import { Link } from "react-router-dom";
 import { DEFAULT_STYLE, type CvStyle } from "@/lib/cvStyle";
 
@@ -69,6 +69,7 @@ function Choice({ label, value, options, names, onChange }: {
 export default function BuilderPage() {
   const tr = useT();
   const t = tr.builder;
+  const local = useLocalize();
   const lang = useLang();
   usePageTitle(tr.meta.builder);
   const [cv, setCv] = useState<Draft>(loadDraft);
@@ -302,7 +303,7 @@ export default function BuilderPage() {
     <section className="faq-section section-pad" aria-labelledby="cv-faq"><div className="section-wrap">
       <SectionHeading label={t.faqLabel} />
       <div className="faq-grid">
-        <div className="faq-intro"><h2 id="cv-faq">{t.faqTitle[0]}<br /><em>{t.faqTitle[1]}</em></h2></div>
+        <div className="faq-intro"><h2 id="cv-faq">{t.faqTitle[0]}<br /><em>{t.faqTitle[1]}</em></h2><p className="tool-bridge"><Link to={local("/#precios")}>{tr.cv.bridge} →</Link></p></div>
         <div className="faq-list">{t.faqItems.map(item => <details className="faq-item" key={item.q}>
           <summary><span>{item.q}</span><span className="faq-plus" aria-hidden="true"><Plus /></span></summary>
           <p>{item.a}</p>

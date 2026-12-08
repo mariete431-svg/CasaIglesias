@@ -637,3 +637,44 @@ body { background: #F3ECDF; color: #2A1519; }
 .consent-row input { width: 24px; height: 24px; flex: 0 0 24px; }
 .desktop-nav .nav-link { min-width: 24px; justify-content: center; text-align: center; }
 .ci-cv-more a, .form-note a { display: inline-block; padding-block: 4px; }
+
+/* ===== Conversión (8 dic 2026): franja «Sin sorpresas», para quién es cada plan, oferta arriba y WhatsApp ===== */
+.ci-hero-wa { margin: 18px 0 0; font-size: 14px; }
+.ci-hero-wa a { display: inline-flex; align-items: center; gap: 6px; padding-block: 6px; color: var(--ci-soft); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in oklab, var(--ci-soft) 40%, transparent); }
+.ci-hero-wa a:hover { color: var(--ci-yellow); }
+.ci-hero-wa svg { width: 15px; height: 15px; }
+.ci-sample-tag { font-style: normal; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border: 1px solid var(--ci-line); border-radius: 99px; color: var(--ci-soft); white-space: nowrap; }
+.ci-showcase-caption .ci-sample-tag { align-self: center; }
+.ci-card header span .ci-sample-tag { margin-inline-start: 10px; }
+
+.ci-promise-section { padding-block: clamp(60px, 8vw, 100px); }
+.ci-promise { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-block: 1px solid var(--ci-line); }
+.ci-promise li { padding: 26px 22px 28px; border-inline-start: 1px solid var(--ci-line); }
+.ci-promise li:first-child { border-inline-start: 0; padding-inline-start: 0; }
+.ci-promise strong { display: block; font: 500 19px/1.2 var(--ci-disp); color: var(--ci-cream); margin-bottom: 8px; }
+.ci-promise p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ci-soft); }
+.ci-promise-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; margin: 34px 0 0; font-size: 13px; color: var(--ci-soft); }
+
+.ci-plan-for { margin: -4px 0 0; font-size: 14px; line-height: 1.45; color: var(--ci-cream); }
+.ci-plan.is-featured .ci-plan-for { color: inherit; }
+.ci-launch { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0 0 34px; padding: 14px 18px; border: 1px dashed color-mix(in oklab, var(--ci-yellow) 55%, transparent); border-radius: 8px; font-size: 14px; color: var(--ci-soft); }
+.ci-launch strong { color: var(--ci-yellow); font-weight: 600; }
+.ci-more { grid-template-columns: repeat(2, 1fr); }
+
+.ci-contact-wa { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; margin: 30px 0 0; font-size: 15px; color: var(--ci-soft); }
+.ci-contact-wa svg { width: 18px; height: 18px; }
+.tool-bridge { margin-top: 18px; font-size: 15px; }
+.tool-bridge a { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 1000px) {
+  .ci-promise { grid-template-columns: repeat(2, 1fr); }
+  .ci-promise li { border-inline-start: 0; padding-inline: 0 18px; border-top: 1px solid var(--ci-line); }
+  .ci-promise li:nth-child(-n + 2) { border-top: 0; }
+}
+@media (max-width: 700px) {
+  .ci-promise { grid-template-columns: 1fr; }
+  .ci-promise li { padding: 18px 0; }
+  .ci-promise li:nth-child(2) { border-top: 1px solid var(--ci-line); }
+  .ci-more { grid-template-columns: 1fr; }
+  .ci-showcase-caption .ci-sample-tag { display: inline-block; }
+}
