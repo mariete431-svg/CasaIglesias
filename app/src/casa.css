@@ -7,14 +7,15 @@
 /* Letra de reserva «Inter Fallback»: es Arial ajustada para ocupar lo mismo que Inter.
    Mientras Inter se descarga se ve esta, y al cambiar el texto no salta (CLS).
    Medidas tomadas en Chromium comparando el ancho de Inter con el de Arial (8/12/2026).
+   Si no hay Arial (Linux) se usa Liberation Sans, que mide exactamente lo mismo que Arial.
    Inter: ascendente 1984 y descendente 494 sobre 2048 → 96,875 % y 24,12 % divididos por size-adjust. */
-@font-face { font-family: "Inter Fallback"; font-weight: 100 300; src: local("Arial"), local("ArialMT");
+@font-face { font-family: "Inter Fallback"; font-weight: 100 300; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
   size-adjust: 104.62%; ascent-override: 92.6%; descent-override: 23.05%; line-gap-override: 0%; }
-@font-face { font-family: "Inter Fallback"; font-weight: 400; src: local("Arial"), local("ArialMT");
+@font-face { font-family: "Inter Fallback"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
   size-adjust: 106.26%; ascent-override: 91.17%; descent-override: 22.7%; line-gap-override: 0%; }
-@font-face { font-family: "Inter Fallback"; font-weight: 500; src: local("Arial"), local("ArialMT");
+@font-face { font-family: "Inter Fallback"; font-weight: 500; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
   size-adjust: 107.15%; ascent-override: 90.41%; descent-override: 22.51%; line-gap-override: 0%; }
-@font-face { font-family: "Inter Fallback"; font-weight: 600 900; src: local("Arial Bold"), local("Arial-BoldMT");
+@font-face { font-family: "Inter Fallback"; font-weight: 600 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
   size-adjust: 100.95%; ascent-override: 95.96%; descent-override: 23.89%; line-gap-override: 0%; }
 
 :root {
