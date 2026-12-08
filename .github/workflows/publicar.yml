@@ -1,7 +1,6 @@
 # Publica casaiglesias.es en GitHub Pages cada vez que se fusiona un cambio en main.
-# Solo sube la web construida: el código (app/), README.md y la configuración (.github/)
-# se quedan fuera. CLAUDE.md SÍ se publica (casaiglesias.es/CLAUDE.md) porque Mario
-# quiere que sus reglas sean públicas: no escribas en él nada privado.
+# Solo sube la web construida: el código (app/), las notas (CLAUDE.md, README.md)
+# y la configuración (.github/) se quedan fuera y ya no se pueden abrir desde la web.
 name: Publicar web
 
 on:
@@ -31,7 +30,7 @@ jobs:
           mkdir _site
           rsync -a ./ _site/ \
             --exclude '/_site' --exclude '/.git' --exclude '/.github' --exclude '/app' \
-            --exclude '/README.md' --exclude '/.gitignore'
+            --exclude '/CLAUDE.md' --exclude '/README.md' --exclude '/.gitignore'
           test -f _site/index.html && test -f _site/CNAME && test -d _site/assets
           echo "Archivos a publicar: $(find _site -type f | wc -l)"
       - uses: actions/configure-pages@v6
