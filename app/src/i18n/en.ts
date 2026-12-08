@@ -168,6 +168,8 @@ export const en: Dict = {
     intro: "Can't find yours? Write to me and I'll reply within 24 hours.",
     ask: "Ask a question",
     items: [
+      { q: "How much does a business website cost?", a: "With Casa Iglesias, the Essential website costs €390, the Business one €790 and the Booking one €1,290, plus IGIC. Branding starts at €190. Maintenance is optional: €29 a month." },
+      { q: "Which package is right for me?", a: "Essential, if you want to start showing up on Google and getting messages. Business, if you want to present your services properly over several pages. Booking, if you work by appointment and want customers to book on their own." },
       { q: "How long does it take to get the website?", a: "It depends on the package: Essential takes 1–2 weeks, Business about 3 and Booking about 4. I give you the exact dates in the proposal." },
       { q: "How do I pay?", a: "Half when we start and the other half when the website is ready and you're happy with it. Prices are fixed: what the quote says is what you pay." },
       { q: "I don't have copy or photos. Is that a problem?", a: "Not at all. I help you write the copy and tell you which photos are needed and how to take them with your phone. If you have none, we find quality photos that suit your business." },

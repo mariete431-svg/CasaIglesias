@@ -168,6 +168,8 @@ export const it: Dict = {
     intro: "Non trovi la tua domanda? Scrivimi e ti rispondo entro 24 ore.",
     ask: "Fai una domanda",
     items: [
+      { q: "Quanto costa un sito per un'attività?", a: "Con Casa Iglesias, il sito Essenziale costa 390 €, quello Business 790 € e quello Prenotazioni 1.290 €, più IGIC. Il brand parte da 190 €. La manutenzione è facoltativa: 29 € al mese." },
+      { q: "Quale pacchetto fa per me?", a: "L'Essenziale, se vuoi iniziare a comparire su Google e ricevere messaggi. Il Business, se vuoi presentare i tuoi servizi con calma su più pagine. Prenotazioni, se lavori su appuntamento e vuoi che i clienti prenotino da soli." },
       { q: "Quanto tempo serve per avere il sito?", a: "Dipende dal pacchetto: l'Essenziale è pronto in 1–2 settimane, il Business in circa 3 e quello con Prenotazioni in circa 4. Nella proposta ti indico le date esatte." },
       { q: "Come si paga?", a: "Metà all'inizio e l'altra metà quando il sito è pronto e ti piace. I prezzi sono chiusi: quello che dice il preventivo è quello che paghi." },
       { q: "Non ho testi né foto, è un problema?", a: "No. Ti aiuto a scrivere i testi e ti dico quali foto servono e come farle con il cellulare. Se non ne hai, cerchiamo foto di qualità adatte alla tua attività." },
