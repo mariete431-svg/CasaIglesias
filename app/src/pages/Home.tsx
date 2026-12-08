@@ -11,7 +11,7 @@ import { BRAND_PLANS, BRAND_PRICES, EXTRA_PRICES, PACK_PRICES, PROJECTS, WEB_PLA
 import { QuoteWizard, type QuotePlan } from "@/components/QuoteWizard";
 
 // El calendario de reservas solo se descarga al abrir su desplegable
-const Booking = lazy(() => import("@/components/Booking").then(m => ({ default: m.Booking })));
+const BookingChat = lazy(() => import("@/components/BookingChat").then(m => ({ default: m.BookingChat })));
 
 export const CV_PDF = asset("cv-mario-iglesias.pdf");
 
@@ -161,7 +161,7 @@ function StartHere({ label }: { label: string }) {
         <span className="ci-start-plus" aria-hidden="true"><Plus /></span>
       </button>
       <motion.div id="start-reservar" className="ci-start-panel" inert={!open} initial={false} animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }} transition={{ duration: .55, ease: EASE }}>
-        {open && <div className="ci-start-inner"><Suspense fallback={<p className="status-text">{t.start.opening}</p>}><Booking compact /></Suspense></div>}
+        {open && <div className="ci-start-inner"><Suspense fallback={<p className="status-text">{t.start.opening}</p>}><BookingChat /></Suspense></div>}
       </motion.div>
     </div></Reveal>
   </div></section>;
