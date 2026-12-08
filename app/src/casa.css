@@ -700,3 +700,19 @@ body { background: #F3ECDF; color: #2A1519; }
 }
 /* Enlace «Volver al inicio» de la página legal: zona de toque de al menos 24 px (WCAG 2.5.8) */
 .legal-home { display: inline-block; padding: 6px 0; }
+/* ===== Aviso de cookies (8 dic 2026): franja clásica abajo, «Aceptar» y «Rechazar» iguales ===== */
+.ci-cookies { position: fixed; z-index: 90; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 24px; padding: 18px max(20px, calc((100vw - 1200px) / 2)); background: var(--ci-deep); color: #FBF6EE; border-top: 1px solid #FBF6EE24; box-shadow: 0 -10px 40px -12px rgba(42, 21, 25, .45); font: 400 14px/1.55 Inter, system-ui, sans-serif; }
+.ci-cookies h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ci-cookies p { margin: 0; flex: 1; color: #FBF6EEd9; }
+.ci-cookies a { color: #F7E49A; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.ci-cookies-actions { display: flex; gap: 10px; flex-shrink: 0; }
+.ci-cookies-actions button { min-height: 44px; min-width: 120px; padding: 0 20px; border-radius: 999px; border: 1px solid #FBF6EE66; background: transparent; color: #FBF6EE; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer; }
+.ci-cookies-actions button:hover { background: #FBF6EE; color: var(--ci-deep); }
+.ci-cookies-actions button:focus-visible { outline: 2px solid #F7E49A; outline-offset: 2px; }
+@media (max-width: 760px) { .ci-cookies { flex-direction: column; align-items: stretch; gap: 14px; padding: 16px 20px; } .ci-cookies-actions button { flex: 1; min-width: 0; } }
+@media print { .ci-cookies { display: none; } }
+.ci-footer-cookies { background: none; border: 0; padding: 0 0 0 18px; color: inherit; font: inherit; cursor: pointer; min-height: 32px; }
+.ci-footer-cookies:hover { color: var(--ci-yellow); }
+/* Instagram: las fotos solo se cargan al pulsar */
+.ci-insta-load { display: grid; justify-items: start; gap: 12px; margin-top: 28px; padding: 26px; border: 1px dashed var(--ci-line); border-radius: 16px; }
+.ci-insta-load p { margin: 0; font-size: 14px; color: var(--ci-soft); }

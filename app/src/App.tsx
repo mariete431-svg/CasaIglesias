@@ -5,6 +5,7 @@ import { ScrollAtmosphere, useMotionPreference } from "@/components/EditorialEff
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { ToastProvider } from "@/components/Toast";
+import CookieNotice from "@/components/CookieNotice";
 import Home from "@/pages/Home";
 import { LANGS, applyHtmlLang, langFromPath } from "@/i18n";
 import { countVisit } from "@/lib/visitas";
@@ -89,5 +90,6 @@ export default function App() {
         <SiteFooter />
       </motion.div>
     </AnimatePresence>
+    <CookieNotice />
   </ToastProvider>;
 }

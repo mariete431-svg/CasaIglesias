@@ -5,6 +5,7 @@ import { ArrowDown, ArrowUpRight, Globe, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HeroDepth, HeroTitle, Magnetic, Reveal } from "@/components/EditorialEffects";
 import { LANGS, LANG_NAMES, type Lang, loadLang, localize, stripLang, useLang, useLocalize, useT } from "@/i18n";
+import { reopenConsent } from "@/lib/consent";
 
 function useNavigation() {
   const t = useT().chrome.nav;
@@ -168,7 +169,7 @@ export function SiteFooter() {
       </nav>
       <div><h2>{t.language}</h2><LanguageSwitcher compact /></div>
     </div>
-    <div className="ci-footer-legal"><span>{t.footer}</span><nav aria-label={t.legalNav}><Link to={local("/privacidad")}>{t.privacy}</Link></nav></div>
+    <div className="ci-footer-legal"><span>{t.footer}</span><nav aria-label={t.legalNav}><Link to={local("/privacidad")}>{t.privacy}</Link><button type="button" className="ci-footer-cookies" onClick={reopenConsent}>{tr.cookies.footer}</button></nav></div>
     {/* Nombre gigante de adorno: va en CSS (data-text) para que no cuente como texto */}
     <p className="ci-footer-giant" aria-hidden="true" data-text="Casa Iglesias" />
   </div></footer>;
