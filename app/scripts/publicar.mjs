@@ -268,7 +268,7 @@ function privacyContent(lang) {
       <h1>${t.lines.map(escape).join(" ")}</h1>
       <p>${escape(t.subtitle)}</p>${t.translationNote ? `\n      <p>${escape(t.translationNote)}</p>` : ""}
       <h2>${escape(t.label1)}</h2>
-      ${t.sections.map(sec => `<h3>${escape(sec.h)}</h3>${(sec.p ?? []).map(x => `<p>${fill(x)}</p>`).join("")}${sec.list ? list(sec.list.map(([b, x]) => `<strong>${escape(b)}</strong> ${fill(x)}`)) : ""}${(sec.after ?? []).map(x => `<p>${fill(x)}</p>`).join("")}`).join("\n      ")}
+      ${t.sections.map(sec => `<h3${sec.id ? ` id="${sec.id}"` : ""}>${escape(sec.h)}</h3>${(sec.p ?? []).map(x => `<p>${fill(x)}</p>`).join("")}${sec.list ? list(sec.list.map(([b, x]) => `<strong>${escape(b)}</strong> ${fill(x)}`)) : ""}${(sec.after ?? []).map(x => `<p>${fill(x)}</p>`).join("")}`).join("\n      ")}
       <h2>${escape(t.label2)}</h2>
       ${t.legal.map(x => `<p>${fill(x)}</p>`).join("\n      ")}
     </div>`;

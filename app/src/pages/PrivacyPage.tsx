@@ -26,7 +26,7 @@ export default function PrivacyPage() {
       <Reveal><div className="legal">
         {t.translationNote && <p><em>{t.translationNote}</em></p>}
         {t.sections.map(section => <Fragment key={section.h}>
-          <h2>{section.h}</h2>
+          <h2 id={section.id}>{section.h}</h2>
           {section.p?.map(p => <p key={p}>{rich(p)}</p>)}
           {section.list && <ul>{section.list.map(([b, text]) => <li key={b}><strong>{b}</strong> {text}</li>)}</ul>}
           {section.after?.map(p => <p key={p}>{rich(p)}</p>)}

@@ -48,6 +48,7 @@ const CT: Record<L, {
   reminderBody: (type: string, day: string, time: string) => string; reminderText: (type: string, day: string, time: string) => string;
   welcomePill: string; welcomeSubject: string; welcomeTitle: string; welcomeBody: string; visit: string; unsubscribe: string; welcomeText: (u: string) => string;
   newsletterNote: string;
+  confirmSubject: string; confirmBtn: string; confirmNote: string;
 }> = {
   es: {
     types: TYPES, reminderPill: "Recordatorio",
@@ -60,6 +61,7 @@ const CT: Record<L, {
     visit: "Visitar la web", unsubscribe: "Darme de baja",
     welcomeText: (u) => `Gracias por apuntarte al boletín de Casa Iglesias. Una vez al mes, un consejo práctico.\n\nDarte de baja: ${u}`,
     newsletterNote: "",
+    confirmSubject: "Confirma tu suscripción al boletín de Casa Iglesias", confirmBtn: "Confirmar mi suscripción", confirmNote: "Para empezar a recibirlo, pulsa el botón de abajo. Si no te has apuntado tú, ignora este correo: no recibirás nada más.",
   },
   en: {
     types: { primera: "First meeting", presupuesto: "Quote", seguimiento: "Follow-up" }, reminderPill: "Reminder",
@@ -72,6 +74,7 @@ const CT: Record<L, {
     visit: "Visit the website", unsubscribe: "Unsubscribe",
     welcomeText: (u) => `Thanks for signing up to the Casa Iglesias newsletter. One practical tip a month.\n\nUnsubscribe: ${u}`,
     newsletterNote: "Note: the monthly newsletter is written in Spanish.",
+    confirmSubject: "Confirm your subscription to the Casa Iglesias newsletter", confirmBtn: "Confirm my subscription", confirmNote: "To start receiving it, tap the button below. If you did not sign up, just ignore this email: you will not receive anything else.",
   },
   it: {
     types: { primera: "Primo incontro", presupuesto: "Preventivo", seguimiento: "Aggiornamento" }, reminderPill: "Promemoria",
@@ -84,6 +87,7 @@ const CT: Record<L, {
     visit: "Visita il sito", unsubscribe: "Cancellami",
     welcomeText: (u) => `Grazie per esserti iscritto alla newsletter di Casa Iglesias. Un consiglio pratico al mese.\n\nCancellati: ${u}`,
     newsletterNote: "Nota: la newsletter mensile è scritta in spagnolo.",
+    confirmSubject: "Conferma l'iscrizione alla newsletter di Casa Iglesias", confirmBtn: "Conferma la mia iscrizione", confirmNote: "Per iniziare a riceverla, tocca il pulsante qui sotto. Se non ti sei iscritto tu, ignora questa email: non riceverai nient'altro.",
   },
   de: {
     types: { primera: "Erstgespräch", presupuesto: "Angebot", seguimiento: "Folgetermin" }, reminderPill: "Erinnerung",
@@ -96,6 +100,7 @@ const CT: Record<L, {
     visit: "Zur Website", unsubscribe: "Abmelden",
     welcomeText: (u) => `Danke für deine Anmeldung zum Newsletter von Casa Iglesias. Ein praktischer Tipp pro Monat.\n\nAbmelden: ${u}`,
     newsletterNote: "Hinweis: Der monatliche Newsletter ist auf Spanisch.",
+    confirmSubject: "Bestätige deine Anmeldung zum Newsletter von Casa Iglesias", confirmBtn: "Anmeldung bestätigen", confirmNote: "Um ihn zu erhalten, tippe auf den Button unten. Wenn du dich nicht angemeldet hast, ignoriere diese E-Mail einfach: Du bekommst nichts weiter.",
   },
   fr: {
     types: { primera: "Premier rendez-vous", presupuesto: "Devis", seguimiento: "Suivi" }, reminderPill: "Rappel",
@@ -108,6 +113,7 @@ const CT: Record<L, {
     visit: "Visiter le site", unsubscribe: "Me désinscrire",
     welcomeText: (u) => `Merci pour votre inscription à la newsletter de Casa Iglesias. Un conseil pratique par mois.\n\nSe désinscrire : ${u}`,
     newsletterNote: "Remarque : la newsletter mensuelle est rédigée en espagnol.",
+    confirmSubject: "Confirmez votre inscription à la newsletter de Casa Iglesias", confirmBtn: "Confirmer mon inscription", confirmNote: "Pour commencer à la recevoir, touchez le bouton ci-dessous. Si vous ne vous êtes pas inscrit, ignorez cet e-mail : vous ne recevrez rien d'autre.",
   },
   he: {
     types: { primera: "פגישת היכרות", presupuesto: "הצעת מחיר", seguimiento: "פגישת המשך" }, reminderPill: "תזכורת",
@@ -120,6 +126,7 @@ const CT: Record<L, {
     visit: "לאתר", unsubscribe: "ביטול הרשמה",
     welcomeText: (u) => `תודה שנרשמתם לניוזלטר של Casa Iglesias. טיפ מעשי אחד בחודש.\n\nביטול הרשמה: ${u}`,
     newsletterNote: "שימו לב: הניוזלטר החודשי נכתב בספרדית.",
+    confirmSubject: "אשרו את ההרשמה לניוזלטר של Casa Iglesias", confirmBtn: "לאישור ההרשמה", confirmNote: "כדי להתחיל לקבל אותו, לחצו על הכפתור למטה. אם לא נרשמתם, פשוט התעלמו מהמייל הזה: לא תקבלו שום דבר נוסף.",
   },
 };
 
@@ -248,6 +255,8 @@ async function brief(id: string) {
 
 /* ---------- Nuevo suscriptor del boletín ---------- */
 const unsubscribeUrl = (token: unknown) => `${FN_URL}?baja=${token}`;
+// Doble confirmación: el enlace lleva a la página /baja/ con ?c=, que tiene el botón «Confirmar»
+const confirmLink = (token: unknown, lang: unknown = "es") => `${WEB}${asLang(lang) === "es" ? "" : `${asLang(lang)}/`}baja/?c=${token}`;
 const unsubscribeLink = (token: unknown, lang: unknown = "es") => `${WEB}${asLang(lang) === "es" ? "" : `${asLang(lang)}/`}baja/?t=${token}`;
 // Baja en un clic desde el botón del propio programa de correo (Gmail, Apple Mail…)
 const unsubscribeHeaders = (token: unknown) => ({ "List-Unsubscribe": `<${unsubscribeUrl(token)}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" });
@@ -264,10 +273,10 @@ async function subscriber(id: string) {
     const lang = asLang(s.lang), c = CT[lang], web = lang === "es" ? WEB : `${WEB}${lang}/`;
     const ok = await send({
       from: FROM_CLIENTS, to: [s.email], reply_to: (await adminEmails())[0],
-      subject: c.welcomeSubject,
-      html: layout(c.welcomePill, c.welcomeTitle, paragraphs(c.welcomeBody + (c.newsletterNote ? `\n\n${c.newsletterNote}` : "")) + button(web, c.visit),
+      subject: c.confirmSubject,
+      html: layout(c.welcomePill, c.welcomeTitle, paragraphs(c.confirmNote + "\n\n" + c.welcomeBody + (c.newsletterNote ? `\n\n${c.newsletterNote}` : "")) + button(confirmLink(s.token, lang), c.confirmBtn),
         `<a href="${unsubscribeLink(s.token, lang)}" style="color:${MUTED}">${esc(c.unsubscribe)}</a>`, lang),
-      text: c.welcomeText(unsubscribeLink(s.token, lang)),
+      text: `${c.confirmNote}\n${c.confirmBtn}: ${confirmLink(s.token, lang)}\n\n${c.welcomeText(unsubscribeLink(s.token, lang))}`,
       headers: unsubscribeHeaders(s.token),
     });
     if (ok) await supabase.from("subscribers").update({ welcomed_at: new Date().toISOString() }).eq("id", id);
@@ -334,7 +343,7 @@ async function newsletter(req: Request, asunto: unknown, texto: unknown) {
     return json({ error: "bad_request" }, 400);
   }
   if (!FROM_CLIENTS) return json({ error: "sin_dominio" }, 409);
-  const { data: subs } = await supabase.from("subscribers").select("email, token, lang").eq("unsubscribed", false);
+  const { data: subs } = await supabase.from("subscribers").select("email, token, lang").eq("unsubscribed", false).not("confirmed_at", "is", null);
   const replyTo = (await adminEmails())[0];
   const emails = (subs ?? []).map((s) => ({
     from: FROM_CLIENTS, to: [s.email], reply_to: replyTo, subject: oneLine(asunto),
@@ -368,12 +377,20 @@ async function unsubscribe(token: string) {
   return json({ ok: true });
 }
 
+async function confirmSubscription(token: string) {
+  if (!validToken(token)) return json({ error: "bad_token" }, 400);
+  await supabase.from("subscribers").update({ confirmed_at: new Date().toISOString() }).eq("token", token).is("confirmed_at", null).eq("unsubscribed", false);
+  return json({ ok: true });
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   const baja = new URL(req.url).searchParams.get("baja");
   // Enlaces antiguos de baja: llevan a la página de la web
   if (req.method === "GET") return baja ? Response.redirect(bajaPage(baja), 302) : json({ error: "not_found" }, 404);
   if (req.method === "POST" && baja) return unsubscribe(baja);
+  const confirmar = new URL(req.url).searchParams.get("confirmar");
+  if (req.method === "POST" && confirmar) return confirmSubscription(confirmar);
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   if (!Deno.env.get("RESEND_API_KEY")) return json({ error: "not_configured" }, 503);
 

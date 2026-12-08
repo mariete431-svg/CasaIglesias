@@ -118,8 +118,10 @@ export function InstagramFeed() {
   const t = useT().insta;
   const [ref, near] = useNear<HTMLElement>("500px 0px");
   const [posts, setPosts] = useState<Post[] | null>(null);
+  // Las fotos vienen de Instagram (ven la IP de quien visita): solo se cargan si la persona lo pide
+  const [wanted, setWanted] = useState(false);
   useEffect(() => {
-    if (!near || !BEHOLD_FEED_ID) return;
+    if (!near || !wanted || !BEHOLD_FEED_ID) return;
     let active = true;
     fetch(`https://feeds.behold.so/${BEHOLD_FEED_ID}`)
       .then(r => r.ok ? r.json() : Promise.reject())
@@ -136,7 +138,7 @@ export function InstagramFeed() {
       })
       .catch(() => { if (active) setPosts([]); });
     return () => { active = false; };
-  }, [near]);
+  }, [near, wanted]);
 
   return <section ref={ref} className="ci-section ci-insta"><div className="ci-wrap">
     <Reveal><div className="ci-insta-head">
@@ -146,7 +148,11 @@ export function InstagramFeed() {
       </a>
       <a className="ci-btn is-line" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer"><AtSign /> {t.follow}</a>
     </div></Reveal>
-    {BEHOLD_FEED_ID && posts?.length !== 0 && <div className="ci-insta-grid">
+    {BEHOLD_FEED_ID && !wanted && <div className="ci-insta-load">
+      <button type="button" className="ci-btn is-line" onClick={() => setWanted(true)}>{t.loadBtn}</button>
+      <p>{t.loadText}</p>
+    </div>}
+    {BEHOLD_FEED_ID && wanted && posts?.length !== 0 && <div className="ci-insta-grid">
       {posts === null
         ? Array.from({ length: 6 }, (_, i) => <span key={i} className="ci-insta-card is-loading" aria-hidden="true" />)
         : posts.map(post => <a key={post.id} href={post.permalink} target="_blank" rel="noopener noreferrer" className="ci-insta-card">
