@@ -9,7 +9,7 @@ import { loadSupabase } from "@/lib/asset";
 import { useLang, useLocalize, useT } from "@/i18n";
 import { WHATSAPP } from "@/content/portada";
 
-const Booking = lazy(() => import("@/components/Booking").then(m => ({ default: m.Booking })));
+const BookingChat = lazy(() => import("@/components/BookingChat").then(m => ({ default: m.BookingChat })));
 
 export const INSTAGRAM_URL = "https://www.instagram.com/casaiglesias.studio/";
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP}`;
@@ -277,7 +277,7 @@ export function Contact({ label }: { label: string }) {
     </div>
     <div id="contacto-panel" className="ci-contact-panel" role="tabpanel" aria-labelledby={`tab-${mode}`}>
       {mode === "calendario"
-        ? (near ? <Suspense fallback={<p className="status-text">{t.opening}</p>}><Booking compact /></Suspense> : <p className="status-text">{t.opening}</p>)
+        ? (near ? <Suspense fallback={<p className="status-text">{t.opening}</p>}><BookingChat /></Suspense> : <p className="status-text">{t.opening}</p>)
         : <ContactForm />}
     </div>
     <Reveal><div className="ci-contact-extra">
