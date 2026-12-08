@@ -27,6 +27,8 @@ export function stripLang(pathname: string) {
 }
 /** ("/crear-cv", "en") → "/en/crear-cv" · ("/#precios", "en") → "/en/#precios" */
 export function localize(path: string, lang: Lang) {
+  // Las páginas de la web terminan en «/» (como en el sitemap): así Google no encuentra redirecciones
+  if (/^\/[^?#.]*[^/?#.]$/.test(path)) path += "/";
   if (lang === "es" || !path.startsWith("/")) return path;
   const base = path.split(/[?#]/)[0] ?? "/";
   if (base !== "/" && !LOCALIZED.includes(base.replace(/^\/|\/$/g, ""))) return path;

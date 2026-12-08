@@ -399,7 +399,7 @@ body { background: var(--ci-bur); color: var(--ci-cream); }
    El pie se queda en burdeos.
    ===================================================================== */
 body { background: #F3ECDF; color: #2A1519; }
-#pagina, .site-header, .mobile-menu, .skip-link {
+#pagina, .site-header, .mobile-menu, .skip-link, .seo-fallback {
   --ci-cream: #2A1519; --ci-soft: #2A1519b8; --ci-faint: #2A151980; --ci-line: #2A15191f;
   --ci-yellow: #5E1624; --ci-card: #EFE5D6;
   --foreground: #2A1519; --background: #F3ECDF; --muted-foreground: #2A1519a8; --border: #2A15191f; --card: #EFE5D6; --secondary: #EFE5D6;
@@ -415,6 +415,11 @@ body { background: #F3ECDF; color: #2A1519; }
 .site-header { background: color-mix(in oklab, #F3ECDF 92%, transparent); border-bottom-color: #2A15191f; }
 .site-header .brand-logo, .ci-insta-profile { color: #5E1624; }
 .mobile-menu { background: #F3ECDF !important; }
+
+/* Estilo C: todo el texto de la web va en Inter (las letras del diseño anterior ya no se descargan).
+   Cormorant solo se usa en las plantillas de CV y portfolio, que la ponen ellas mismas. */
+:root { --ci-disp: Inter, system-ui, sans-serif; --ci-serif: Inter, system-ui, sans-serif; }
+.ci-home em, .ci-footer em, .ci-signature { font-style: normal; }
 
 /* Títulos finos y palabra clave en burdeos */
 .ci-home h2, .ci-hero h1, .ci-footer-title, .ci-start-text strong, .ci-subhead h3, .page-hero h1 { font-family: Inter, system-ui, sans-serif; font-weight: 300; letter-spacing: -.05em; }
@@ -471,6 +476,10 @@ body { background: #F3ECDF; color: #2A1519; }
 .seo-fallback.is-full h2 em, .seo-fallback.is-full h3 em { font-family: inherit; font-style: normal; color: #5E1624; }
 .seo-fallback .fallback-actions a { color: #2A1519; border-color: #2A151955; }
 .seo-fallback .fallback-actions a:first-child { background: #5E1624; color: #FBF6EE; border-color: #5E1624; }
+/* El titular sin JavaScript mide lo mismo que el de la portada animada: así el navegador no espera
+   a que cargue el JavaScript para dar la página por pintada (velocidad en móvil, LCP) */
+.seo-fallback .fallback-hero h1 { font-size: clamp(48px, 6vw, 100px); line-height: .98; letter-spacing: -.05em; text-wrap: balance; }
+.seo-fallback .fallback-hero h1 em { font-size: 1.1em; letter-spacing: -.02em; font-style: normal; color: #5E1624; }
 .ci-paper { background: #FBF6EE; color: #2A1519; }
 .ci-home .testimonials-section h2 { font-family: Inter, sans-serif; font-weight: 300; letter-spacing: -.05em; }
 .ci-footer .ci-footer-giant em { color: inherit; }
@@ -607,7 +616,7 @@ body { background: #F3ECDF; color: #2A1519; }
    Títulos Inter finos, palabra clave en burdeos y nada de amarillo.
    Las hojas de muestra (CV, portfolio, intro) conservan su propia letra.
    ===================================================================== */
-#pagina { --font-display: Inter, system-ui, sans-serif; --accent: #E9DDCB; --gold: #5E1624; }
+#pagina, .seo-fallback { --font-display: Inter, system-ui, sans-serif; --accent: #E9DDCB; --gold: #5E1624; }
 #pagina .ci-paper, #pagina .cv-paper, #pagina .pf-pages, #pagina .pf-page, .intro { --font-display: "Cormorant Garamond", Georgia, serif; }
 #pagina :is(h1, h2, h3, blockquote):not(:is(.ci-paper, .cv-paper, .pf-pages, .intro, .ci-home, .ci-footer) *),
 #pagina :is(.post-main strong, .post-nav-link span, .cv-lead, .legal h2, .contact-email, .career-main strong, .project-row strong) {
@@ -719,3 +728,10 @@ body { background: #F3ECDF; color: #2A1519; }
 
 /* Panel: botones de arriba (copia + cerrar sesión) */
 .admin-top-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* Enlace «¿Tienes un negocio?» de Crear CV: zona de toque de al menos 24 px (WCAG 2.5.8) */
+.tool-bridge a { display: inline-block; padding-block: 4px; }
+/* Artículos sin JavaScript: el texto mide igual que en la versión animada (17 px), para que el navegador
+   dé la página por pintada en cuanto llega el HTML (velocidad en móvil, LCP) */
+.seo-fallback.is-article p, .seo-fallback.is-article li { font-size: 17px; line-height: 1.7; max-width: 700px; }
+.seo-fallback.is-article p { margin: 0 0 1em; }

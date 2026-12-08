@@ -99,7 +99,7 @@ const personJson = JSON.stringify({
       sameAs: ["https://www.instagram.com/casaiglesias.studio/"],
     },
     { "@type": "WebSite", "@id": `${SITE}#web`, url: SITE, name: "Casa Iglesias", alternateName: "Casa Iglesias · Estudio de diseño y desarrollo web", inLanguage: "es", publisher: { "@id": `${SITE}#estudio` } },
-    { "@type": "ProfessionalService", "@id": `${SITE}#estudio`, name: "Casa Iglesias", description: "Estudio de diseño y desarrollo web", url: SITE, logo: `${SITE}apple-touch-icon.png`, image: `${SITE}og-imagen.jpg`, founder: { "@id": `${SITE}#mario` }, sameAs: ["https://www.instagram.com/casaiglesias.studio/"], areaServed: "Tenerife", address: { "@type": "PostalAddress", addressLocality: "Santa Cruz de Tenerife", addressRegion: "Santa Cruz de Tenerife", addressCountry: "ES" } },
+    { "@type": "ProfessionalService", "@id": `${SITE}#estudio`, name: "Casa Iglesias", description: "Estudio de diseño y desarrollo web", url: SITE, logo: `${SITE}apple-touch-icon.png`, image: `${SITE}og-imagen.jpg`, founder: { "@id": `${SITE}#mario` }, sameAs: ["https://www.instagram.com/casaiglesias.studio/"], areaServed: "Tenerife", address: { "@type": "PostalAddress", streetAddress: "C/ Zurbarán, 22", postalCode: "38007", addressLocality: "Santa Cruz de Tenerife", addressRegion: "Santa Cruz de Tenerife", addressCountry: "ES" } },
   ],
 });
 
@@ -191,7 +191,7 @@ function homeContent(lang) {
       <div class="fallback-hero">
         <div class="fallback-hero-text">
           <p>${escape(t.hero.eyebrow)}</p>
-          <h1>${escape(t.hero.seoTitle)}</h1>
+          <h1>${escape(t.hero.seoTitle).replace(/(\S*web\S*)/i, "<em>$1</em>")}</h1>
           <p>${escape(t.hero.subtitle1)} ${escape(t.hero.subtitle2)}</p>
           <p class="fallback-actions"><a href="#contacto">${escape(t.hero.book)}</a> <a href="#proyectos">${escape(t.hero.projects)}</a></p>
           <p><a href="https://wa.me/${WHATSAPP}">${escape(t.hero.whatsapp)}</a></p>
@@ -377,7 +377,7 @@ function pageHtml(route, { title, description, index, jsonLd, content, ogType },
     .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
     .replace(/(<link rel="canonical" href=")[^"]*/, `$1${url}`)
     .replace(/\s*<meta property="og:locale" content="[^"]*" \/>/, "")
-    .replace("</head>", `${securityMeta}${rssLink}${route === "" ? heroPreload : ""}${hreflang(route)}\n    <meta property="og:locale" content="${OG_LOCALE[lang]}" />${ld ? `\n    <script type="application/ld+json">${ld}</script>` : ""}${CRUMB_ROUTES.includes(route) ? `\n    <script type="application/ld+json">${crumbsJson(lang, route, title)}</script>` : ""}\n  </head>`)
+    .replace("</head>", `${securityMeta}${rssLink}${route === "" && index ? heroPreload : ""}${index ? hreflang(route) : ""}\n    <meta property="og:locale" content="${OG_LOCALE[lang]}" />${ld ? `\n    <script type="application/ld+json">${ld}</script>` : ""}${CRUMB_ROUTES.includes(route) ? `\n    <script type="application/ld+json">${crumbsJson(lang, route, title)}</script>` : ""}\n  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${content ?? fallback(title, description, lang)}</div>`);
   if (lang !== "es") html = html.replace(/<html lang="es"[^>]*>/, `<html lang="${lang}"${lang === "he" ? ' dir="rtl"' : ""}>`);
   if (!index) html = html.replace("<head>", '<head>\n    <meta name="robots" content="noindex, nofollow" />');

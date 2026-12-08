@@ -366,7 +366,7 @@ export default function PortfolioPage() {
           <p className="form-note">{t.downloadNote}</p>
         </div>
         <Button variant="text" onClick={reset}><RotateCcw /> {t.reset}</Button>
-        <p className="form-note">{t.cvLink} <Link to="/crear-cv">{t.cvLinkCta}</Link></p>
+        <p className="form-note">{t.cvLink} <Link to="/crear-cv/">{t.cvLinkCta}</Link></p>
       </>;
     }
   };

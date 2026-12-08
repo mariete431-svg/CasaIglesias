@@ -253,7 +253,7 @@ export default function BuilderPage() {
             <Button variant="outlineLuxury" size="lg" onClick={printPreview}><Printer /> {t.print}</Button>
             <Button variant="text" size="lg" onClick={reset}><RotateCcw /> {t.reset}</Button>
             <p className="form-note" style={{ flexBasis: "100%" }}>{t.downloadNote}</p>
-            {lang === "es" && <p className="form-note" style={{ flexBasis: "100%" }}>¿Quieres enseñar tus trabajos? <Link to="/crear-portfolio">Crea tu portfolio gratis</Link></p>}
+            {lang === "es" && <p className="form-note" style={{ flexBasis: "100%" }}>¿Quieres enseñar tus trabajos? <Link to="/crear-portfolio/">Crea tu portfolio gratis</Link></p>}
           </div>
         </div>
 

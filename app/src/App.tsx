@@ -79,7 +79,7 @@ export default function App() {
             <Route path="cuestionario" element={<BriefPage />} />
             <Route path="baja" element={<UnsubscribePage />} />
             {/* El blog solo existe en español */}
-            <Route path="blog/*" element={<Navigate to="/blog" replace />} />
+            <Route path="blog/*" element={<Navigate to="/blog/" replace />} />
           </Route>)}
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
