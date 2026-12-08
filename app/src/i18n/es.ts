@@ -282,6 +282,16 @@ export const es = {
     },
   },
   builder: {
+    faqLabel: "02 / PREGUNTAS",
+    faqTitle: ["Dudas","frecuentes."] as [string, string],
+    faqItems: [
+      { q: "¿Es gratis de verdad?", a: "Sí. No hay versión de pago ni hace falta registrarse ni dar tu email. Rellenas tus datos y descargas el PDF." },
+      { q: "¿Dónde se guardan mis datos?", a: "Solo en tu propio navegador, en este dispositivo. No se envían a ningún servidor: si vuelves otro día desde el mismo navegador, tu CV sigue ahí. Con «Empezar de cero» lo borras." },
+      { q: "¿Cómo lo descargo en PDF?", a: "Pulsa «Descargar PDF» y se guarda el archivo con tu logo y tu color. En iPhone lo encontrarás en la app Archivos, en Descargas. También puedes imprimirlo directamente." },
+      { q: "¿Qué pongo en el perfil?", a: "Dos o tres líneas: quién eres, qué experiencia tienes y qué tipo de trabajo buscas. Mejor frases concretas que adjetivos: «Dos años atendiendo clientes en hostelería» dice más que «persona responsable»." },
+      { q: "¿Pongo foto?", a: "Depende del sector y del país. En España es habitual en trabajos de cara al público; si la pones, que sea reciente, con buena luz y fondo liso. Puedes elegir forma cuadrada o redonda." },
+      { q: "¿Cuántas páginas debe tener?", a: "Si estás empezando, una sola página es suficiente. Pon primero lo más reciente y quita lo que no tenga relación con el puesto al que te presentas." },
+    ],
     eyebrow: "HERRAMIENTA GRATIS — CREA TU CV",
     lines: ["Crea tu", "currículum."],
     subtitle: "Gratis y sin registrarte. Rellena tus datos, añade tu logo y tu color, y verás tu CV tomar forma en directo. Cuando esté listo, descárgalo en PDF. Se guarda solo en tu propio navegador y no se envía a ningún sitio.",

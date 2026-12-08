@@ -298,5 +298,16 @@ export default function BuilderPage() {
         </div>
       </div>
     </div></section>
+
+    <section className="faq-section section-pad" aria-labelledby="cv-faq"><div className="section-wrap">
+      <SectionHeading label={t.faqLabel} />
+      <div className="faq-grid">
+        <div className="faq-intro"><h2 id="cv-faq">{t.faqTitle[0]}<br /><em>{t.faqTitle[1]}</em></h2></div>
+        <div className="faq-list">{t.faqItems.map(item => <details className="faq-item" key={item.q}>
+          <summary><span>{item.q}</span><span className="faq-plus" aria-hidden="true"><Plus /></span></summary>
+          <p>{item.a}</p>
+        </details>)}</div>
+      </div>
+    </div></section>
   </main>;
 }

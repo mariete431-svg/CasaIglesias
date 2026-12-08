@@ -12,7 +12,8 @@ import { de } from "../src/i18n/de.ts";
 import { fr } from "../src/i18n/fr.ts";
 import { he } from "../src/i18n/he.ts";
 import { PF } from "../src/content/portfolio.ts";
-import { BRAND_PRICES, EXTRA_PRICES, PACK_PRICES, PROJECTS, euros } from "../src/content/portada.ts";
+import { BRAND_PRICES, EXTRA_PRICES, PACK_PRICES, PROJECTS, WHATSAPP, euros } from "../src/content/portada.ts";
+import { execFileSync } from "node:child_process";
 
 const app = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(app, "dist");
@@ -109,7 +110,7 @@ const studioJson = (lang, description) => {
   for (const node of g["@graph"]) {
     if (node["@type"] === "WebSite") Object.assign(node, { inLanguage: lang, url, description });
     if (node["@type"] === "ProfessionalService") Object.assign(node, {
-      description, email: "hola@casaiglesias.es", priceRange: "€€", areaServed: [{ "@type": "Place", name: "Tenerife" }, { "@type": "Place", name: "Islas Canarias" }],
+      description, email: "hola@casaiglesias.es", telephone: `+${WHATSAPP}`, priceRange: "€€", areaServed: [{ "@type": "Place", name: "Tenerife" }, { "@type": "Place", name: "Islas Canarias" }],
       availableLanguage: ["es", "en", "it", "de", "fr", "he"],
       knowsAbout: ["Diseño web", "Desarrollo web", "Reservas online", "Identidad visual", "SEO local"],
     });
@@ -220,6 +221,8 @@ function builderContent(lang) {
       <p>${escape(t.builder.eyebrow)}</p>
       <h1>${t.builder.lines.map(escape).join(" ")}</h1>
       <p>${escape(t.builder.subtitle)}</p>${list(t.cv.points.map(escape))}
+      <h2>${escape(t.builder.faqTitle.join(" "))}</h2>
+      ${t.builder.faqItems.map(x => `<h3>${escape(x.q)}</h3><p>${escape(x.a)}</p>`).join("\n      ")}
       <p><a href="${BASE}${lang === "es" ? "" : `${lang}/`}">Casa Iglesias</a> · ${emailLink}</p>
     </div>`;
 }
@@ -355,7 +358,9 @@ for (const lang of Object.keys(LANG_PAGES)) {
 }
 
 // Página de error: nunca debe aparecer en Google
-writeFileSync(join(dist, "404.html"), pageHtml("", { ...pages[""], title: "Página no encontrada — Casa Iglesias", index: false }));
+writeFileSync(join(dist, "404.html"), pageHtml("", { ...pages[""], title: "Página no encontrada — Casa Iglesias", index: false })
+  .replace(/\s*<link rel="canonical" href="[^"]*" \/>/, "")
+  .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ""));
 
 // ---------- Blog ----------
 // Los artículos son archivos .md en src/content/blog (ver src/lib/blog.ts para el formato)
@@ -466,10 +471,22 @@ ${posts.map(p => `  <item>
 
 // Mapa del sitio para Google Search Console
 const today = new Date().toISOString().slice(0, 10);
+// Archivos de los que sale cada página: su fecha es la del último commit que tocó alguno de ellos
+const SOURCES = {
+  "": ["src/pages/Home.tsx", "src/components/HomeSections.tsx", "src/content/portada.ts"],
+  "crear-cv": ["src/pages/BuilderPage.tsx"],
+  "crear-portfolio": ["src/pages/PortfolioPage.tsx", "src/content/portfolio.ts"],
+  privacidad: ["src/pages/PrivacyPage.tsx"],
+  blog: ["src/pages/BlogPage.tsx", "src/content/blog"],
+};
+const lastChange = (route) => {
+  try { return execFileSync("git", ["log", "-1", "--format=%cs", "--", ...(SOURCES[route] ?? [])], { cwd: app, encoding: "utf8" }).trim() || today; }
+  catch { return today; }
+};
 writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${Object.entries(pages).filter(([, meta]) => meta.index).map(([route]) => `  <url><loc>${SITE}${route ? `${route}/` : ""}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
-${Object.keys(LANG_PAGES).flatMap(lang => LOCALIZED.filter(route => pages[route]?.index).map(route => `  <url><loc>${pageUrl(lang, route)}</loc><lastmod>${today}</lastmod></url>`)).join("\n")}
+${Object.entries(pages).filter(([, meta]) => meta.index).map(([route]) => `  <url><loc>${SITE}${route ? `${route}/` : ""}</loc><lastmod>${lastChange(route)}</lastmod></url>`).join("\n")}
+${Object.keys(LANG_PAGES).flatMap(lang => LOCALIZED.filter(route => pages[route]?.index).map(route => `  <url><loc>${pageUrl(lang, route)}</loc><lastmod>${lastChange(route)}</lastmod></url>`)).join("\n")}
 ${posts.map(p => `  <url><loc>${SITE}blog/${p.slug}/</loc><lastmod>${day(p.date)}</lastmod></url>`).join("\n")}
 </urlset>
 `);

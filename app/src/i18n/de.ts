@@ -281,6 +281,16 @@ export const de: Dict = {
     },
   },
   builder: {
+    faqLabel: "02 / FRAGEN",
+    faqTitle: ["Häufige","Fragen."] as [string, string],
+    faqItems: [
+      { q: "Ist es wirklich kostenlos?", a: "Ja. Es gibt keine kostenpflichtige Version, und du musst dich weder registrieren noch deine E-Mail angeben. Daten eintragen, PDF herunterladen." },
+      { q: "Wo werden meine Daten gespeichert?", a: "Nur in deinem eigenen Browser, auf diesem Gerät. Nichts wird an einen Server geschickt: Kommst du an einem anderen Tag im selben Browser zurück, ist dein Lebenslauf noch da. Mit „Neu beginnen“ löschst du ihn." },
+      { q: "Wie lade ich ihn als PDF herunter?", a: "Tippe auf „PDF herunterladen“, und die Datei wird mit deinem Logo und deiner Farbe gespeichert. Auf dem iPhone findest du sie in der App Dateien unter Downloads. Du kannst ihn auch direkt drucken." },
+      { q: "Was schreibe ich ins Profil?", a: "Zwei oder drei Zeilen: wer du bist, welche Erfahrung du hast und welche Arbeit du suchst. Konkrete Sätze sind besser als Adjektive: „Zwei Jahre Kundenservice in der Gastronomie“ sagt mehr als „zuverlässige Person“." },
+      { q: "Soll ich ein Foto einfügen?", a: "Das hängt von Branche und Land ab. In Spanien ist es bei Jobs mit Kundenkontakt üblich; wenn du eines einfügst, dann aktuell, gut beleuchtet und mit ruhigem Hintergrund. Du kannst eine eckige oder runde Form wählen." },
+      { q: "Wie viele Seiten sollte er haben?", a: "Am Anfang reicht eine Seite. Setze das Neueste nach oben und streiche, was nichts mit der Stelle zu tun hat, auf die du dich bewirbst." },
+    ],
     eyebrow: "KOSTENLOSES TOOL — ERSTELLE DEINEN LEBENSLAUF",
     lines: ["Erstelle deinen", "Lebenslauf."],
     subtitle: "Kostenlos und ohne Anmeldung. Gib deine Daten ein, füge Logo und Farbe hinzu und sieh live zu, wie dein Lebenslauf entsteht. Wenn er fertig ist, lade ihn als PDF herunter. Er wird nur in deinem Browser gespeichert und nirgendwohin gesendet.",

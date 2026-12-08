@@ -281,6 +281,16 @@ export const it: Dict = {
     },
   },
   builder: {
+    faqLabel: "02 / DOMANDE",
+    faqTitle: ["Domande","frequenti."] as [string, string],
+    faqItems: [
+      { q: "È davvero gratis?", a: "Sì. Non esiste una versione a pagamento e non serve registrarsi né dare la tua email. Compili i tuoi dati e scarichi il PDF." },
+      { q: "Dove vengono salvati i miei dati?", a: "Solo nel tuo browser, su questo dispositivo. Non vengono inviati a nessun server: se torni un altro giorno dallo stesso browser, il tuo CV è ancora lì. Con «Ricomincia da capo» lo cancelli." },
+      { q: "Come lo scarico in PDF?", a: "Tocca «Scarica PDF» e il file viene salvato con il tuo logo e il tuo colore. Su iPhone lo trovi nell'app File, in Download. Puoi anche stamparlo direttamente." },
+      { q: "Cosa scrivo nel profilo?", a: "Due o tre righe: chi sei, che esperienza hai e che tipo di lavoro cerchi. Meglio frasi concrete che aggettivi: «Due anni a contatto con i clienti nella ristorazione» dice più di «persona responsabile»." },
+      { q: "Metto la foto?", a: "Dipende dal settore e dal paese. In Spagna è comune nei lavori a contatto con il pubblico; se la metti, che sia recente, ben illuminata e su sfondo neutro. Puoi scegliere la forma quadrata o rotonda." },
+      { q: "Quante pagine deve avere?", a: "Se sei all'inizio, basta una pagina. Metti prima le cose più recenti e togli ciò che non riguarda il lavoro per cui ti candidi." },
+    ],
     eyebrow: "STRUMENTO GRATUITO — CREA IL TUO CV",
     lines: ["Crea il tuo", "curriculum."],
     subtitle: "Gratis e senza registrazione. Inserisci i tuoi dati, aggiungi logo e colore e guarda il tuo CV prendere forma in diretta. Quando è pronto, scaricalo in PDF. Viene salvato solo nel tuo browser e non viene inviato da nessuna parte.",

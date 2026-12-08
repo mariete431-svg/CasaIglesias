@@ -281,6 +281,16 @@ export const en: Dict = {
     },
   },
   builder: {
+    faqLabel: "02 / QUESTIONS",
+    faqTitle: ["Frequently","asked."] as [string, string],
+    faqItems: [
+      { q: "Is it really free?", a: "Yes. There is no paid version, and you don't need to sign up or give your email. Fill in your details and download the PDF." },
+      { q: "Where is my data stored?", a: "Only in your own browser, on this device. Nothing is sent to any server: if you come back another day in the same browser, your CV is still there. “Start over” deletes it." },
+      { q: "How do I download it as a PDF?", a: "Tap “Download PDF” and the file is saved with your logo and colour. On iPhone you'll find it in the Files app, under Downloads. You can also print it directly." },
+      { q: "What should I write in the profile?", a: "Two or three lines: who you are, what experience you have and what kind of job you're looking for. Concrete sentences beat adjectives: “Two years serving customers in hospitality” says more than “responsible person”." },
+      { q: "Should I add a photo?", a: "It depends on the sector and the country. In Spain it's common for customer-facing jobs; if you add one, make it recent, well lit and on a plain background. You can choose a square or round shape." },
+      { q: "How many pages should it have?", a: "If you're starting out, one page is enough. Put the most recent things first and remove anything unrelated to the job you're applying for." },
+    ],
     eyebrow: "FREE TOOL — CREATE YOUR CV",
     lines: ["Create your", "CV."],
     subtitle: "Free and with no sign-up. Fill in your details, add your logo and colour, and watch your CV take shape live. When it's ready, download it as a PDF. It's only saved in your own browser and never sent anywhere.",
