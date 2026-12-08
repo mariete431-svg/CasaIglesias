@@ -600,3 +600,40 @@ body { background: #F3ECDF; color: #2A1519; }
   .ci-ficha-cut { margin-inline: -22px; }
   .ci-chat-msgs { height: 420px; padding: 18px 14px; }
 }
+
+/* =====================================================================
+   Páginas interiores al estilo C (arreglos de la auditoría, 8/12/2026):
+   blog, crear CV, crear portfolio, cuestionario, privacidad, CV y acceso.
+   Títulos Inter finos, palabra clave en burdeos y nada de amarillo.
+   Las hojas de muestra (CV, portfolio, intro) conservan su propia letra.
+   ===================================================================== */
+#pagina { --font-display: Inter, system-ui, sans-serif; --accent: #E9DDCB; --gold: #5E1624; }
+#pagina .ci-paper, #pagina .cv-paper, #pagina .pf-pages, #pagina .pf-page, .intro { --font-display: "Cormorant Garamond", Georgia, serif; }
+#pagina :is(h1, h2, h3, blockquote):not(:is(.ci-paper, .cv-paper, .pf-pages, .intro, .ci-home, .ci-footer) *),
+#pagina :is(.post-main strong, .post-nav-link span, .cv-lead, .legal h2, .contact-email, .career-main strong, .project-row strong) {
+  font-family: Inter, system-ui, sans-serif; font-weight: 300; letter-spacing: -.03em;
+}
+#pagina :is(h1, h2, h3, .cv-lead) em:not(:is(.ci-paper, .cv-paper, .pf-pages, .intro, .ci-home, .ci-footer) *) {
+  font-family: inherit; font-style: normal; font-weight: 400; color: #5E1624; letter-spacing: inherit;
+}
+#pagina .section-heading .eyebrow, #pagina .post-back { background: none; border: 1px solid #2A15191f; color: #5E1624; }
+#pagina .post-row::before { background: #E9DDCB; }
+
+/* Artículo del blog: cabecera y texto empiezan en el mismo borde */
+.post-header.section-wrap { max-width: none; }
+.post-header > * { max-width: 880px; }
+.post-header .post-lead { max-width: 700px; }
+.post-header h1 { font-size: clamp(36px, 4.4vw, 60px); line-height: 1.04; letter-spacing: -.04em; }
+.post-body h2 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; letter-spacing: -.03em; }
+.post-body h3 { font-size: clamp(20px, 2vw, 24px); letter-spacing: -.02em; }
+.post-body li::marker { color: #5E1624; }
+.post-body a { text-decoration-color: #5E1624; text-decoration-thickness: 1px; }
+.post-body a:hover { background: none; color: #5E1624; text-decoration: underline; }
+.post-nav-link span { font-size: 19px; line-height: 1.3; }
+@media (hover: hover) { #pagina .post-nav-link:hover { background: #E9DDCB; border-color: #E9DDCB; } }
+.post-header .hero-eyebrow > time, .post-meta-min { white-space: nowrap; }
+
+/* Zonas de toque de al menos 24 px (WCAG 2.5.8): casillas, menú en hebreo y enlaces sueltos */
+.consent-row input { width: 24px; height: 24px; flex: 0 0 24px; }
+.desktop-nav .nav-link { min-width: 24px; justify-content: center; text-align: center; }
+.ci-cv-more a, .form-note a { display: inline-block; padding-block: 4px; }

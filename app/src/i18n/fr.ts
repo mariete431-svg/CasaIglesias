@@ -281,6 +281,16 @@ export const fr: Dict = {
     },
   },
   builder: {
+    faqLabel: "02 / QUESTIONS",
+    faqTitle: ["Questions","fréquentes."] as [string, string],
+    faqItems: [
+      { q: "C'est vraiment gratuit ?", a: "Oui. Il n'y a pas de version payante et il n'est pas nécessaire de s'inscrire ni de donner son e-mail. Vous remplissez vos informations et téléchargez le PDF." },
+      { q: "Où sont enregistrées mes données ?", a: "Uniquement dans votre propre navigateur, sur cet appareil. Rien n'est envoyé à un serveur : si vous revenez un autre jour depuis le même navigateur, votre CV est toujours là. « Tout recommencer » l'efface." },
+      { q: "Comment le télécharger en PDF ?", a: "Touchez « Télécharger le PDF » : le fichier est enregistré avec votre logo et votre couleur. Sur iPhone, vous le trouverez dans l'app Fichiers, dans Téléchargements. Vous pouvez aussi l'imprimer directement." },
+      { q: "Que mettre dans le profil ?", a: "Deux ou trois lignes : qui vous êtes, quelle expérience vous avez et quel type de poste vous cherchez. Des phrases concrètes valent mieux que des adjectifs : « Deux ans au service des clients en restauration » en dit plus que « personne sérieuse »." },
+      { q: "Faut-il mettre une photo ?", a: "Cela dépend du secteur et du pays. En Espagne, c'est courant pour les métiers en contact avec le public ; si vous en mettez une, qu'elle soit récente, bien éclairée et sur fond uni. Vous pouvez choisir une forme carrée ou ronde." },
+      { q: "Combien de pages doit-il faire ?", a: "Si vous débutez, une seule page suffit. Mettez d'abord le plus récent et retirez ce qui n'a pas de rapport avec le poste visé." },
+    ],
     eyebrow: "OUTIL GRATUIT — CRÉEZ VOTRE CV",
     lines: ["Créez votre", "CV."],
     subtitle: "Gratuit et sans inscription. Remplissez vos informations, ajoutez votre logo et votre couleur, et regardez votre CV prendre forme en direct. Quand il est prêt, téléchargez-le en PDF. Il est enregistré uniquement dans votre navigateur et n'est envoyé nulle part.",

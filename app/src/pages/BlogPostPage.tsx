@@ -46,7 +46,7 @@ export default function BlogPostPage() {
       <header className="post-header section-wrap">
         <motion.p className="eyebrow hero-eyebrow" initial={reduced ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6 }}>
           <Link to="/blog" className="post-back"><ArrowLeft size={14} strokeWidth={1.5} /> BLOG</Link>
-          <span className="eyebrow-line" /> <time dateTime={isoDay(post.date)}>{formatPostDate(post.date).toUpperCase()}</time> · {post.minutes} MIN
+          <span className="eyebrow-line" /> <span className="post-meta-min"><time dateTime={isoDay(post.date)}>{formatPostDate(post.date).toUpperCase()}</time> · {post.minutes} MIN</span>
         </motion.p>
         <motion.h1 initial={reduced ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .1, duration: .9, ease: [.22, 1, .36, 1] }}>{post.title}</motion.h1>
         <motion.p className="post-lead" initial={reduced ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .3, duration: .8 }}>{post.summary}</motion.p>
