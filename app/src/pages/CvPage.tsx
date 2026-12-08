@@ -78,7 +78,7 @@ export default function CvPage() {
 
     <section className="contact-section section-pad no-print"><div className="section-wrap"><Reveal>
       <SectionHeading label="06 / CONTACTO" />
-      <h2 style={{ fontSize: "clamp(72px, 16vw, 230px)" }}>¿Hablamos<span>?</span></h2>
+      <h2 style={{ fontSize: "clamp(44px, 15vw, 230px)" }}>¿Hablamos<span>?</span></h2>
       <a className="contact-email" href="mailto:hola@casaiglesias.es">hola@casaiglesias.es <ArrowUpRight strokeWidth={1.2} /></a>
       <div className="contact-links"><Link to="/#reservar">Reservar una reunión <ArrowUpRight size={16} /></Link><a href={CV_PDF} target="_blank" rel="noopener noreferrer">Descargar PDF <ArrowUpRight size={16} /></a></div>
     </Reveal></div></section>

@@ -38,7 +38,7 @@ export default function PrivacyPage() {
       <SectionHeading label={t.label2} />
       <Reveal><div className="legal">
         {t.legal.map(p => <p key={p}>{rich(p)}</p>)}
-        <p><Link to={local("/")}>{t.home}</Link></p>
+        <p><Link className="legal-home" to={local("/")}>{t.home}</Link></p>
       </div></Reveal>
     </div></section>
   </main>;

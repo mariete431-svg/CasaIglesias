@@ -678,3 +678,25 @@ body { background: #F3ECDF; color: #2A1519; }
   .ci-more { grid-template-columns: 1fr; }
   .ci-showcase-caption .ci-sample-tag { display: inline-block; }
 }
+
+/* ===== Revisión de calidad (8 dic 2026): nada se sale de la pantalla en móviles estrechos (320 px) ===== */
+@media (max-width: 1000px) {
+  /* Las rejillas de una columna no se ensanchan por su contenido (asistente del portfolio, CV y precios) */
+  .builder, .ci-plans, .ci-more { grid-template-columns: minmax(0, 1fr); }
+  .pfw-side { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 440px) {
+  /* Titulares de las páginas interiores: la segunda línea («currículum», «portfolio»…) cabe entera */
+  .page-hero h1 { font-size: min(60px, 14.5vw); }
+  .hero-line-indent { margin-left: 6vw; }
+  .ci-plan { padding: 26px 20px; }
+  /* Tarjetas de temas del portfolio: dos columnas iguales que no se salen */
+  .pfw-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pfw-topic { padding: 14px 12px; }
+  .pfw-topic span { font-size: 17px; overflow-wrap: break-word; }
+  /* Pie del titular: la etiqueta de la izquierda no pisa «Desliza para descubrir» */
+  .page-hero .hero-bottom { gap: 16px; }
+  .page-hero .hero-bottom > span:first-child { display: none; }
+}
+/* Enlace «Volver al inicio» de la página legal: zona de toque de al menos 24 px (WCAG 2.5.8) */
+.legal-home { display: inline-block; padding: 6px 0; }

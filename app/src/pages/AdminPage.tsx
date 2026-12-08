@@ -496,7 +496,7 @@ function NewsletterTab() {
       <h3>Consejo del <em>mes</em></h3>
       <p className="form-note">Una idea útil y corta para el mantenimiento de su web o su imagen. Nada de vender. Ideas: </p>
       <div className="filter-row">{TIP_IDEAS.map(t => <button key={t} type="button" className="chip" onClick={() => { setSubject(t.replace(/\.$/, "")); }}>{t}</button>)}</div>
-      <div className="form-row"><label htmlFor="nl-subject">Asunto</label><input id="nl-subject" className="lux-input" maxLength={150} value={subject} onChange={e => setSubject(e.target.value)} placeholder="Ej: Revisa tu horario en Google antes de las fiestas" /></div>
+      <div className="form-row"><label htmlFor="nl-subject">Asunto</label><input id="nl-subject" className="lux-input" maxLength={150} value={subject} onChange={e => setSubject(e.target.value)} placeholder="Ej.: Revisa tu horario en Google antes de las fiestas" /></div>
       <div className="form-row"><label htmlFor="nl-body">El consejo</label><textarea id="nl-body" className="lux-input" rows={8} maxLength={6000} value={body} onChange={e => setBody(e.target.value)} placeholder={"Hola,\n\nEste mes te propongo…\n\nUn saludo,\nMario"} /></div>
       <div className="filter-row">
         <Button variant="luxury" onClick={send} disabled={sending || !active.length}>{sending ? "Enviando…" : `Mandar a ${active.length}`} <ArrowRight /></Button>
