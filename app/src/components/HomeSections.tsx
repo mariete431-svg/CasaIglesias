@@ -74,7 +74,7 @@ export function CvMagnet() {
       <p className="ci-cv-text">{t.text}</p>
       <ul className="ci-stars">{t.points.map(x => <li key={x}>{x}</li>)}</ul>
       <Link className="ci-btn is-yellow" to={local("/crear-cv")} data-cursor={useT().cursor.create}>{t.cta} <ArrowUpRight /></Link>
-      {lang === "es" && <p className="ci-cv-more">¿Haces fotos, dibujos, uñas, tatuajes o música? <Link to="/crear-portfolio">Crea tu portfolio gratis</Link> y llévatelo en PDF o en imágenes para Instagram.</p>}
+      {lang === "es" && <p className="ci-cv-more">¿Haces fotos, dibujos, uñas, tatuajes o música? <Link to="/crear-portfolio/">Crea tu portfolio gratis</Link> y llévatelo en PDF o en imágenes para Instagram.</p>}
     </div></Reveal>
     <Reveal delay={.1}><Link to={local("/crear-cv")} className="ci-paper" aria-hidden="true" tabIndex={-1}>
       <span className="ci-paper-logo">{t.yourLogo}</span>
@@ -211,7 +211,7 @@ export function Newsletter() {
               <button type="submit" className="ci-btn is-dark" disabled={sending}>{sending ? t.joining : t.join} {!sending && <ArrowRight />}</button>
             </div>
             <div className="hp-field" aria-hidden="true"><label htmlFor="nl-website">{tr.reviews.trap}</label><input id="nl-website" tabIndex={-1} autoComplete="off" value={trap} onChange={e => setTrap(e.target.value)} /></div>
-            <label className="consent-row"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} /><span>{t.consent}<Link to={local("/privacidad")}>{tr.reviews.privacyLink}</Link>.</span></label>
+            <label className="consent-row"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} aria-required="true" /><span>{t.consent}<Link to={local("/privacidad")}>{tr.reviews.privacyLink}</Link>.</span></label>
           </motion.form>}
       </AnimatePresence>
     </div></Reveal>
@@ -263,7 +263,7 @@ function ContactForm() {
     </fieldset>
     <div className="form-row"><label htmlFor="ct-msg">{t.msg} <span aria-hidden="true">*</span></label><textarea id="ct-msg" rows={5} maxLength={1500} value={form.message} onChange={e => set("message", e.target.value)} placeholder={t.msgPh} /></div>
     <div className="hp-field" aria-hidden="true"><label htmlFor="ct-website">{tr.reviews.trap}</label><input id="ct-website" tabIndex={-1} autoComplete="off" value={trap} onChange={e => setTrap(e.target.value)} /></div>
-    <label className="consent-row"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} /><span>{t.consent}<Link to={local("/privacidad")}>{tr.reviews.privacyLink}</Link>.</span></label>
+    <label className="consent-row"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} aria-required="true" /><span>{t.consent}<Link to={local("/privacidad")}>{tr.reviews.privacyLink}</Link>.</span></label>
     <div className="form-actions"><small className="form-note">{form.message.length}/1500</small><button type="submit" className="ci-btn is-yellow" disabled={sending}>{sending ? t.sending : t.send} {!sending && <ArrowRight />}</button></div>
   </form>;
 }

@@ -13,7 +13,7 @@ function useNavigation() {
     { label: t.projects, to: "/#proyectos" },
     { label: t.prices, to: "/#precios" },
     { label: t.studio, to: "/#estudio" },
-    { label: t.blog, to: "/blog" },
+    { label: t.blog, to: "/blog/" },
     { label: t.contact, to: "/#contacto" },
   ];
 }
@@ -127,8 +127,8 @@ export function SiteHeader() {
     {menuOpen && <motion.nav ref={menu} id="menu-movil" className="mobile-menu" aria-label={t.mobileNav} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .35, ease: [.22, 1, .36, 1] }}>
       <motion.div className="mobile-menu-main" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .05, duration: .45 }}>
         <NavItem to="/#reservar" className="mobile-cta mobile-cta-dark" onClick={() => setMenuOpen(false)}><small>{t.menuBookSmall}</small>{t.menuBook}<ArrowUpRight /></NavItem>
-        <NavItem to="/crear-cv" className="mobile-cta" onClick={() => setMenuOpen(false)}><small>{t.menuCvSmall}</small>{t.menuCv}<ArrowUpRight /></NavItem>
-        {lang === "es" && <NavItem to="/crear-portfolio" className="mobile-cta" onClick={() => setMenuOpen(false)}><small>HERRAMIENTA GRATIS</small>Crea tu portfolio<ArrowUpRight /></NavItem>}
+        <NavItem to="/crear-cv/" className="mobile-cta" onClick={() => setMenuOpen(false)}><small>{t.menuCvSmall}</small>{t.menuCv}<ArrowUpRight /></NavItem>
+        {lang === "es" && <NavItem to="/crear-portfolio/" className="mobile-cta" onClick={() => setMenuOpen(false)}><small>HERRAMIENTA GRATIS</small>Crea tu portfolio<ArrowUpRight /></NavItem>}
       </motion.div>
       {navigation.map((item, i) => <motion.div key={item.label} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .12 + i * .05, duration: .45 }}><NavItem to={item.to} onClick={() => setMenuOpen(false)}><span>0{i + 1}</span>{item.label}<ArrowUpRight /></NavItem></motion.div>)}
       <LanguageSwitcher compact />
@@ -154,11 +154,11 @@ export function SiteFooter() {
         <NavItem to="/#proyectos">{nav.projects}</NavItem>
         <NavItem to="/#precios">{nav.prices}</NavItem>
         <NavItem to="/#estudio">{nav.studio}</NavItem>
-        <Link to="/blog">{nav.blog}</Link>
+        <Link to="/blog/">{nav.blog}</Link>
       </nav>
       <nav aria-label={t.footerFree}><h2>{t.footerFree}</h2>
         <Link to={local("/crear-cv")}>{t.menuCv}</Link>
-        {lang === "es" && <Link to="/crear-portfolio">Crea tu portfolio</Link>}
+        {lang === "es" && <Link to="/crear-portfolio/">Crea tu portfolio</Link>}
         <Link to={local("/cuestionario")}>{tr.contact.brief.replace(/^.*\?\s*/, "")}</Link>
       </nav>
       <nav aria-label={t.footerContact}><h2>{t.footerContact}</h2>

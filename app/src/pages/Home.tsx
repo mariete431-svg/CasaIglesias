@@ -145,7 +145,7 @@ function Projects({ label }: { label: string }) {
           {project.shot ? <>
             <header><h3>{project.name}</h3><span>{kindLabel(project.kinds)}{project.sample && <em className="ci-sample-tag">{sampleLabel}</em>}</span></header>
             <a className="ci-stage" {...linkProps} tabIndex={-1} aria-hidden="true">
-              <span className="ci-device ci-laptop"><span className="ci-device-bar"><i /><i /><i /></span><img src={asset(`proyectos/${project.shot}.webp`)} srcSet={`${asset(`proyectos/${project.shot}-640.webp`)} 640w, ${asset(`proyectos/${project.shot}.webp`)} 1200w`} sizes="(max-width: 1000px) 90vw, 560px" alt="" width={1200} height={750} loading="lazy" decoding="async" /></span>
+              <span className="ci-device ci-laptop"><span className="ci-device-bar"><i /><i /><i /></span><img src={asset(`proyectos/${project.shot}.webp`)} srcSet={`${asset(`proyectos/${project.shot}-640.webp`)} 640w, ${asset(`proyectos/${project.shot}.webp`)} 1200w`} sizes="(max-width: 1000px) 90vw, 760px" alt="" width={1200} height={750} loading="lazy" decoding="async" /></span>
               <span className="ci-device ci-phone"><img src={asset(`proyectos/${project.shot}-movil.webp`)} alt="" width={360} height={720} loading="lazy" decoding="async" /></span>
             </a>
             <footer><p>{description}</p><a {...linkProps} aria-label={`${project.name}: ${t.visit}${external ? ` (${t.newTab})` : ""}`}>{t.visit} <ArrowUpRight /></a></footer>

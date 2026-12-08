@@ -45,7 +45,7 @@ export default function BlogPostPage() {
     <article className="post">
       <header className="post-header section-wrap">
         <motion.p className="eyebrow hero-eyebrow" initial={reduced ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6 }}>
-          <Link to="/blog" className="post-back"><ArrowLeft size={14} strokeWidth={1.5} /> BLOG</Link>
+          <Link to="/blog/" className="post-back"><ArrowLeft size={14} strokeWidth={1.5} /> BLOG</Link>
           <span className="eyebrow-line" /> <span className="post-meta-min"><time dateTime={isoDay(post.date)}>{formatPostDate(post.date).toUpperCase()}</time> · {post.minutes} MIN</span>
         </motion.p>
         <motion.h1 initial={reduced ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .1, duration: .9, ease: [.22, 1, .36, 1] }}>{post.title}</motion.h1>
@@ -59,8 +59,8 @@ export default function BlogPostPage() {
         <Reveal><footer className="post-footer">
           <p className="post-signature">Mario Iglesias · Escrito con ayuda de IA (Claude). ¿Dudas o sugerencias? <a href="mailto:hola@casaiglesias.es">Escríbeme</a>.</p>
           <nav className="post-nav" aria-label="Más artículos">
-            {older ? <Link to={`/blog/${older.slug}`} className="post-nav-link"><small><ArrowLeft size={13} /> ANTERIOR</small><span>{older.title}</span></Link> : <span />}
-            {newer ? <Link to={`/blog/${newer.slug}`} className="post-nav-link post-nav-next"><small>SIGUIENTE <ArrowRight size={13} /></small><span>{newer.title}</span></Link> : <Link to="/blog" className="post-nav-link post-nav-next"><small>BLOG <ArrowUpRight size={13} /></small><span>Todos los artículos</span></Link>}
+            {older ? <Link to={`/blog/${older.slug}/`} className="post-nav-link"><small><ArrowLeft size={13} /> ANTERIOR</small><span>{older.title}</span></Link> : <span />}
+            {newer ? <Link to={`/blog/${newer.slug}/`} className="post-nav-link post-nav-next"><small>SIGUIENTE <ArrowRight size={13} /></small><span>{newer.title}</span></Link> : <Link to="/blog/" className="post-nav-link post-nav-next"><small>BLOG <ArrowUpRight size={13} /></small><span>Todos los artículos</span></Link>}
           </nav>
         </footer></Reveal>
       </div>

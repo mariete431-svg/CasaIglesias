@@ -39,7 +39,7 @@ export default function BlogPage() {
 
       <ol className="post-list">
         {visible.map((post, i) => <li key={post.slug}><Reveal delay={Math.min(i, 4) * .04}>
-          <Link className="post-row" to={`/blog/${post.slug}`}>
+          <Link className="post-row" to={`/blog/${post.slug}/`}>
             <span className="post-meta"><time dateTime={isoDay(post.date)}>{formatPostDate(post.date)}</time><span>{post.minutes} min de lectura</span></span>
             <span className="post-main">
               <strong>{post.title}</strong>
