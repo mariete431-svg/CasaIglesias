@@ -16,5 +16,5 @@ npm install
 npm run build
 ```
 
-`npm run build` comprueba el código, genera la web y la copia a la raíz del repositorio, que es lo que publica GitHub Pages.
+`npm run build` comprueba el código, genera la web y la copia a la raíz del repositorio. Al fusionar en `main`, la tarea «Publicar web» (`.github/workflows/publicar.yml`) sube a GitHub Pages solo la web: `app/`, `CLAUDE.md`, `README.md` y `.github/` no se publican.
 Cada página recibe su título, descripción, ficha para Google y política de seguridad.
