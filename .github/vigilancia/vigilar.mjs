@@ -87,7 +87,7 @@ async function enlaces(enlacesDelNavegador) {
     }
   }
   for (const [url, pagina] of enlacesDelNavegador) if (!todos.has(url)) todos.set(url, pagina);
-  let malos = 0;
+  let malos = 0, bloqueados = 0;
   // Se revisan de 8 en 8 para no tardar demasiado (y sin saturar a nadie)
   const lista = [...todos];
   const comprobados = [];
@@ -95,11 +95,14 @@ async function enlaces(enlacesDelNavegador) {
     comprobados.push(...await Promise.all(lista.slice(i, i + 8).map(async ([url, pagina]) => ({ url, pagina, ...(await pedir(url, {}, 15)) }))));
   for (const { url, pagina, estado, error } of comprobados) {
     if (estado >= 200 && estado < 400) continue;
-    malos++;
     const externo = !url.startsWith(WEB);
-    anotar("Enlaces", externo && BLOQUEAN_ROBOTS.test(url) ? "aviso" : "fallo", `${url} → ${estado || error} (en ${pagina.replace(WEB, "") || "/"})${externo && BLOQUEAN_ROBOTS.test(url) ? " · este sitio suele bloquear robots: comprobar a mano" : ""}`);
+    // Instagram, WhatsApp, LinkedIn y Facebook bloquean a los robots (429, 403…).
+    // Eso no es un enlace roto: solo avisamos si dicen claramente que no existe (404/410).
+    if (externo && BLOQUEAN_ROBOTS.test(url) && estado !== 404 && estado !== 410) { bloqueados++; continue; }
+    malos++;
+    anotar("Enlaces", externo && BLOQUEAN_ROBOTS.test(url) ? "aviso" : "fallo", `${url} → ${estado || error} (en ${pagina.replace(WEB, "") || "/"})`);
   }
-  anotar("Enlaces", "ok", `${paginas.length} páginas y ${todos.size} enlaces revisados, ${malos} con problemas`);
+  anotar("Enlaces", "ok", `${paginas.length} páginas y ${todos.size} enlaces revisados, ${malos} con problemas${bloqueados ? ` (${bloqueados} de redes sociales no dejan comprobarse)` : ""}`);
 }
 
 // ── 4. Navegador: errores de JavaScript, formularios (sin enviar) e Instagram ─────
