@@ -3,6 +3,20 @@
    Va después de styles.css. Las clases nuevas empiezan por «ci-».
    Colores: burdeos, burdeos profundo, crema, marfil y amarillo bebé.
    ===================================================================== */
+
+/* Letra de reserva «Inter Fallback»: es Arial ajustada para ocupar lo mismo que Inter.
+   Mientras Inter se descarga se ve esta, y al cambiar el texto no salta (CLS).
+   Medidas tomadas en Chromium comparando el ancho de Inter con el de Arial (8/12/2026).
+   Inter: ascendente 1984 y descendente 494 sobre 2048 → 96,875 % y 24,12 % divididos por size-adjust. */
+@font-face { font-family: "Inter Fallback"; font-weight: 100 300; src: local("Arial"), local("ArialMT");
+  size-adjust: 104.62%; ascent-override: 92.6%; descent-override: 23.05%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; font-weight: 400; src: local("Arial"), local("ArialMT");
+  size-adjust: 106.26%; ascent-override: 91.17%; descent-override: 22.7%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; font-weight: 500; src: local("Arial"), local("ArialMT");
+  size-adjust: 107.15%; ascent-override: 90.41%; descent-override: 22.51%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; font-weight: 600 900; src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 100.95%; ascent-override: 95.96%; descent-override: 23.89%; line-gap-override: 0%; }
+
 :root {
   --ci-bur: #5E1624; --ci-deep: #3A0D16; --ci-card: #6E1D2D;
   --ci-cream: #FBF6EE; --ci-ivory: #F3ECDF; --ci-yellow: #F7E49A; --ci-ink: #2A1519;
@@ -11,7 +25,7 @@
   --ci-faint: color-mix(in oklab, var(--ci-cream) 50%, transparent);
   --ci-pad: clamp(20px, 4.4vw, 64px);
   --ci-ease: cubic-bezier(.22, 1, .36, 1);
-  --ci-disp: "Inter Tight", Inter, system-ui, sans-serif;
+  --ci-disp: "Inter Tight", Inter, "Inter Fallback", system-ui, sans-serif;
   --ci-serif: "Cormorant Garamond", Georgia, serif;
 }
 html { scroll-padding-top: 80px; }
@@ -22,7 +36,7 @@ body { background: var(--ci-bur); color: var(--ci-cream); }
 .ci-home em, .ci-footer em { font-family: var(--ci-serif); font-style: italic; font-weight: 400; color: var(--ci-yellow); letter-spacing: -.01em; }
 .ci-section { padding-block: clamp(80px, 11vw, 140px); background: var(--ci-bur); }
 .ci-section.is-deep { background: var(--ci-deep); }
-.ci-home .eyebrow { font: 500 10.5px/1.5 Inter, sans-serif; letter-spacing: .19em; text-transform: uppercase; color: var(--ci-soft); }
+.ci-home .eyebrow { font: 500 10.5px/1.5 Inter, "Inter Fallback", sans-serif; letter-spacing: .19em; text-transform: uppercase; color: var(--ci-soft); }
 .ci-head { display: flex; align-items: center; gap: 26px; margin-bottom: clamp(34px, 5vw, 64px); }
 .ci-head i { flex: 1; height: 1px; background: var(--ci-line); }
 .ci-home h2 { font: 600 clamp(40px, 6.4vw, 96px)/.94 var(--ci-disp); letter-spacing: -.045em; color: var(--ci-cream); margin: 0; }
@@ -31,7 +45,7 @@ body { background: var(--ci-bur); color: var(--ci-cream); }
 .ci-intro p { color: var(--ci-soft); max-width: 430px; justify-self: end; }
 .ci-muted { color: var(--ci-soft); margin-top: 18px; max-width: 420px; }
 
-.ci-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 50px; padding: 0 24px; border-radius: 999px; font: 600 14px/1 Inter, sans-serif; white-space: nowrap; border: 1px solid transparent; transition: transform .35s var(--ci-ease), background .3s, color .3s, border-color .3s; cursor: pointer; }
+.ci-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 50px; padding: 0 24px; border-radius: 999px; font: 600 14px/1 Inter, "Inter Fallback", sans-serif; white-space: nowrap; border: 1px solid transparent; transition: transform .35s var(--ci-ease), background .3s, color .3s, border-color .3s; cursor: pointer; }
 .ci-btn:hover { transform: translateY(-2px); }
 .ci-btn svg { width: 15px; height: 15px; flex: none; }
 .ci-btn:disabled { opacity: .6; cursor: progress; transform: none; }
@@ -44,7 +58,7 @@ body { background: var(--ci-bur); color: var(--ci-cream); }
 .ci-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; color: var(--ci-yellow); border-bottom: 1px solid; padding-bottom: 3px; }
 .ci-link svg { width: 15px; height: 15px; }
 
-.ci-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--ci-cream); color: var(--ci-ink); border-radius: 999px; padding: 5px 12px; font: 600 10.5px/1.4 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.ci-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--ci-cream); color: var(--ci-ink); border-radius: 999px; padding: 5px 12px; font: 600 10.5px/1.4 Inter, "Inter Fallback", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
 .ci-pill i { width: 7px; height: 7px; border-radius: 50%; background: #e6c94f; animation: ci-beat 2.4s infinite; }
 @keyframes ci-beat { 0% { box-shadow: 0 0 0 0 #f7e49a; } 70%, 100% { box-shadow: 0 0 0 8px #f7e49a00; } }
 
@@ -69,7 +83,7 @@ body { background: var(--ci-bur); color: var(--ci-cream); }
 .nav-link { font-size: 13px; color: var(--ci-soft); }
 .nav-link:after { background: var(--ci-yellow); }
 .nav-link:hover, .nav-link.active { color: var(--ci-cream); }
-.header-book { gap: 0; min-height: 42px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--ci-yellow); color: var(--ci-ink); font: 600 13px/1 Inter, sans-serif; transition: background .3s, transform .35s var(--ci-ease); }
+.header-book { gap: 0; min-height: 42px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--ci-yellow); color: var(--ci-ink); font: 600 13px/1 Inter, "Inter Fallback", sans-serif; transition: background .3s, transform .35s var(--ci-ease); }
 .header-book svg { margin-inline-start: 10px; }
 .header-book:hover { background: var(--ci-cream); color: var(--ci-ink); transform: translateY(-1px); }
 .lang-button { border-color: var(--ci-line); color: var(--ci-cream); }
@@ -161,9 +175,9 @@ body { background: var(--ci-bur); color: var(--ci-cream); }
 .ci-plan.is-featured { background: var(--ci-cream); color: var(--ci-ink); border-color: var(--ci-cream); }
 .ci-plan.is-featured .eyebrow, .ci-plan.is-featured .ci-plan-time { color: #6d5a56; }
 .ci-plan.is-featured li:before { color: var(--ci-bur); }
-.ci-plan-tag { position: absolute; top: -12px; inset-inline-start: 24px; background: var(--ci-yellow); color: var(--ci-ink); font: 600 10.5px/1.4 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 4px 11px; border-radius: 999px; }
+.ci-plan-tag { position: absolute; top: -12px; inset-inline-start: 24px; background: var(--ci-yellow); color: var(--ci-ink); font: 600 10.5px/1.4 Inter, "Inter Fallback", sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 4px 11px; border-radius: 999px; }
 .ci-plan-price { font: 600 54px/1 var(--ci-disp); letter-spacing: -.045em; margin: 0; }
-.ci-plan-price small { font: 500 12px Inter, sans-serif; letter-spacing: 0; margin-inline-start: 6px; opacity: .7; }
+.ci-plan-price small { font: 500 12px Inter, "Inter Fallback", sans-serif; letter-spacing: 0; margin-inline-start: 6px; opacity: .7; }
 .ci-plan-time { font-size: 13px; color: var(--ci-soft); margin: 0; }
 .ci-plan ul, .ci-stars { list-style: none; display: grid; gap: 8px; font-size: 14px; margin: 0 0 8px; padding: 0; }
 .ci-plan li, .ci-stars li { padding-inline-start: 20px; position: relative; }
@@ -183,7 +197,7 @@ body { background: var(--ci-bur); color: var(--ci-cream); }
 .ci-process-track span { position: absolute; inset: -1px 0; background: var(--ci-yellow); transform-origin: left; border-radius: 3px; }
 [dir="rtl"] .ci-process-track span { transform-origin: right; }
 .ci-process li { position: relative; }
-.ci-process-dot { position: absolute; top: -48px; inset-inline-start: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--ci-deep); border: 1px solid var(--ci-yellow); color: var(--ci-yellow); font: 600 10px/26px Inter, sans-serif; text-align: center; }
+.ci-process-dot { position: absolute; top: -48px; inset-inline-start: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--ci-deep); border: 1px solid var(--ci-yellow); color: var(--ci-yellow); font: 600 10px/26px Inter, "Inter Fallback", sans-serif; text-align: center; }
 .ci-process-time { font-size: 12px; letter-spacing: .08em; color: var(--ci-yellow); text-transform: uppercase; }
 .ci-process h3 { font: 500 30px/1.1 var(--ci-serif); margin: 10px 0 4px; color: var(--ci-cream); }
 .ci-process p { font-size: 14px; color: var(--ci-soft); margin: 10px 0 0; }
@@ -216,13 +230,13 @@ body { background: var(--ci-bur); color: var(--ci-cream); }
 .ci-cv-more a { color: var(--ci-yellow); text-decoration: underline; text-underline-offset: 3px; }
 .ci-paper { position: relative; display: block; background: var(--ci-cream); color: var(--ci-ink); aspect-ratio: 1 / 1.3; max-width: 380px; width: 100%; justify-self: center; padding: 34px; border-radius: 3px; box-shadow: 0 40px 70px -20px rgb(0 0 0 / .45); transform: rotate(2.5deg); transition: transform .6s var(--ci-ease); }
 .ci-paper:hover { transform: rotate(0) translateY(-6px); }
-.ci-paper-logo { display: inline-block; border: 1px dashed color-mix(in oklab, var(--ci-bur) 35%, transparent); font: 600 9px/1 Inter, sans-serif; letter-spacing: .14em; padding: 6px 9px; color: var(--ci-bur); text-transform: uppercase; }
+.ci-paper-logo { display: inline-block; border: 1px dashed color-mix(in oklab, var(--ci-bur) 35%, transparent); font: 600 9px/1 Inter, "Inter Fallback", sans-serif; letter-spacing: .14em; padding: 6px 9px; color: var(--ci-bur); text-transform: uppercase; }
 .ci-paper strong { display: block; font: 500 30px/1.1 var(--ci-serif); margin-top: 20px; }
 .ci-paper small { color: #8a7470; }
 .ci-paper i { display: block; height: 7px; background: color-mix(in oklab, var(--ci-bur) 11%, transparent); border-radius: 4px; margin-top: 10px; }
 .ci-paper i.is-short { width: 60%; }
-.ci-paper b { display: block; font: 600 9.5px/1 Inter, sans-serif; letter-spacing: .16em; color: var(--ci-bur); margin-top: 22px; text-transform: uppercase; }
-.ci-paper-badge { position: absolute; inset-inline-end: -16px; top: 30px; background: var(--ci-yellow); font: 700 12px/1 Inter, sans-serif; padding: 9px 13px; border-radius: 999px; box-shadow: 0 10px 20px -6px rgb(0 0 0 / .3); }
+.ci-paper b { display: block; font: 600 9.5px/1 Inter, "Inter Fallback", sans-serif; letter-spacing: .16em; color: var(--ci-bur); margin-top: 22px; text-transform: uppercase; }
+.ci-paper-badge { position: absolute; inset-inline-end: -16px; top: 30px; background: var(--ci-yellow); font: 700 12px/1 Inter, "Inter Fallback", sans-serif; padding: 9px 13px; border-radius: 999px; box-shadow: 0 10px 20px -6px rgb(0 0 0 / .3); }
 
 /* ---------- 06 · Opiniones (componente de siempre, colores nuevos) ---------- */
 .ci-home .testimonials-section { background: var(--ci-bur); }
@@ -233,7 +247,7 @@ body { background: var(--ci-bur); color: var(--ci-cream); }
 .ci-faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; }
 .ci-faq-list details { border-bottom: 1px solid var(--ci-line); }
 .ci-faq-list details:first-child { border-top: 1px solid var(--ci-line); }
-.ci-faq-list summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; font: 500 17px/1.4 Inter, sans-serif; cursor: pointer; color: var(--ci-cream); }
+.ci-faq-list summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; font: 500 17px/1.4 Inter, "Inter Fallback", sans-serif; cursor: pointer; color: var(--ci-cream); }
 .ci-faq-list summary::-webkit-details-marker { display: none; }
 .ci-faq-plus { flex: 0 0 32px; height: 32px; border-radius: 50%; border: 1px solid var(--ci-line); display: grid; place-items: center; transition: transform .4s var(--ci-ease), background .3s, color .3s; }
 .ci-faq-plus svg { width: 15px; height: 15px; }
@@ -291,7 +305,7 @@ body { background: var(--ci-bur); color: var(--ci-cream); }
 .ci-footer-title { font: 600 clamp(46px, 7.5vw, 118px)/.94 var(--ci-disp); letter-spacing: -.045em; margin: 0; }
 .ci-footer-title em { font-size: 1.08em; }
 .ci-footer-cols { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 30px; padding: 50px 0; font-size: 14px; }
-.ci-footer-cols h2 { font: 500 10.5px/1.5 Inter, sans-serif; letter-spacing: .18em; color: var(--ci-faint); margin: 0 0 16px; text-transform: uppercase; }
+.ci-footer-cols h2 { font: 500 10.5px/1.5 Inter, "Inter Fallback", sans-serif; letter-spacing: .18em; color: var(--ci-faint); margin: 0 0 16px; text-transform: uppercase; }
 .ci-footer-cols nav { display: grid; align-content: start; gap: 9px; color: var(--ci-soft); }
 .ci-footer-cols nav a:hover { color: var(--ci-yellow); }
 .ci-footer-brand p { color: var(--ci-soft); max-width: 300px; margin-top: 18px; }
@@ -418,11 +432,11 @@ body { background: #F3ECDF; color: #2A1519; }
 
 /* Estilo C: todo el texto de la web va en Inter (las letras del diseño anterior ya no se descargan).
    Cormorant solo se usa en las plantillas de CV y portfolio, que la ponen ellas mismas. */
-:root { --ci-disp: Inter, system-ui, sans-serif; --ci-serif: Inter, system-ui, sans-serif; }
+:root { --ci-disp: Inter, "Inter Fallback", system-ui, sans-serif; --ci-serif: Inter, "Inter Fallback", system-ui, sans-serif; }
 .ci-home em, .ci-footer em, .ci-signature { font-style: normal; }
 
 /* Títulos finos y palabra clave en burdeos */
-.ci-home h2, .ci-hero h1, .ci-footer-title, .ci-start-text strong, .ci-subhead h3, .page-hero h1 { font-family: Inter, system-ui, sans-serif; font-weight: 300; letter-spacing: -.05em; }
+.ci-home h2, .ci-hero h1, .ci-footer-title, .ci-start-text strong, .ci-subhead h3, .page-hero h1 { font-family: Inter, "Inter Fallback", system-ui, sans-serif; font-weight: 300; letter-spacing: -.05em; }
 .ci-hero h1 { font-size: clamp(48px, 6vw, 100px); line-height: .98; }
 .ci-home h2 { line-height: 1; }
 .ci-home em, .ci-footer em, .page-hero h1 .hero-italic {
@@ -431,11 +445,11 @@ body { background: #F3ECDF; color: #2A1519; }
 }
 .ci-footer em { color: #F7E49A; }
 .page-hero h1 .hero-line-indent::after { display: none; }
-.ci-plan-price { font-family: Inter, sans-serif; font-weight: 300; }
-.ci-card h3, .ci-process h3, .ci-showcase-caption strong, .ci-insta-profile strong, .ci-mail { font-family: Inter, sans-serif; font-weight: 300; letter-spacing: -.03em; }
-.ci-studio blockquote { font-family: Inter, sans-serif; font-style: normal; font-weight: 300; letter-spacing: -.03em; color: #5E1624; }
-.ci-signature { font-family: Inter, sans-serif; font-style: normal; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #5E1624; }
-.ci-home .marquee-track > span { font-family: Inter, sans-serif; font-style: normal; font-weight: 300; letter-spacing: -.03em; }
+.ci-plan-price { font-family: Inter, "Inter Fallback", sans-serif; font-weight: 300; }
+.ci-card h3, .ci-process h3, .ci-showcase-caption strong, .ci-insta-profile strong, .ci-mail { font-family: Inter, "Inter Fallback", sans-serif; font-weight: 300; letter-spacing: -.03em; }
+.ci-studio blockquote { font-family: Inter, "Inter Fallback", sans-serif; font-style: normal; font-weight: 300; letter-spacing: -.03em; color: #5E1624; }
+.ci-signature { font-family: Inter, "Inter Fallback", sans-serif; font-style: normal; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #5E1624; }
+.ci-home .marquee-track > span { font-family: Inter, "Inter Fallback", sans-serif; font-style: normal; font-weight: 300; letter-spacing: -.03em; }
 
 /* Botones y piezas que eran amarillas: ahora burdeos con letra crema */
 .ci-btn.is-yellow, .header-book, .ci-start-plus { background: #5E1624; color: #FBF6EE; }
@@ -472,7 +486,7 @@ body { background: #F3ECDF; color: #2A1519; }
 .lang-menu { background: #FBF6EE; }
 /* Versión sin JavaScript */
 .seo-fallback.is-full, .seo-fallback .fallback-hero h1 { color: #2A1519; }
-.seo-fallback .fallback-hero h1, .seo-fallback.is-full h2 { font-family: Inter, sans-serif; font-weight: 300; }
+.seo-fallback .fallback-hero h1, .seo-fallback.is-full h2 { font-family: Inter, "Inter Fallback", sans-serif; font-weight: 300; }
 .seo-fallback.is-full h2 em, .seo-fallback.is-full h3 em { font-family: inherit; font-style: normal; color: #5E1624; }
 .seo-fallback .fallback-actions a { color: #2A1519; border-color: #2A151955; }
 .seo-fallback .fallback-actions a:first-child { background: #5E1624; color: #FBF6EE; border-color: #5E1624; }
@@ -481,7 +495,7 @@ body { background: #F3ECDF; color: #2A1519; }
 .seo-fallback .fallback-hero h1 { font-size: clamp(48px, 6vw, 100px); line-height: .98; letter-spacing: -.05em; text-wrap: balance; }
 .seo-fallback .fallback-hero h1 em { font-size: 1.1em; letter-spacing: -.02em; font-style: normal; color: #5E1624; }
 .ci-paper { background: #FBF6EE; color: #2A1519; }
-.ci-home .testimonials-section h2 { font-family: Inter, sans-serif; font-weight: 300; letter-spacing: -.05em; }
+.ci-home .testimonials-section h2 { font-family: Inter, "Inter Fallback", sans-serif; font-weight: 300; letter-spacing: -.05em; }
 .ci-footer .ci-footer-giant em { color: inherit; }
 /* Botones de las páginas interiores (los de siempre), con la forma y el color nuevos */
 #pagina .bg-primary.border-primary { background: #5E1624; color: #FBF6EE; border-color: #5E1624; border-radius: 999px; }
@@ -528,7 +542,7 @@ body { background: #F3ECDF; color: #2A1519; }
 /* Reserva · paso «Tu proyecto» (el cuestionario dentro del calendario) */
 .booking-project { gap: 15px; }
 .booking-project-block { display: grid; gap: 15px; padding-top: 22px; margin-top: 6px; border-top: 1px solid var(--border); }
-.booking-project-block h4 { margin: 0; font: 300 clamp(24px, 2.4vw, 30px)/1.1 Inter, sans-serif; letter-spacing: -.03em; color: var(--foreground); }
+.booking-project-block h4 { margin: 0; font: 300 clamp(24px, 2.4vw, 30px)/1.1 Inter, "Inter Fallback", sans-serif; letter-spacing: -.03em; color: var(--foreground); }
 .booking-project-block h4 em { font-style: normal; color: #5E1624; }
 .booking-project .form-hint { font-size: 12px; color: var(--muted-foreground); margin-top: -4px; }
 .booking-project .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -543,7 +557,7 @@ body { background: #F3ECDF; color: #2A1519; }
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(20px, 3vw, 44px); align-items: start; color: var(--cb-ink); text-align: start; }
 .ci-home .ci-start-inner > .ci-chatbook, .ci-home .ci-contact-panel > .ci-chatbook { border-radius: 0; overflow: visible; }
 .ci-ficha { background: var(--cb-paper); border: 1px solid var(--cb-line); border-radius: 24px; padding: 30px 30px 24px; box-shadow: 0 30px 60px -44px rgba(94,22,36,.45); position: sticky; top: 100px; }
-.ci-ficha h3 { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px; font: 500 11px/1.4 Inter, system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--cb-grey); }
+.ci-ficha h3 { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px; font: 500 11px/1.4 Inter, "Inter Fallback", system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--cb-grey); }
 .ci-ficha h3 em { font-style: normal; color: var(--cb-bur); }
 .ci-ficha dl { margin: 0; }
 .ci-ficha dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 15px 0; border-bottom: 1px dashed var(--cb-line); font-size: 15px; }
@@ -616,11 +630,11 @@ body { background: #F3ECDF; color: #2A1519; }
    Títulos Inter finos, palabra clave en burdeos y nada de amarillo.
    Las hojas de muestra (CV, portfolio, intro) conservan su propia letra.
    ===================================================================== */
-#pagina, .seo-fallback { --font-display: Inter, system-ui, sans-serif; --accent: #E9DDCB; --gold: #5E1624; }
+#pagina, .seo-fallback { --font-display: Inter, "Inter Fallback", system-ui, sans-serif; --accent: #E9DDCB; --gold: #5E1624; }
 #pagina .ci-paper, #pagina .cv-paper, #pagina .pf-pages, #pagina .pf-page, .intro { --font-display: "Cormorant Garamond", Georgia, serif; }
 #pagina :is(h1, h2, h3, blockquote):not(:is(.ci-paper, .cv-paper, .pf-pages, .intro, .ci-home, .ci-footer) *),
 #pagina :is(.post-main strong, .post-nav-link span, .cv-lead, .legal h2, .contact-email, .career-main strong, .project-row strong) {
-  font-family: Inter, system-ui, sans-serif; font-weight: 300; letter-spacing: -.03em;
+  font-family: Inter, "Inter Fallback", system-ui, sans-serif; font-weight: 300; letter-spacing: -.03em;
 }
 #pagina :is(h1, h2, h3, .cv-lead) em:not(:is(.ci-paper, .cv-paper, .pf-pages, .intro, .ci-home, .ci-footer) *) {
   font-family: inherit; font-style: normal; font-weight: 400; color: #5E1624; letter-spacing: inherit;
@@ -710,12 +724,12 @@ body { background: #F3ECDF; color: #2A1519; }
 /* Enlace «Volver al inicio» de la página legal: zona de toque de al menos 24 px (WCAG 2.5.8) */
 .legal-home { display: inline-block; padding: 6px 0; }
 /* ===== Aviso de cookies (8 dic 2026): franja clásica abajo, «Aceptar» y «Rechazar» iguales ===== */
-.ci-cookies { position: fixed; z-index: 90; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 24px; padding: 18px max(20px, calc((100vw - 1200px) / 2)); background: var(--ci-deep); color: #FBF6EE; border-top: 1px solid #FBF6EE24; box-shadow: 0 -10px 40px -12px rgba(42, 21, 25, .45); font: 400 14px/1.55 Inter, system-ui, sans-serif; }
+.ci-cookies { position: fixed; z-index: 90; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 24px; padding: 18px max(20px, calc((100vw - 1200px) / 2)); background: var(--ci-deep); color: #FBF6EE; border-top: 1px solid #FBF6EE24; box-shadow: 0 -10px 40px -12px rgba(42, 21, 25, .45); font: 400 14px/1.55 Inter, "Inter Fallback", system-ui, sans-serif; }
 .ci-cookies h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ci-cookies p { margin: 0; flex: 1; color: #FBF6EEd9; }
 .ci-cookies a { color: #F7E49A; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .ci-cookies-actions { display: flex; gap: 10px; flex-shrink: 0; }
-.ci-cookies-actions button { min-height: 44px; min-width: 120px; padding: 0 20px; border-radius: 999px; border: 1px solid #FBF6EE66; background: transparent; color: #FBF6EE; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer; }
+.ci-cookies-actions button { min-height: 44px; min-width: 120px; padding: 0 20px; border-radius: 999px; border: 1px solid #FBF6EE66; background: transparent; color: #FBF6EE; font: 600 14px Inter, "Inter Fallback", system-ui, sans-serif; cursor: pointer; }
 .ci-cookies-actions button:hover { background: #FBF6EE; color: var(--ci-deep); }
 .ci-cookies-actions button:focus-visible { outline: 2px solid #F7E49A; outline-offset: 2px; }
 @media (max-width: 760px) { .ci-cookies { flex-direction: column; align-items: stretch; gap: 14px; padding: 16px 20px; } .ci-cookies-actions button { flex: 1; min-width: 0; } }

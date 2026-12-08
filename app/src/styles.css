@@ -19,7 +19,7 @@
   --color-destructive: var(--destructive);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-  --font-sans: "Inter", sans-serif;
+  --font-sans: "Inter", "Inter Fallback", sans-serif;
   --font-display: "Cormorant Garamond", Georgia, serif;
 }
 /* Paleta: blanco y amarillo bebé. La "tinta" (textos y botones oscuros) es un burdeos
@@ -1168,7 +1168,7 @@ html.lenis { scroll-behavior: auto !important; }
 @media (max-width: 700px) { .header-actions .lang-switch { display: none; } }
 
 /* Hebreo: letras con caracteres hebreos y sin el espaciado de las mayúsculas latinas */
-html[lang="he"] { --font-display: "Frank Ruhl Libre", "Cormorant Garamond", Georgia, serif; --font-sans: "Heebo", "Inter", sans-serif; }
+html[lang="he"] { --font-display: "Frank Ruhl Libre", "Cormorant Garamond", Georgia, serif; --font-sans: "Heebo", "Inter", "Inter Fallback", sans-serif; }
 html[lang="he"] body { font-family: var(--font-sans); }
 html[lang="he"] .eyebrow, html[lang="he"] .hero-bottom, html[lang="he"] .process-time, html[lang="he"] .testimonial-who > span { letter-spacing: .02em; }
 html[lang="he"] h2 em, html[lang="he"] h3 em, html[lang="he"] .hero-italic { font-style: normal; }
