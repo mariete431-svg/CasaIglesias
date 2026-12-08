@@ -1,0 +1,10 @@
+{
+  "name": "casaiglesias-vigilancia",
+  "private": true,
+  "description": "Comprobaciones automáticas de casaiglesias.es (solo miran y avisan)",
+  "type": "module",
+  "dependencies": {
+    "lighthouse": "12.6.0",
+    "playwright": "1.59.1"
+  }
+}
