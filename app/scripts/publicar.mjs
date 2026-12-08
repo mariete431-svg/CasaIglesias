@@ -151,7 +151,8 @@ const list = (items) => `<ul>${items.map(i => `<li>${i}</li>`).join("")}</ul>`;
 const heading = (tag, t) => `<${tag}>${escape(t.title1)} <em>${escape(t.titleEm)}</em></${tag}>`;
 const priceBlock = (packs, prices, t) => packs.map((pack, i) => `
       <h4>${escape(pack.name)} · ${euros(prices[i])} ${escape(t.tax)}${pack.tag ? ` · ${escape(pack.tag)}` : ""}</h4>
-      <p>${escape(t.delivery)} ${escape(pack.time)}</p>${list(pack.items.map(escape))}`).join("");
+      ${pack.for ? `<p>${escape(pack.for)}</p>
+      ` : ""}<p>${escape(t.delivery)} ${escape(pack.time)}</p>${list(pack.items.map(escape))}`).join("");
 
 function homeContent(lang) {
   const t = DICTS[lang];
@@ -166,23 +167,27 @@ function homeContent(lang) {
           <h1>${escape(t.hero.seoTitle)}</h1>
           <p>${escape(t.hero.subtitle1)} ${escape(t.hero.subtitle2)}</p>
           <p class="fallback-actions"><a href="#contacto">${escape(t.hero.book)}</a> <a href="#proyectos">${escape(t.hero.projects)}</a></p>
+          <p><a href="https://wa.me/${WHATSAPP}">${escape(t.hero.whatsapp)}</a></p>
         </div>
         <div class="fallback-hero-shot" aria-hidden="true">
           <img src="${BASE}proyectos/brizna.webp" alt="" width="1200" height="750" fetchpriority="high" decoding="async" />
         </div>
       </div>
+      <section id="ventajas">
+        <p>${escape(t.promise.label)}</p><h2>${escape(t.promise.title1)} <em>${escape(t.promise.titleEm)}</em></h2>${list(t.promise.items.map(([k, v]) => `<strong>${escape(k)}</strong>: ${escape(v)}`))}
+      </section>
       <section id="proyectos">
         <p>${escape(t.projects.label)}</p>${heading("h2", t.projects)}
-        <p>${escape(t.projects.intro)}</p>${list(PROJECTS.map(pr => `<a href="${pr.to.startsWith("#") ? `${BASE}${pre}` : pr.to}">${escape(pr.name)}</a>: ${escape(t.projects.items[pr.key])}`))}
+        <p>${escape(t.projects.intro)}</p>${list(PROJECTS.map(pr => `<a href="${pr.to.startsWith("#") ? `${BASE}${pre}` : pr.to}">${escape(pr.name)}</a>${pr.sample ? ` (${escape(t.hero.sample)})` : ""}: ${escape(t.projects.items[pr.key])}`))}
       </section>
       <section id="precios">
         <p>${escape(p.label)}</p>${heading("h2", p)}
-        <p>${escape(p.intro)}</p>${priceBlock(p.packages, PACK_PRICES.map(x => x.price), p)}
+        <p>${escape(p.intro)}</p>
+        <p><strong>${escape(p.launchLabel)}</strong> · ${escape(p.launchStrong)}${escape(p.launch)}</p>${priceBlock(p.packages, PACK_PRICES.map(x => x.price), p)}
         <h3>${escape(p.brandTitle)} <em>${escape(p.brandTitleEm)}</em></h3>
         <p>${escape(p.brandIntro)}</p>${priceBlock(p.brandPackages, BRAND_PRICES, p)}
         <p><strong>${escape(p.maintenanceLabel)}</strong> · ${escape(p.maintenancePrice)} ${escape(p.maintenance)}</p>
         <p><strong>${escape(p.extrasLabel)}</strong> · ${p.extras.map((name, i) => `${escape(name)}: ${euros(EXTRA_PRICES[i])}`).join(" · ")}</p>
-        <p><strong>${escape(p.launchLabel)}</strong> · ${escape(p.launchStrong)}${escape(p.launch)}</p>
       </section>
       <section id="proceso">
         <p>${escape(t.process.label)}</p>${heading("h2", t.process)}
@@ -195,12 +200,6 @@ function homeContent(lang) {
         <p>${escape(t.studio.p1)}</p>
         <p>${escape(t.studio.p2)}</p>${list(t.studio.facts.map(([k, v]) => `<strong>${escape(k)}</strong>: ${escape(v)}`))}
       </section>
-      <section id="crear-cv">
-        <p>${escape(t.cv.pill)}</p>${heading("h2", t.cv)}
-        <p>${escape(t.cv.text)}</p>${list(t.cv.points.map(escape))}
-        <p><a href="${BASE}${pre}crear-cv/">${escape(t.cv.cta)}</a></p>${lang === "es" ? `
-        <p><a href="${BASE}crear-portfolio/">Crea tu portfolio gratis</a>: fotos, dibujos, uñas, tatuajes o música, en PDF o en imágenes para Instagram.</p>` : ""}
-      </section>
       <section id="preguntas">
         <p>${escape(t.faq.label)}</p>${heading("h2", t.faq)}
         ${t.faq.items.map(f => `<h3>${escape(f.q)}</h3>\n        <p>${escape(f.a)}</p>`).join("\n        ")}
@@ -209,8 +208,15 @@ function homeContent(lang) {
         <p>${escape(t.contact.label)}</p>
         <h2>${escape(t.contact.title)}</h2>
         <p>${escape(t.start.title1)} ${escape(t.start.titleEm)}: ${escape(t.start.meta)}. ${emailLink}</p>
+        <p>${escape(t.contact.whatsappLead)} <a href="https://wa.me/${WHATSAPP}">WhatsApp</a></p>
         <p><a href="${BASE}${pre}cuestionario/">${escape(t.contact.brief)}</a> · <a href="https://www.instagram.com/casaiglesias.studio/">Instagram</a></p>
         <p>${escape(t.chrome.footer)} · <a href="${BASE}${pre}privacidad/">${escape(t.chrome.privacy)}</a> · <a href="${BASE}blog/">Blog</a></p>
+      </section>
+      <section id="crear-cv">
+        <p>${escape(t.cv.pill)}</p>${heading("h2", t.cv)}
+        <p>${escape(t.cv.text)}</p>${list(t.cv.points.map(escape))}
+        <p><a href="${BASE}${pre}crear-cv/">${escape(t.cv.cta)}</a></p>${lang === "es" ? `
+        <p><a href="${BASE}crear-portfolio/">Crea tu portfolio gratis</a>: fotos, dibujos, uñas, tatuajes o música, en PDF o en imágenes para Instagram.</p>` : ""}
       </section>
     </div>`;
 }

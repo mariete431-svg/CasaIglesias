@@ -453,7 +453,7 @@ export default function PortfolioPage() {
     <section className="faq-section section-pad" aria-labelledby="pf-faq"><div className="section-wrap">
       <SectionHeading label={t.faqLabel} />
       <div className="faq-grid">
-        <div className="faq-intro"><h2 id="pf-faq">{t.faqTitle[0]}<br /><em>{t.faqTitle[1]}</em></h2></div>
+        <div className="faq-intro"><h2 id="pf-faq">{t.faqTitle[0]}<br /><em>{t.faqTitle[1]}</em></h2><p className="tool-bridge"><Link to="/#precios">¿Tienes un negocio? Mira las webs desde 390 € →</Link></p></div>
         <div className="faq-list">{t.faq.map(item => <details className="faq-item" key={item.q}>
           <summary><span>{item.q}</span><span className="faq-plus" aria-hidden="true"><Plus /></span></summary>
           <p>{item.a}</p>

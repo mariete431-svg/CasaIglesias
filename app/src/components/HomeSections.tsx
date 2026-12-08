@@ -266,11 +266,30 @@ export function Contact({ label }: { label: string }) {
   const t = useT().contact;
   const local = useLocalize();
   const [mode, setMode] = useState<"calendario" | "mensaje">("calendario");
-  const [ref, near] = useNear<HTMLElement>("600px 0px");
+  const [ref, nearby] = useNear<HTMLElement>("600px 0px");
+  const [asked, setAsked] = useState(false);
+  const near = nearby || asked;
+  // Cualquier enlace a #reservar (cabecera, botones, sello, otras páginas) abre aquí el calendario
+  useEffect(() => {
+    const show = () => { setMode("calendario"); setAsked(true); };
+    const openIfBooking = () => { if (window.location.hash === "#reservar") show(); };
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as Element).closest?.("a[href$='#reservar']");
+      if (!link) return;
+      show();
+      // Bajar siempre hasta el calendario, aunque la dirección ya terminara en #reservar
+      window.setTimeout(() => document.getElementById("reservar")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+    };
+    openIfBooking();
+    window.addEventListener("hashchange", openIfBooking);
+    document.addEventListener("click", onClick);
+    return () => { window.removeEventListener("hashchange", openIfBooking); document.removeEventListener("click", onClick); };
+  }, []);
   const tabs = [["calendario", CalendarDays, t.calendar], ["mensaje", Mail, t.message]] as const;
   return <section ref={ref} id="contacto" className="ci-section is-deep ci-contact"><div className="ci-wrap">
     <SectionHead label={label} />
     <Reveal><h2 className="ci-contact-title">{t.title}<em>.</em></h2></Reveal>
+    <div id="reservar" className="ci-contact-booking">
     <div className="ci-tabs" role="tablist" aria-label={t.switchLabel}>
       {tabs.map(([id, Icon, text]) => <button key={id} id={`tab-${id}`} type="button" role="tab" aria-selected={mode === id} aria-controls="contacto-panel" tabIndex={mode === id ? 0 : -1} onClick={() => setMode(id)}
         onKeyDown={e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const next = mode === "calendario" ? "mensaje" : "calendario"; setMode(next); document.getElementById(`tab-${next}`)?.focus(); } }}><Icon strokeWidth={1.3} /> {text}</button>)}
@@ -280,6 +299,8 @@ export function Contact({ label }: { label: string }) {
         ? (near ? <Suspense fallback={<p className="status-text">{t.opening}</p>}><BookingChat /></Suspense> : <p className="status-text">{t.opening}</p>)
         : <ContactForm />}
     </div>
+    </div>
+    <p className="ci-contact-wa"><span>{t.whatsappLead}</span><a className="ci-btn is-line" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><MessageCircle /> {t.whatsappBtn} <ArrowUpRight /></a></p>
     <Reveal><div className="ci-contact-extra">
       <a className="ci-mail" href="mailto:hola@casaiglesias.es">hola@casaiglesias.es <ArrowUpRight strokeWidth={1.2} /></a>
       <div className="ci-contact-links">
