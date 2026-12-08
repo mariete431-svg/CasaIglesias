@@ -1,0 +1,75 @@
+# Vigilancia de casaiglesias.es — SOLO MIRA Y AVISA.
+# No publica, no cambia la base de datos, no toca el DNS y no envía formularios reales.
+#
+# - Cada hora: comprueba que la web y Supabase responden (y así Supabase no se pausa por inactividad).
+# - Cada lunes: informe completo (enlaces, errores, formularios sin enviar, Instagram,
+#   certificado, librerías y velocidad).
+# Si algo falla, abre una incidencia (etiqueta «incidencia») y GitHub manda un correo a Mario.
+# Cuando vuelve a ir bien, la incidencia se cierra sola y queda en el historial.
+# Plan completo: informes/PLAN-MANTENIMIENTO-2026-12-08.md (carpeta de trabajo de Mario).
+#
+# Ojo: GitHub desactiva las tareas programadas si el repositorio pasa 60 días sin cambios.
+# Si llega ese aviso, basta con reactivarla en la pestaña Actions.
+name: Vigilancia de la web
+
+on:
+  schedule:
+    - cron: "23 * * * *"   # cada hora (minuto 23, para no coincidir con las horas en punto)
+    - cron: "0 7 * * 1"    # lunes a las 7:00 UTC (7:00 en Canarias en invierno)
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "Qué comprobar"
+        type: choice
+        options: [hora, semana]
+        default: semana
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: vigilancia-${{ github.event.schedule || inputs.modo }}
+  cancel-in-progress: false
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Elegir el tipo de comprobación
+        id: modo
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "modo=${{ inputs.modo }}" >> "$GITHUB_OUTPUT";
+          elif [ "${{ github.event.schedule }}" = "0 7 * * 1" ]; then echo "modo=semana" >> "$GITHUB_OUTPUT";
+          else echo "modo=hora" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Instalar el navegador de pruebas y Lighthouse (solo el informe semanal)
+        if: steps.modo.outputs.modo == 'semana'
+        working-directory: .github/vigilancia
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Comprobar
+        working-directory: .github/vigilancia
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node vigilar.mjs ${{ steps.modo.outputs.modo }}
+
+      - name: Guardar el resultado
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: vigilancia-${{ steps.modo.outputs.modo }}-${{ github.run_id }}
+          path: |
+            vigilancia-resultado.json
+            lighthouse-*.json
+          if-no-files-found: ignore
+          retention-days: 30

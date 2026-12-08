@@ -1,0 +1,6 @@
+
+# Vigilancia: librerías instaladas y resultados de cada comprobación
+.github/vigilancia/node_modules/
+.github/vigilancia/package-lock.json
+vigilancia-resultado.json
+lighthouse-*.json
