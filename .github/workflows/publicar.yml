@@ -18,11 +18,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publicar:
+  # Paso 1: preparar la web y subirla al almacén de GitHub.
+  # Va separado del paso 2 porque, en el mismo trabajo, GitHub a veces aún no
+  # había apuntado el paquete y la publicación fallaba con «No artifacts named github-pages».
+  subir:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.despliegue.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - name: Preparar solo la web (sin archivos internos)
@@ -37,5 +37,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+
+  # Paso 2: poner en casaiglesias.es el paquete que ha subido el paso 1.
+  publicar:
+    needs: subir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
       - id: despliegue
         uses: actions/deploy-pages@v5
