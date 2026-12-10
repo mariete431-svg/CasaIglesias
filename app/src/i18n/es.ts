@@ -94,6 +94,17 @@ export const es = {
     launchLabel: "LANZAMIENTO", launchStrong: "-30 % a mis 3 primeros clientes",
     launch: ", a cambio de una opinión y permiso para enseñar su trabajo.",
   },
+  band: {
+    eyebrow: "TU WEB, DESDE", hint: "Toca lo que necesitas y mira el precio al momento.",
+    options: ["Formulario y ficha de Google", "Hasta 5 páginas", "Reservas online", "Versión en inglés", "Carta digital con QR", "Kit de reseñas con QR"],
+    ask: "Pedir esta web por WhatsApp",
+    msg: (plan: string, extras: string, total: string) => `Hola Mario, me interesa la web ${plan}${extras ? ` con ${extras}` : ""}. Total: ${total}.`,
+  },
+  scan: {
+    eyebrow: "CARTA DIGITAL CON QR", title1: "Escanéalo.", titleEm: "Así se ve tu carta en el móvil.",
+    text: "Apunta con la cámara: se abre una carta de ejemplo en español, inglés y alemán. Tus clientes la ven así, y tú cambias los precios sin reimprimir.",
+    open: "Abrir la carta de ejemplo", price: "Desde 80 € + IGIC", alt: "Código QR que abre una carta de ejemplo",
+  },
   process: {
     label: "03 / CÓMO TRABAJO",
     title1: "Paso a paso,", titleEm: "contigo.",

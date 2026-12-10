@@ -93,6 +93,17 @@ export const en: Dict = {
     launchLabel: "LAUNCH OFFER", launchStrong: "30% off for my first 3 clients",
     launch: ", in exchange for a review and permission to show their work.",
   },
+  band: {
+    eyebrow: "YOUR WEBSITE, FROM", hint: "Tap what you need and see the price right away.",
+    options: ["Contact form and Google profile", "Up to 5 pages", "Online booking", "English version", "Digital menu with QR code", "QR review kit"],
+    ask: "Ask for this website on WhatsApp",
+    msg: (plan: string, extras: string, total: string) => `Hi Mario, I'm interested in the ${plan} website${extras ? ` with ${extras}` : ""}. Total: ${total}.`,
+  },
+  scan: {
+    eyebrow: "DIGITAL MENU WITH QR CODE", title1: "Scan it.", titleEm: "This is your menu on the phone.",
+    text: "Point your camera: a sample menu opens in Spanish, English and German. Your customers see it like this, and you change prices without reprinting.",
+    open: "Open the sample menu", price: "From €80 + IGIC", alt: "QR code that opens a sample menu",
+  },
   process: {
     label: "03 / HOW I WORK",
     title1: "Step by step,", titleEm: "with you.",

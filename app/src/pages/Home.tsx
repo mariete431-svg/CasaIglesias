@@ -200,6 +200,46 @@ function Pricing({ label }: { label: string }) {
   </div></section>;
 }
 
+/* ---------- Precio en directo: banda burdeos con el precio enorme que cambia al tocar lo que necesitas.
+   Las tres primeras opciones suben de plan (Esencial, Negocio, Reservas); las otras suman extras.
+   El botón abre WhatsApp con el resumen ya escrito: no se guarda nada en la web. ---------- */
+const BAND_EXTRAS = [1, 3, 4]; // posiciones en EXTRA_PRICES: versión en inglés, carta QR, kit de reseñas
+function PriceBand() {
+  const t = useT();
+  const b = t.band;
+  const [picked, setPicked] = useState<Set<number>>(() => new Set());
+  const toggle = (i: number) => setPicked(prev => { const next = new Set(prev); next.has(i) ? next.delete(i) : next.add(i); return next; });
+  const tier = [2, 1, 0].find(i => picked.has(i)); // el plan más alto elegido
+  const planIndex = tier === undefined ? 0 : tier + 1;
+  const plan = t.pricing.packages[planIndex]!.name;
+  const extras = BAND_EXTRAS.map((e, k) => ({ on: picked.has(3 + k), label: b.options[3 + k]!, price: EXTRA_PRICES[e]! })).filter(x => x.on);
+  const total = PACK_PRICES[planIndex]!.price + extras.reduce((sum, x) => sum + x.price, 0);
+  const totalText = `${euros(total)} ${t.pricing.tax}`;
+  const href = `${WHATSAPP_URL}?text=${encodeURIComponent(b.msg(plan, extras.map(x => x.label).join(", "), totalText))}`;
+  return <section className="ci-band" aria-labelledby="band-title"><div className="ci-wrap">
+    <p className="eyebrow" id="band-title">{b.eyebrow} · <strong>{plan}</strong></p>
+    <p className="ci-band-price" aria-live="polite">{euros(total)}<small>{t.pricing.tax}</small></p>
+    <p className="ci-band-hint">{b.hint}</p>
+    <div className="ci-band-options" role="group" aria-label={b.hint}>{b.options.map((label, i) =>
+      <button key={label} type="button" aria-pressed={picked.has(i)} onClick={() => toggle(i)}>{label}</button>)}</div>
+    <a className="ci-btn is-yellow" href={href} target="_blank" rel="noopener noreferrer">{b.ask} <ArrowUpRight /></a>
+  </div></section>;
+}
+
+/* ---------- Escanéalo: QR real que abre la carta de ejemplo (public/carta-ejemplo). En el móvil, además, un botón ---------- */
+function ScanDemo() {
+  const t = useT().scan;
+  return <section className="ci-section ci-scan" aria-labelledby="scan-title"><div className="ci-wrap ci-scan-grid">
+    <Reveal><div>
+      <span className="eyebrow">{t.eyebrow}</span>
+      <h2 id="scan-title">{t.title1}<br /><em>{t.titleEm}</em></h2>
+      <p className="ci-muted">{t.text}</p>
+      <p className="ci-scan-actions"><a className="ci-btn is-line" href={asset("carta-ejemplo/")} target="_blank" rel="noopener">{t.open} <ArrowUpRight /></a><span>{t.price}</span></p>
+    </div></Reveal>
+    <Reveal delay={.08}><figure className="ci-scan-qr"><img src={asset("qr-carta-ejemplo.svg")} alt={t.alt} width={320} height={320} loading="lazy" decoding="async" /></figure></Reveal>
+  </div></section>;
+}
+
 /* ---------- 05 · El estudio ---------- */
 function Studio({ label }: { label: string }) {
   const t = useT().studio;
@@ -228,7 +268,9 @@ export default function Home() {
       <Hero ready={heroReady} />
       <NoSurprises label={sectionLabel(t.promise.label, 1)} />
       <Projects label={sectionLabel(t.projects.label, 2)} />
+      <PriceBand />
       <Pricing label={sectionLabel(t.pricing.label, 3)} />
+      <ScanDemo />
       <Process label={sectionLabel(t.process.label, 4)} />
       <EditorialMarquee />
       <Studio label={sectionLabel(t.studio.label, 5)} />

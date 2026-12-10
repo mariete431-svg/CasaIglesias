@@ -760,3 +760,24 @@ body { background: #F3ECDF; color: #2A1519; }
 .ci-qr a svg { width: 15px; height: 15px; }
 @media (max-width: 1200px) { .ci-plans.is-four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 1000px) { .ci-plans.is-four { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===== Precio en directo (banda burdeos) y «Escanéalo» con QR real (10 dic 2026) ===== */
+.ci-band { background: #5E1624; color: #F3ECDF; padding-block: clamp(70px, 9vw, 120px); }
+.ci-band .eyebrow { color: #F7E49A; }
+.ci-band .eyebrow strong { font-weight: 600; }
+.ci-band-price { font: 200 clamp(96px, 20vw, 280px)/.85 Inter, "Inter Fallback", sans-serif; letter-spacing: -.07em; margin: 14px 0 0; color: #F3ECDF; font-variant-numeric: tabular-nums; }
+.ci-band-price small { font: 400 clamp(14px, 1.6vw, 20px) Inter, "Inter Fallback", sans-serif; letter-spacing: 0; color: #F7E49A; margin-inline-start: 10px; }
+.ci-band-hint { margin: 22px 0 16px; color: color-mix(in oklab, #F3ECDF 75%, transparent); }
+.ci-band-options { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+.ci-band-options button { font: 500 14px/1 Inter, "Inter Fallback", sans-serif; color: #F3ECDF; background: transparent; border: 1px solid color-mix(in oklab, #F3ECDF 35%, transparent); border-radius: 999px; padding: 12px 18px; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+.ci-band-options button:hover { border-color: #F7E49A; }
+.ci-band-options button[aria-pressed="true"] { background: #F7E49A; color: #2A1519; border-color: #F7E49A; }
+.ci-band-options button:focus-visible, .ci-band .ci-btn:focus-visible { outline: 2px solid #F7E49A; outline-offset: 3px; }
+.ci-scan-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
+.ci-scan-qr { margin: 0; justify-self: center; width: min(320px, 100%); padding: 18px; background: #fff; border: 1px solid #2a15191f; border-radius: 18px; }
+.ci-scan-qr img { display: block; width: 100%; height: auto; }
+.ci-scan-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 20px; margin-top: 28px; font-size: 14px; }
+@media (max-width: 1000px) { .ci-scan-grid { grid-template-columns: minmax(0, 1fr); } .ci-scan-qr { width: min(240px, 100%); } }
+@media (prefers-reduced-motion: reduce) { .ci-band-options button { transition: none; } }
+.ci-band .ci-btn { background: #F7E49A; color: #2A1519; border-color: #F7E49A; }
+.ci-band .ci-btn:hover { background: #F3ECDF; border-color: #F3ECDF; }
