@@ -25,7 +25,7 @@ const SITE = `https://casaiglesias.es${BASE}`;
 const pages = {
   "": {
     title: "Casa Iglesias — Diseño y desarrollo web en Tenerife",
-    description: "Diseño web en Tenerife para negocios: webs desde 99 €, reservas online y marca, con precio cerrado. Estudio de Mario Iglesias en Santa Cruz.",
+    description: "Páginas web rápidas y a medida para negocios de Tenerife y Canarias. Bares, peluquerías, talleres y tiendas: lista en una semana, desde 99 €.",
     index: true,
   },
   cv: {
@@ -306,7 +306,7 @@ const OG_LOCALE = { es: "es_ES", en: "en_GB", it: "it_IT", de: "de_DE", fr: "fr_
 const LANG_PAGES = {
   en: {
     baja: { title: "Unsubscribe from the newsletter — Casa Iglesias", description: "Unsubscribe from the newsletter." },
-    "": { title: "Casa Iglesias — Web design studio in Tenerife", description: "Web design in Tenerife for businesses: websites from €99, online booking and branding at a fixed price. Mario Iglesias's studio in Santa Cruz." },
+    "": { title: "Casa Iglesias — Web design studio in Tenerife", description: "Fast, made-to-measure websites for businesses in Tenerife and the Canary Islands. Bars, salons, garages and shops: ready in a week, from €99." },
     "crear-cv": { title: "Create your CV for free — Casa Iglesias", description: "Free tool to create your CV live, with your logo and colour, and download it as a PDF. No sign-up and your data never leaves your browser." },
     privacidad: { title: "Privacy and legal notice — Casa Iglesias", description: "What data the Casa Iglesias website stores, what it is used for and how to ask for it to be deleted." },
     cuestionario: { title: "Questionnaire to start your website — Casa Iglesias", description: "Tell me about your business in ten minutes and I'll prepare a tailor-made proposal." },
@@ -314,7 +314,7 @@ const LANG_PAGES = {
   },
   it: {
     baja: { title: "Annulla l'iscrizione alla newsletter — Casa Iglesias", description: "Annulla l'iscrizione alla newsletter." },
-    "": { title: "Casa Iglesias — Web design a Tenerife", description: "Web design a Tenerife per attività: siti da 99 €, prenotazioni online e brand a prezzo chiuso. Lo studio di Mario Iglesias a Santa Cruz." },
+    "": { title: "Casa Iglesias — Web design a Tenerife", description: "Siti web veloci e su misura per attività di Tenerife e delle Canarie. Bar, parrucchieri, officine e negozi: pronti in una settimana, da 99 €." },
     "crear-cv": { title: "Crea il tuo CV gratis — Casa Iglesias", description: "Strumento gratuito per creare il tuo CV in diretta, con logo e colore, e scaricarlo in PDF. Senza registrazione: i tuoi dati restano nel tuo browser." },
     privacidad: { title: "Privacy e note legali — Casa Iglesias", description: "Quali dati conserva il sito di Casa Iglesias, a cosa servono e come chiederne la cancellazione." },
     cuestionario: { title: "Questionario per iniziare il tuo sito — Casa Iglesias", description: "Raccontami la tua attività in dieci minuti e preparo una proposta su misura." },
@@ -322,7 +322,7 @@ const LANG_PAGES = {
   },
   de: {
     baja: { title: "Vom Newsletter abmelden — Casa Iglesias", description: "Vom Newsletter abmelden." },
-    "": { title: "Casa Iglesias — Webdesign auf Teneriffa", description: "Webdesign auf Teneriffa für Unternehmen: Websites ab 99 €, Online-Buchungen und Branding zum Festpreis. Das Studio von Mario Iglesias." },
+    "": { title: "Casa Iglesias — Webdesign auf Teneriffa", description: "Schnelle, maßgeschneiderte Websites für Unternehmen auf Teneriffa und den Kanaren. Bars, Friseure, Werkstätten und Läden: in einer Woche fertig, ab 99 €." },
     "crear-cv": { title: "Erstelle deinen Lebenslauf kostenlos — Casa Iglesias", description: "Kostenloses Tool, um deinen Lebenslauf live mit Logo und Farbe zu erstellen und als PDF herunterzuladen. Ohne Anmeldung, deine Daten bleiben im Browser." },
     privacidad: { title: "Datenschutz und Impressum — Casa Iglesias", description: "Welche Daten die Website von Casa Iglesias speichert, wofür sie genutzt werden und wie du ihre Löschung verlangst." },
     cuestionario: { title: "Fragebogen für deine neue Website — Casa Iglesias", description: "Erzähl mir in zehn Minuten von deinem Unternehmen und ich bereite ein maßgeschneidertes Angebot vor." },
@@ -330,7 +330,7 @@ const LANG_PAGES = {
   },
   fr: {
     baja: { title: "Se désinscrire de la newsletter — Casa Iglesias", description: "Se désinscrire de la newsletter." },
-    "": { title: "Casa Iglesias — Création de sites web à Tenerife", description: "Création de sites web à Tenerife : sites dès 99 €, réservations en ligne et identité de marque à prix fixe. Le studio de Mario Iglesias." },
+    "": { title: "Casa Iglesias — Création de sites web à Tenerife", description: "Sites web rapides et sur mesure pour les entreprises de Tenerife et des Canaries. Bars, salons de coiffure, garages et boutiques : prêts en une semaine, dès 99 €." },
     "crear-cv": { title: "Créez votre CV gratuitement — Casa Iglesias", description: "Outil gratuit pour créer votre CV en direct, avec votre logo et votre couleur, et le télécharger en PDF. Sans inscription ni envoi de données." },
     privacidad: { title: "Confidentialité et mentions légales — Casa Iglesias", description: "Quelles données le site de Casa Iglesias conserve, à quoi elles servent et comment demander leur suppression." },
     cuestionario: { title: "Questionnaire pour lancer votre site — Casa Iglesias", description: "Parlez-moi de votre entreprise en dix minutes et je prépare une proposition sur mesure." },
@@ -338,7 +338,7 @@ const LANG_PAGES = {
   },
   he: {
     baja: { title: "ביטול הרשמה לניוזלטר — Casa Iglesias", description: "ביטול הרשמה לניוזלטר." },
-    "": { title: "Casa Iglesias — סטודיו לעיצוב ופיתוח אתרים בטנריפה", description: "עיצוב אתרים בטנריפה לעסקים: אתרים החל מ-99 €, הזמנות אונליין ומיתוג במחיר סגור. הסטודיו של מריו איגלסיאס בסנטה קרוס." },
+    "": { title: "Casa Iglesias — סטודיו לעיצוב ופיתוח אתרים בטנריפה", description: "אתרים מהירים ומותאמים אישית לעסקים בטנריפה ובאיים הקנריים. ברים, מספרות, מוסכים וחנויות: מוכן תוך שבוע, החל מ-99 €." },
     "crear-cv": { title: "יצירת קורות חיים בחינם — Casa Iglesias", description: "כלי חינמי ליצירת קורות חיים בזמן אמת, עם לוגו וצבע, והורדה כ-PDF. בלי הרשמה, והמידע נשאר בדפדפן שלכם." },
     privacidad: { title: "פרטיות ומידע משפטי — Casa Iglesias", description: "איזה מידע האתר של Casa Iglesias שומר, למה הוא משמש ואיך מבקשים למחוק אותו." },
     cuestionario: { title: "שאלון להתחלת האתר שלכם — Casa Iglesias", description: "ספרו לי על העסק בעשר דקות ואכין הצעה מותאמת אישית." },

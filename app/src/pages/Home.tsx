@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarCheck, MapPin, MessageCircle, Monitor, Palette, QrCode, Star, type LucideIcon } from "lucide-react";
 import { EditorialMarquee, Entrance, introPending, Reveal, Stamp, useMotionPreference } from "@/components/EditorialEffects";
 import { Contact, CvMagnet, Faq, InstagramFeed, Newsletter, Process, SectionHead, sectionLabel, WHATSAPP_URL } from "@/components/HomeSections";
 import { BrandSeal, usePageTitle } from "@/components/SiteChrome";
 import { asset } from "@/lib/asset";
 import { useLocalize, useT } from "@/i18n";
-import { BRAND_PLANS, BRAND_PRICES, EXTRA_PRICES, PACK_PRICES, PROJECTS, QR_FROM, SERVICES, WEB_PLANS, euros, type Kind, type PlanId } from "@/content/portada";
+import { BRAND_PLANS, BRAND_PRICES, EXTRA_PRICES, PACK_PRICES, PROJECTS, QR_FROM, SERVICES, WEB_PLANS, euros, type Kind, type PlanId, type ServiceKey } from "@/content/portada";
 import { QuoteWizard, type QuotePlan } from "@/components/QuoteWizard";
 
 export const CV_PDF = asset("cv-mario-iglesias.pdf");
@@ -33,6 +33,10 @@ function useKindLabel() {
    cambiando solos (se paran al pasar el ratón, al elegir una
    con los puntos o con «reducir movimiento»).
    ========================================================= */
+// Etiquetas de servicios del inicio (mismo orden que «chips» en cada idioma)
+const HERO_CHIPS: [ServiceKey, LucideIcon][] = [["web", Monitor], ["reservas", CalendarCheck], ["carta", QrCode], ["google", MapPin], ["resenas", Star], ["marca", Palette]];
+const LOWEST_PRICE = Math.min(...SERVICES.filter(s => !s.monthly).map(s => s.price)); // sin contar la cuota mensual
+
 function Hero({ ready }: { ready: boolean }) {
   const t = useT();
   const reduced = useMotionPreference();
@@ -62,9 +66,12 @@ function Hero({ ready }: { ready: boolean }) {
       <p className="ci-lead"><strong>{t.hero.subtitle1}</strong> {t.hero.subtitle2}</p>
       <motion.div className="ci-actions" {...enter(.5)}>
         <a className="ci-btn is-yellow" href="#reservar" data-cursor={t.cursor.book}>{t.hero.book} <ArrowUpRight /></a>
-        <a className="ci-btn is-line" href="#proyectos">{t.hero.projects} <ArrowUpRight /></a>
+        <a className="ci-btn ci-btn-wa" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" /> {t.hero.whatsappBtn}</a>
       </motion.div>
-      <motion.p className="ci-hero-wa" {...enter(.58)}><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{t.hero.whatsapp} <ArrowRight /></a></motion.p>
+      {/* Lo que hago, de un vistazo: cada etiqueta baja a su fila en «Lo que hago» */}
+      <motion.ul className="ci-hero-chips" aria-label={t.hero.chipsLabel} {...enter(.56)}>{HERO_CHIPS.map(([key, Icon], i) =>
+        <li key={key}><a href={`#svc-${key}`}><Icon aria-hidden="true" />{t.hero.chips[i]}</a></li>)}</motion.ul>
+      <motion.p className="ci-hero-meta" {...enter(.6)}><i aria-hidden="true" />{t.hero.madeIn} · {t.hero.pricesFrom} {euros(LOWEST_PRICE)} · <a href="#proyectos">{t.hero.projects} <ArrowRight /></a></motion.p>
       <motion.p className="ci-signature" {...enter(.65)}><BrandSeal size={34} /><span>{t.hero.bottomLeft}</span></motion.p>
     </div>
 
@@ -101,7 +108,7 @@ function Services({ label }: { label: string }) {
     <ul className="ci-svc">{SERVICES.map(item => {
       const [name, text] = sv.items[item.key]!;
       const external = item.to === "wa";
-      return <li key={item.key}>
+      return <li key={item.key} id={`svc-${item.key}`}>
         <strong>{name}</strong>
         <p>{text}</p>
         <span className="ci-svc-price">{sv.from} <b>{euros(item.price)}</b>{item.monthly ? sv.perMonth : ""}</span>

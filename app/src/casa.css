@@ -800,3 +800,19 @@ body { background: #F3ECDF; color: #2A1519; }
   .ci-svc a { grid-column: 1 / -1; grid-row: 3; }
 }
 @media (prefers-reduced-motion: reduce) { .ci-svc li strong { transition: none; } }
+
+/* ===== Inicio: WhatsApp directo, servicios de un vistazo y «hecho en Tenerife» (10 dic 2026) ===== */
+.ci-btn.ci-btn-wa { background: #F7E49A; color: #2A1519; }
+.ci-btn.ci-btn-wa:hover { background: #F3D96B; }
+.ci-btn-wa svg { width: 18px; height: 18px; }
+.ci-hero-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; }
+.ci-hero-chips a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid #2a151926; border-radius: 999px; font-size: 14px; color: #2A1519; transition: border-color .25s, background .25s; }
+.ci-hero-chips a:hover { border-color: #5E1624; background: #5E16240a; }
+.ci-hero-chips svg { width: 16px; height: 16px; color: #5E1624; }
+.ci-hero-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin: 18px 0 0; font-size: 14px; color: #6d5a56; }
+.ci-hero-meta i { width: 9px; height: 9px; border-radius: 50%; background: #F7E49A; box-shadow: 0 0 0 4px #F7E49A55; margin-inline-end: 4px; }
+.ci-hero-meta a { display: inline-flex; align-items: center; gap: 4px; color: #2A1519; text-decoration: underline; text-underline-offset: 4px; }
+.ci-hero-meta a svg { width: 14px; height: 14px; }
+.ci-svc li { scroll-margin-top: 100px; }
+@media (max-width: 700px) { .ci-actions .ci-btn { flex: 1 1 100%; } }
+@media (prefers-reduced-motion: reduce) { .ci-hero-chips a { transition: none; } }
