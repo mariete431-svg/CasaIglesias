@@ -6,7 +6,7 @@ import { Contact, CvMagnet, Faq, InstagramFeed, Newsletter, Process, SectionHead
 import { BrandSeal, usePageTitle } from "@/components/SiteChrome";
 import { asset } from "@/lib/asset";
 import { useLocalize, useT } from "@/i18n";
-import { BRAND_PLANS, BRAND_PRICES, EXTRA_PRICES, PACK_PRICES, PROJECTS, QR_FROM, WEB_PLANS, euros, type Kind, type PlanId } from "@/content/portada";
+import { BRAND_PLANS, BRAND_PRICES, EXTRA_PRICES, PACK_PRICES, PROJECTS, QR_FROM, SERVICES, WEB_PLANS, euros, type Kind, type PlanId } from "@/content/portada";
 import { QuoteWizard, type QuotePlan } from "@/components/QuoteWizard";
 
 export const CV_PDF = asset("cv-mario-iglesias.pdf");
@@ -88,6 +88,29 @@ function Hero({ ready }: { ready: boolean }) {
   </div>
     <div className="ci-hero-bottom"><div className="ci-wrap"><span aria-hidden="true" /><a href="#ventajas">{t.chrome.scrollHint.toUpperCase()} ↓</a></div></div>
   </section>;
+}
+
+/* ---------- 01 · Lo que hago: todos los servicios en una lista clara, con precio y un botón real ---------- */
+function Services({ label }: { label: string }) {
+  const t = useT();
+  const sv = t.services;
+  const wa = (name: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(sv.msg + name)}`;
+  return <section id="servicios" className="ci-section ci-services" aria-labelledby="services-title"><div className="ci-wrap">
+    <SectionHead label={label} />
+    <Reveal><div className="ci-intro"><h2 id="services-title">{sv.title1}<br /><em>{sv.titleEm}</em></h2><p>{sv.intro}</p></div></Reveal>
+    <ul className="ci-svc">{SERVICES.map(item => {
+      const [name, text] = sv.items[item.key]!;
+      const external = item.to === "wa";
+      return <li key={item.key}>
+        <strong>{name}</strong>
+        <p>{text}</p>
+        <span className="ci-svc-price">{sv.from} <b>{euros(item.price)}</b>{item.monthly ? sv.perMonth : ""}</span>
+        <a href={external ? wa(name) : item.to} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} aria-label={`${external ? sv.ask : sv.see}: ${name}`}>
+          {external ? sv.ask : sv.see} {external ? <ArrowUpRight /> : <ArrowRight />}</a>
+      </li>;
+    })}</ul>
+    <Reveal><p className="ci-svc-help"><span>{sv.help}</span> <a className="ci-btn is-yellow" href={wa(sv.help)} target="_blank" rel="noopener noreferrer">{sv.helpCta} <ArrowUpRight /></a></p></Reveal>
+  </div></section>;
 }
 
 /* ---------- 01 · Sin sorpresas: lo que el cliente sabe antes de empezar (todo sale de los precios y las preguntas) ---------- */
@@ -229,7 +252,7 @@ function PriceBand() {
 /* ---------- Escanéalo: QR real que abre la carta de ejemplo (public/carta-ejemplo). En el móvil, además, un botón ---------- */
 function ScanDemo() {
   const t = useT().scan;
-  return <section className="ci-section ci-scan" aria-labelledby="scan-title"><div className="ci-wrap ci-scan-grid">
+  return <section id="carta-qr" className="ci-section ci-scan" aria-labelledby="scan-title"><div className="ci-wrap ci-scan-grid">
     <Reveal><div>
       <span className="eyebrow">{t.eyebrow}</span>
       <h2 id="scan-title">{t.title1}<br /><em>{t.titleEm}</em></h2>
@@ -266,16 +289,17 @@ export default function Home() {
     <Entrance onReveal={() => setHeroReady(true)} />
     <main id="inicio" className="ci-home">
       <Hero ready={heroReady} />
-      <NoSurprises label={sectionLabel(t.promise.label, 1)} />
-      <Projects label={sectionLabel(t.projects.label, 2)} />
+      <Services label={sectionLabel(t.services.label, 1)} />
+      <NoSurprises label={sectionLabel(t.promise.label, 2)} />
+      <Projects label={sectionLabel(t.projects.label, 3)} />
       <PriceBand />
-      <Pricing label={sectionLabel(t.pricing.label, 3)} />
+      <Pricing label={sectionLabel(t.pricing.label, 4)} />
       <ScanDemo />
-      <Process label={sectionLabel(t.process.label, 4)} />
+      <Process label={sectionLabel(t.process.label, 5)} />
       <EditorialMarquee />
-      <Studio label={sectionLabel(t.studio.label, 5)} />
-      <Faq label={sectionLabel(t.faq.label, 6)} />
-      <Contact label={sectionLabel(t.contact.label, 7)} />
+      <Studio label={sectionLabel(t.studio.label, 6)} />
+      <Faq label={sectionLabel(t.faq.label, 7)} />
+      <Contact label={sectionLabel(t.contact.label, 8)} />
       <InstagramFeed />
       <Newsletter />
       <CvMagnet />

@@ -9,7 +9,7 @@ export const it: Dict = {
     notFound: "Pagina non trovata — Casa Iglesias",
   },
   chrome: {
-    nav: { prices: "Prezzi", studio: "Studio", projects: "Progetti", blog: "Blog", reviews: "Recensioni", contact: "Contatti" },
+    nav: { services: "Servizi", prices: "Prezzi", studio: "Studio", projects: "Progetti", blog: "Blog", reviews: "Recensioni", contact: "Contatti" },
     skip: "Vai al contenuto",
     brandLabel: "Casa Iglesias, studio di web design e sviluppo",
     book: "Prenota", bookMeeting: "una call",
@@ -55,6 +55,24 @@ export const it: Dict = {
     opening: "Apro il calendario…",
   },
   kinds: { all: "Tutto", web: "Siti web", bookings: "Prenotazioni", brand: "Brand" },
+  services: {
+    label: "COSA FACCIO",
+    title1: "Tutto quello", titleEm: "che offro.",
+    intro: "Scegli ciò che serve alla tua attività. Prezzi chiusi, senza clausole nascoste.",
+    from: "da", perMonth: "/mese", see: "Vedi dettagli", ask: "Chiedi su WhatsApp",
+    help: "Non sai cosa ti serve?", helpCta: "Raccontamelo su WhatsApp", msg: "Ciao Mario, mi interessa: ",
+    items: {
+      express: ["Sito Express", "Una pagina semplice per essere online subito, con WhatsApp, orari e mappa."],
+      web: ["Sito per la tua attività", "Fino a 5 pagine per mostrare servizi, lavori e contatti."],
+      reservas: ["Prenotazioni online", "I clienti prenotano da soli a qualsiasi ora e ricevi un avviso via email."],
+      carta: ["Menù digitale con QR", "Il menù sul cellulare, in più lingue, e cambi i prezzi senza ristampare."],
+      resenas: ["Kit recensioni con QR", "Un QR sul bancone perché i clienti ti lascino una recensione su Google."],
+      google: ["Scheda Google Business", "Comparire su Google Maps con orari, foto e telefono."],
+      marca: ["Logo e brand", "Logo, colori e caratteri per sembrare professionale ovunque."],
+      ingles: ["Versione in inglese", "Il tuo sito anche per turisti e clienti stranieri."],
+      mantenimiento: ["Manutenzione", "Hosting, backup e piccole modifiche ogni mese."],
+    } as Record<string, [string, string]>,
+  },
   promise: {
     label: "NESSUNA SORPRESA",
     title1: "Quello che sai", titleEm: "fin dall'inizio.",

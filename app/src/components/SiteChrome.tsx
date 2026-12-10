@@ -10,6 +10,7 @@ import { reopenConsent } from "@/lib/consent";
 function useNavigation() {
   const t = useT().chrome.nav;
   return [
+    { label: t.services, to: "/#servicios" },
     { label: t.projects, to: "/#proyectos" },
     { label: t.prices, to: "/#precios" },
     { label: t.studio, to: "/#estudio" },

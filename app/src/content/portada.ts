@@ -45,3 +45,18 @@ export const QUOTE_FLOW: Record<PlanId, QuestionId[]> = {
 };
 export const MULTI: QuestionId[] = ["pages", "booking", "style", "uses", "extras"];
 export const MAINTENANCE_PRICE = 15;
+
+// «Lo que hago» (justo debajo del inicio): todos los servicios con su precio «desde», sacado de las listas de arriba
+// para que nunca se desajusten. «to»: adónde lleva el botón (sección de la portada) o «wa» para abrir WhatsApp.
+export type ServiceKey = "express" | "web" | "reservas" | "carta" | "resenas" | "google" | "marca" | "ingles" | "mantenimiento";
+export const SERVICES: { key: ServiceKey; price: number; monthly?: boolean; to: string }[] = [
+  { key: "express", price: PACK_PRICES[0]!.price, to: "#precios" },
+  { key: "web", price: PACK_PRICES[2]!.price, to: "#precios" },
+  { key: "reservas", price: PACK_PRICES[3]!.price, to: "#precios" },
+  { key: "carta", price: EXTRA_PRICES[3]!, to: "#carta-qr" },
+  { key: "resenas", price: EXTRA_PRICES[4]!, to: "wa" },
+  { key: "google", price: EXTRA_PRICES[2]!, to: "wa" },
+  { key: "marca", price: BRAND_PRICES[0]!, to: "#precios" },
+  { key: "ingles", price: EXTRA_PRICES[1]!, to: "wa" },
+  { key: "mantenimiento", price: MAINTENANCE_PRICE, monthly: true, to: "wa" },
+];

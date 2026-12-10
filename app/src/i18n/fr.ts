@@ -9,7 +9,7 @@ export const fr: Dict = {
     notFound: "Page introuvable — Casa Iglesias",
   },
   chrome: {
-    nav: { prices: "Tarifs", studio: "Studio", projects: "Projets", blog: "Blog", reviews: "Avis", contact: "Contact" },
+    nav: { services: "Services", prices: "Tarifs", studio: "Studio", projects: "Projets", blog: "Blog", reviews: "Avis", contact: "Contact" },
     skip: "Aller au contenu",
     brandLabel: "Casa Iglesias, studio de design et développement web",
     book: "Réserver", bookMeeting: "un appel",
@@ -55,6 +55,24 @@ export const fr: Dict = {
     opening: "Ouverture du calendrier…",
   },
   kinds: { all: "Tout", web: "Sites web", bookings: "Réservations", brand: "Marque" },
+  services: {
+    label: "CE QUE JE FAIS",
+    title1: "Tout ce que", titleEm: "je propose.",
+    intro: "Choisissez ce dont votre entreprise a besoin. Prix fixes, sans petites lignes.",
+    from: "dès", perMonth: "/mois", see: "Voir le détail", ask: "Demander sur WhatsApp",
+    help: "Vous ne savez pas ce qu'il vous faut ?", helpCta: "Racontez-moi sur WhatsApp", msg: "Bonjour Mario, cela m'intéresse : ",
+    items: {
+      express: ["Site Express", "Une page simple pour être en ligne tout de suite, avec WhatsApp, horaires et plan."],
+      web: ["Site pour votre entreprise", "Jusqu'à 5 pages pour présenter vos services, votre travail et vos coordonnées."],
+      reservas: ["Réservations en ligne", "Vos clients réservent seuls à toute heure et vous recevez un e-mail."],
+      carta: ["Menu digital avec QR", "Le menu sur le mobile, en plusieurs langues, et des prix modifiables sans réimprimer."],
+      resenas: ["Kit avis avec QR", "Un QR sur le comptoir pour que vos clients laissent un avis Google."],
+      google: ["Fiche Google Business", "Apparaître sur Google Maps avec horaires, photos et téléphone."],
+      marca: ["Logo et marque", "Logo, couleurs et typographies pour une image professionnelle partout."],
+      ingles: ["Version anglaise", "Votre site aussi pour les touristes et les clients étrangers."],
+      mantenimiento: ["Maintenance", "Hébergement, sauvegardes et petites modifications chaque mois."],
+    } as Record<string, [string, string]>,
+  },
   promise: {
     label: "AUCUNE SURPRISE",
     title1: "Ce que vous savez", titleEm: "dès le départ.",

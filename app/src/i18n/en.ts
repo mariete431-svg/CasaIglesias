@@ -9,7 +9,7 @@ export const en: Dict = {
     notFound: "Page not found — Casa Iglesias",
   },
   chrome: {
-    nav: { prices: "Pricing", studio: "Studio", projects: "Projects", blog: "Blog", reviews: "Reviews", contact: "Contact" },
+    nav: { services: "Services", prices: "Pricing", studio: "Studio", projects: "Projects", blog: "Blog", reviews: "Reviews", contact: "Contact" },
     skip: "Skip to content",
     brandLabel: "Casa Iglesias, web design and development studio",
     book: "Book", bookMeeting: "a call",
@@ -55,6 +55,24 @@ export const en: Dict = {
     opening: "Opening the calendar…",
   },
   kinds: { all: "All", web: "Websites", bookings: "Booking", brand: "Branding" },
+  services: {
+    label: "WHAT I DO",
+    title1: "Everything", titleEm: "I offer.",
+    intro: "Pick what your business needs. Fixed prices, no small print.",
+    from: "from", perMonth: "/month", see: "See details", ask: "Ask on WhatsApp",
+    help: "Not sure what you need?", helpCta: "Tell me on WhatsApp", msg: "Hi Mario, I'm interested in: ",
+    items: {
+      express: ["Express website", "A simple page to be online now, with WhatsApp, opening hours and map."],
+      web: ["Business website", "Up to 5 pages to show your services, your work and how to reach you."],
+      reservas: ["Online booking", "Customers book on their own at any time and you get an email notice."],
+      carta: ["Digital menu with QR code", "Your menu on the phone, in several languages, with prices you change without reprinting."],
+      resenas: ["QR review kit", "A QR on the counter so customers can leave you a Google review."],
+      google: ["Google Business profile", "Show up on Google Maps with opening hours, photos and phone."],
+      marca: ["Logo and brand", "Logo, colours and fonts to look professional everywhere."],
+      ingles: ["English version", "Your website for tourists and customers from abroad too."],
+      mantenimiento: ["Maintenance", "Hosting, backups and small changes every month."],
+    } as Record<string, [string, string]>,
+  },
   promise: {
     label: "NO SURPRISES",
     title1: "What you know", titleEm: "from day one.",

@@ -781,3 +781,22 @@ body { background: #F3ECDF; color: #2A1519; }
 @media (prefers-reduced-motion: reduce) { .ci-band-options button { transition: none; } }
 .ci-band .ci-btn { background: #F7E49A; color: #2A1519; border-color: #F7E49A; }
 .ci-band .ci-btn:hover { background: #F3ECDF; border-color: #F3ECDF; }
+
+/* ===== «Lo que hago»: lista editorial de servicios con precio (10 dic 2026). Filas, no tarjetas ===== */
+.ci-svc { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ci-line); }
+.ci-svc li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) auto auto; align-items: baseline; gap: 10px 32px; padding: 22px 0; border-bottom: 1px solid var(--ci-line); }
+.ci-svc strong { font: 300 clamp(22px, 2.4vw, 32px)/1.1 Inter, "Inter Fallback", sans-serif; letter-spacing: -.03em; color: var(--ci-cream); }
+.ci-svc p { margin: 0; color: var(--ci-soft); font-size: 15px; text-align: start; }
+.ci-svc-price { white-space: nowrap; font-size: 14px; color: var(--ci-soft); }
+.ci-svc-price b { font-weight: 600; font-size: 18px; color: var(--ci-cream); }
+.ci-svc a { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; color: var(--ci-cream); }
+.ci-svc a svg { width: 15px; height: 15px; }
+.ci-svc li:hover strong { color: #5E1624; }
+.ci-svc-help { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; margin: 34px 0 0; color: var(--ci-soft); }
+@media (max-width: 1000px) {
+  .ci-svc li { grid-template-columns: minmax(0, 1fr) auto; }
+  .ci-svc p { grid-column: 1 / -1; grid-row: 2; }
+  .ci-svc-price { grid-column: 2; grid-row: 1; }
+  .ci-svc a { grid-column: 1 / -1; grid-row: 3; }
+}
+@media (prefers-reduced-motion: reduce) { .ci-svc li strong { transition: none; } }

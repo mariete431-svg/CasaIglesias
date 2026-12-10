@@ -9,7 +9,7 @@ export const de: Dict = {
     notFound: "Seite nicht gefunden — Casa Iglesias",
   },
   chrome: {
-    nav: { prices: "Preise", studio: "Studio", projects: "Projekte", blog: "Blog", reviews: "Bewertungen", contact: "Kontakt" },
+    nav: { services: "Leistungen", prices: "Preise", studio: "Studio", projects: "Projekte", blog: "Blog", reviews: "Bewertungen", contact: "Kontakt" },
     skip: "Zum Inhalt springen",
     brandLabel: "Casa Iglesias, Studio für Webdesign und Webentwicklung",
     book: "Termin", bookMeeting: "buchen",
@@ -55,6 +55,24 @@ export const de: Dict = {
     opening: "Kalender wird geöffnet…",
   },
   kinds: { all: "Alle", web: "Websites", bookings: "Buchungen", brand: "Marke" },
+  services: {
+    label: "WAS ICH MACHE",
+    title1: "Alles, was", titleEm: "ich anbiete.",
+    intro: "Wähle, was dein Unternehmen braucht. Festpreise, ohne Kleingedrucktes.",
+    from: "ab", perMonth: "/Monat", see: "Details ansehen", ask: "Per WhatsApp anfragen",
+    help: "Weißt du nicht, was du brauchst?", helpCta: "Schreib mir auf WhatsApp", msg: "Hallo Mario, ich interessiere mich für: ",
+    items: {
+      express: ["Express-Website", "Eine einfache Seite, um sofort online zu sein, mit WhatsApp, Öffnungszeiten und Karte."],
+      web: ["Website für dein Unternehmen", "Bis zu 5 Seiten für deine Leistungen, deine Arbeit und deinen Kontakt."],
+      reservas: ["Online-Buchungen", "Kunden buchen selbst, rund um die Uhr, und du bekommst eine E-Mail."],
+      carta: ["Digitale Speisekarte mit QR", "Die Karte auf dem Handy, in mehreren Sprachen, Preise ohne Neudruck ändern."],
+      resenas: ["QR-Bewertungsset", "Ein QR an der Theke, damit Kunden dich auf Google bewerten."],
+      google: ["Google-Unternehmensprofil", "Bei Google Maps erscheinen, mit Öffnungszeiten, Fotos und Telefon."],
+      marca: ["Logo und Marke", "Logo, Farben und Schriften für einen professionellen Auftritt."],
+      ingles: ["Englische Version", "Deine Website auch für Touristen und internationale Kunden."],
+      mantenimiento: ["Wartung", "Hosting, Backups und kleine Änderungen jeden Monat."],
+    } as Record<string, [string, string]>,
+  },
   promise: {
     label: "KEINE ÜBERRASCHUNGEN",
     title1: "Was du", titleEm: "von Anfang an weißt.",
