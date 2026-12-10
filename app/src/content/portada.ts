@@ -14,9 +14,13 @@ export const PROJECTS: { name: string; key: "brizna" | "obra" | "garaje" | "zona
   { name: "Casa Iglesias", key: "casa", to: "#inicio", kinds: ["web", "marca", "reservas"] },
 ];
 
-export const PACK_PRICES: { kind: Kind; price: number }[] = [{ kind: "web", price: 390 }, { kind: "web", price: 790 }, { kind: "reservas", price: 1290 }];
-export const BRAND_PRICES = [190, 390, 990];
-export const EXTRA_PRICES = [90, 190, 60];
+// Precios (sin IGIC). Cambiados el 10/12/2026: más bajos y con la web Express de entrada.
+export const PACK_PRICES: { kind: Kind; price: number }[] = [{ kind: "web", price: 99 }, { kind: "web", price: 190 }, { kind: "web", price: 290 }, { kind: "reservas", price: 490 }];
+export const BRAND_PRICES = [90, 190, 390];
+// Extras en el mismo orden que «extras» de cada idioma: página, inglés, ficha de Google, carta QR, kit de reseñas QR.
+// Desde QR_FROM empiezan los servicios con QR, que la portada enseña aparte («QR para tu local»).
+export const EXTRA_PRICES = [40, 90, 40, 80, 30];
+export const QR_FROM = 3;
 
 // Miles con punto también en 4 cifras (1.290 €), como en el panel y los presupuestos
 export const euros = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".")} €`;
@@ -26,11 +30,12 @@ export const euros = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g
 export const WHATSAPP = "34691886942";
 
 // Qué se pregunta en el presupuesto de cada plan (los textos están en «quote» de cada idioma)
-export type PlanId = "esencial" | "negocio" | "reservas" | "marcaBasica" | "marcaCompleta" | "pack";
+export type PlanId = "express" | "esencial" | "negocio" | "reservas" | "marcaBasica" | "marcaCompleta" | "pack";
 export type QuestionId = "sector" | "current" | "brand" | "pages" | "booking" | "naming" | "style" | "uses" | "extras" | "when";
-export const WEB_PLANS: PlanId[] = ["esencial", "negocio", "reservas"];
+export const WEB_PLANS: PlanId[] = ["express", "esencial", "negocio", "reservas"];
 export const BRAND_PLANS: PlanId[] = ["marcaBasica", "marcaCompleta", "pack"];
 export const QUOTE_FLOW: Record<PlanId, QuestionId[]> = {
+  express: ["sector", "current", "extras", "when"],
   esencial: ["sector", "current", "brand", "extras", "when"],
   negocio: ["sector", "current", "brand", "pages", "extras", "when"],
   reservas: ["sector", "current", "booking", "brand", "extras", "when"],
@@ -39,4 +44,4 @@ export const QUOTE_FLOW: Record<PlanId, QuestionId[]> = {
   pack: ["sector", "current", "naming", "style", "pages", "when"],
 };
 export const MULTI: QuestionId[] = ["pages", "booking", "style", "uses", "extras"];
-export const MAINTENANCE_PRICE = 29;
+export const MAINTENANCE_PRICE = 15;

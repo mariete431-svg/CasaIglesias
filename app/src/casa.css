@@ -683,7 +683,7 @@ body { background: #F3ECDF; color: #2A1519; }
 .ci-plan.is-featured .ci-plan-for { color: inherit; }
 .ci-launch { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0 0 34px; padding: 14px 18px; border: 1px dashed color-mix(in oklab, var(--ci-yellow) 55%, transparent); border-radius: 8px; font-size: 14px; color: var(--ci-soft); }
 .ci-launch strong { color: var(--ci-yellow); font-weight: 600; }
-.ci-more { grid-template-columns: repeat(2, 1fr); }
+.ci-more { grid-template-columns: repeat(3, 1fr); }
 
 .ci-contact-wa { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; margin: 30px 0 0; font-size: 15px; color: var(--ci-soft); }
 .ci-contact-wa svg { width: 18px; height: 18px; }
@@ -750,3 +750,13 @@ body { background: #F3ECDF; color: #2A1519; }
    dé la página por pintada en cuanto llega el HTML (velocidad en móvil, LCP) */
 .seo-fallback.is-article p, .seo-fallback.is-article li { font-size: 17px; line-height: 1.7; max-width: 700px; }
 .seo-fallback.is-article p { margin: 0 0 1em; }
+
+/* ===== Precios nuevos (10 dic 2026): cuatro webs (con Express) y el bloque «QR para tu local» ===== */
+.ci-plans.is-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ci-plans.is-four .ci-plan { padding: 28px 22px; }
+.ci-plans.is-four .ci-plan-price { font-size: 48px; }
+.ci-qr .ci-qr-text { margin: 10px 0 12px; max-width: 360px; }
+.ci-qr a { display: inline-flex; align-items: center; gap: 6px; color: var(--ci-yellow); text-decoration: underline; text-underline-offset: 4px; }
+.ci-qr a svg { width: 15px; height: 15px; }
+@media (max-width: 1200px) { .ci-plans.is-four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1000px) { .ci-plans.is-four { grid-template-columns: minmax(0, 1fr); } }

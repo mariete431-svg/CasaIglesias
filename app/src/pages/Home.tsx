@@ -6,7 +6,7 @@ import { Contact, CvMagnet, Faq, InstagramFeed, Newsletter, Process, SectionHead
 import { BrandSeal, usePageTitle } from "@/components/SiteChrome";
 import { asset } from "@/lib/asset";
 import { useLocalize, useT } from "@/i18n";
-import { BRAND_PLANS, BRAND_PRICES, EXTRA_PRICES, PACK_PRICES, PROJECTS, WEB_PLANS, euros, type Kind, type PlanId } from "@/content/portada";
+import { BRAND_PLANS, BRAND_PRICES, EXTRA_PRICES, PACK_PRICES, PROJECTS, QR_FROM, WEB_PLANS, euros, type Kind, type PlanId } from "@/content/portada";
 import { QuoteWizard, type QuotePlan } from "@/components/QuoteWizard";
 
 export const CV_PDF = asset("cv-mario-iglesias.pdf");
@@ -184,12 +184,17 @@ function Pricing({ label }: { label: string }) {
     <SectionHead label={label} />
     <Reveal><div className="ci-intro"><h2>{t.title1}<br /><em>{t.titleEm}</em></h2><p>{t.intro}</p></div></Reveal>
     <Reveal><p className="ci-launch"><span className="eyebrow">{t.launchLabel}</span><span><strong>{t.launchStrong}</strong>{t.launch}</span></p></Reveal>
-    <div className="ci-plans">{packages.map(pack => <PriceCard key={pack.id} pack={pack} featured={pack.id === "reservas"} onQuote={setQuote} />)}</div>
+    <div className="ci-plans is-four">{packages.map(pack => <PriceCard key={pack.id} pack={pack} featured={pack.id === "reservas"} onQuote={setQuote} />)}</div>
     <Reveal><div className="ci-subhead"><h3>{t.brandTitle} <em>{t.brandTitleEm}</em></h3><p>{t.brandIntro}</p></div></Reveal>
     <div className="ci-plans">{brandPackages.map(pack => <PriceCard key={pack.id} pack={pack} onQuote={setQuote} />)}</div>
     <Reveal><div className="ci-more">
       <div><span className="eyebrow">{t.maintenanceLabel}</span><p><strong>{t.maintenancePrice}</strong> {t.maintenance}</p></div>
-      <div><span className="eyebrow">{t.extrasLabel}</span><p>{t.extras.map((name, i) => <span key={name}>{name} · <strong>{euros(EXTRA_PRICES[i]!)}</strong></span>)}</p></div>
+      <div><span className="eyebrow">{t.extrasLabel}</span><p>{t.extras.slice(0, QR_FROM).map((name, i) => <span key={name}>{name} · <strong>{euros(EXTRA_PRICES[i]!)}</strong></span>)}</p></div>
+      <div className="ci-qr"><span className="eyebrow">{t.qrLabel}</span>
+        <p>{t.extras.slice(QR_FROM).map((name, i) => <span key={name}>{name} · <strong>{euros(EXTRA_PRICES[QR_FROM + i]!)}</strong></span>)}</p>
+        <p className="ci-qr-text">{t.qrText}</p>
+        <a href={`${WHATSAPP_URL}?text=${encodeURIComponent(t.qrMsg)}`} target="_blank" rel="noopener noreferrer">{t.qrAsk} <ArrowRight /></a>
+      </div>
     </div></Reveal>
     <AnimatePresence>{quote && <QuoteWizard key={quote.id} plan={quote} onClose={() => setQuote(null)} />}</AnimatePresence>
   </div></section>;
