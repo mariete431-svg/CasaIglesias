@@ -15,7 +15,7 @@ export const CV_PDF = asset("cv-mario-iglesias.pdf");
 const SHOTS = PROJECTS.filter(p => p.shot);
 const EASE = [.22, 1, .36, 1] as const;
 
-/** Pone en cursiva amarilla la palabra «web» del titular (en hebreo no hay, y se queda tal cual). */
+/** Destaca en burdeos la palabra «web» del titular (en hebreo no hay, y se queda tal cual). */
 function Emphasize({ text }: { text: string }) {
   const parts = text.split(/(\S*web\S*)/i);
   return <>{parts.map((part, i) => i % 2 ? <em key={i}>{part}</em> : part)}</>;

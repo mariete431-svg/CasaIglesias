@@ -1,4 +1,4 @@
--- PENDIENTE: aplicar solo cuando Mario confirme que ya ha copiado los mensajes de contacto antiguos.
+-- APLICADA en Supabase el 08/12/2026 (borrado automático de mensajes de contacto antiguos).
 -- Añade al borrado nocturno los mensajes de contacto con más de 2 meses.
 select cron.schedule('privacidad-limpieza', '45 3 * * *', $$
   delete from public.contact_messages where created_at < now() - interval '2 months';

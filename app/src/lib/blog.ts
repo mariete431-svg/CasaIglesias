@@ -4,7 +4,7 @@
 // titulo: Título del artículo
 // fecha: 2026-09-27 10:00   (la hora es opcional; sirve para ordenar varios del mismo día)
 // resumen: Una o dos frases que aparecen en la lista y en Google.
-// etiquetas: Diseño, Supabase
+// etiquetas: Webs, Consejos
 // ---
 //
 // El nombre del archivo (sin la fecha del principio) es su dirección: 2026-09-27-mi-web.md → /blog/mi-web
