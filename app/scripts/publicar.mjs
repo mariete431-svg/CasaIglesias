@@ -12,14 +12,16 @@ import { de } from "../src/i18n/de.ts";
 import { fr } from "../src/i18n/fr.ts";
 import { he } from "../src/i18n/he.ts";
 import { PF } from "../src/content/portfolio.ts";
-import { BRAND_PRICES, EXTRA_PRICES, MAINTENANCE_PRICE, PACK_PRICES, PROJECTS, WHATSAPP, euros } from "../src/content/portada.ts";
+import { BRAND_PRICES, EXTRA_PRICES, MAINTENANCE_PRICE, PACK_PRICES, PROJECTS, euros } from "../src/content/portada.ts";
+// Datos de contacto y base de datos: un solo sitio (src/config.ts)
+import { EMAIL, INSTAGRAM_URL, SITE_URL, SUPABASE_URL, WHATSAPP } from "../src/config.ts";
 import { execFileSync } from "node:child_process";
 
 const app = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(app, "dist");
 const root = join(app, "..");
 const BASE = "/";
-const SITE = `https://casaiglesias.es${BASE}`;
+const SITE = SITE_URL;
 
 // index: si Google debe mostrar la página en sus resultados
 const pages = {
@@ -62,7 +64,7 @@ const escape = (text) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").rep
 
 // Seguridad: la página solo puede cargar cosas de la propia web y de la base de datos (Supabase).
 // Va solo en la versión publicada: en desarrollo, Vite necesita scripts propios.
-const SUPABASE = "https://uaojfcqpdngoqpjrmttx.supabase.co";
+const SUPABASE = SUPABASE_URL;
 const CSP = [
   "default-src 'self'",
   "script-src 'self'",
@@ -70,7 +72,7 @@ const CSP = [
   // Fotos de opiniones (Supabase) y del Instagram (Behold)
   `img-src 'self' data: blob: ${SUPABASE} https://behold.pictures https://*.behold.pictures https://*.cdninstagram.com https://*.fbcdn.net`,
   "font-src 'self'",
-  `connect-src 'self' ${SUPABASE} wss://uaojfcqpdngoqpjrmttx.supabase.co https://feeds.behold.so`,
+  `connect-src 'self' ${SUPABASE} ${SUPABASE.replace("https://", "wss://")} https://feeds.behold.so`,
   "frame-src 'none'",
   "object-src 'none'",
   "base-uri 'self'",
@@ -93,13 +95,13 @@ const personJson = JSON.stringify({
       worksFor: { "@id": `${SITE}#estudio` },
       url: SITE,
       image: `${SITE}og-imagen.jpg`,
-      email: "mailto:hola@casaiglesias.es",
+      email: `mailto:${EMAIL}`,
       address: { "@type": "PostalAddress", addressLocality: "Santa Cruz de Tenerife", addressRegion: "Santa Cruz de Tenerife", addressCountry: "ES" },
       knowsLanguage: ["es", "en"],
-      sameAs: ["https://www.instagram.com/casaiglesias.studio/"],
+      sameAs: [INSTAGRAM_URL],
     },
     { "@type": "WebSite", "@id": `${SITE}#web`, url: SITE, name: "Casa Iglesias", alternateName: "Casa Iglesias · Estudio de diseño y desarrollo web", inLanguage: "es", publisher: { "@id": `${SITE}#estudio` } },
-    { "@type": "ProfessionalService", "@id": `${SITE}#estudio`, name: "Casa Iglesias", description: "Estudio de diseño y desarrollo web", url: SITE, logo: `${SITE}apple-touch-icon.png`, image: `${SITE}og-imagen.jpg`, founder: { "@id": `${SITE}#mario` }, sameAs: ["https://www.instagram.com/casaiglesias.studio/"], areaServed: "Tenerife", address: { "@type": "PostalAddress", streetAddress: "C/ Zurbarán, 22", postalCode: "38007", addressLocality: "Santa Cruz de Tenerife", addressRegion: "Santa Cruz de Tenerife", addressCountry: "ES" } },
+    { "@type": "ProfessionalService", "@id": `${SITE}#estudio`, name: "Casa Iglesias", description: "Estudio de diseño y desarrollo web", url: SITE, logo: `${SITE}apple-touch-icon.png`, image: `${SITE}og-imagen.jpg`, founder: { "@id": `${SITE}#mario` }, sameAs: [INSTAGRAM_URL], areaServed: "Tenerife", address: { "@type": "PostalAddress", streetAddress: "C/ Zurbarán, 22", postalCode: "38007", addressLocality: "Santa Cruz de Tenerife", addressRegion: "Santa Cruz de Tenerife", addressCountry: "ES" } },
   ],
 });
 
@@ -110,7 +112,7 @@ const studioJson = (lang, description) => {
   for (const node of g["@graph"]) {
     if (node["@type"] === "WebSite") Object.assign(node, { inLanguage: lang, url, description });
     if (node["@type"] === "ProfessionalService") Object.assign(node, {
-      description, email: "hola@casaiglesias.es", telephone: `+${WHATSAPP}`, priceRange: "€€", areaServed: [{ "@type": "Place", name: "Tenerife" }, { "@type": "Place", name: "Islas Canarias" }],
+      description, email: EMAIL, telephone: `+${WHATSAPP}`, priceRange: "€€", areaServed: [{ "@type": "Place", name: "Tenerife" }, { "@type": "Place", name: "Islas Canarias" }],
       availableLanguage: ["es", "en", "it", "de", "fr", "he"],
       knowsAbout: ["Diseño web", "Desarrollo web", "Reservas online", "Identidad visual", "SEO local"],
       hasOfferCatalog: offerCatalog(lang, url),
@@ -163,7 +165,7 @@ const fallback = (title, description, lang = "es") => `<div class="seo-fallback"
         const prefix = lang !== "es" && !href.startsWith("blog") ? `${lang}/` : "";
         return `<a href="${BASE}${prefix}${href}">${escape(translated)}</a>`;
       }).join(" · ")}</nav>
-      <p><a href="mailto:hola@casaiglesias.es">hola@casaiglesias.es</a></p>
+      <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
     </div>`;
 
 // ---------- Texto completo de cada página dentro del HTML ----------
@@ -172,7 +174,6 @@ const fallback = (title, description, lang = "es") => `<div class="seo-fallback"
 // todo su texto (sacado de los mismos diccionarios que usa la web). React lo cambia por la página
 // animada en cuanto carga, así que quien navega normal no nota nada.
 const DICTS = { es, en, it, de, fr, he };
-const EMAIL = "hola@casaiglesias.es";
 const emailLink = `<a href="mailto:${EMAIL}">${EMAIL}</a>`;
 const list = (items) => `<ul>${items.map(i => `<li>${i}</li>`).join("")}</ul>`;
 const heading = (tag, t) => `<${tag}>${escape(t.title1)} <em>${escape(t.titleEm)}</em></${tag}>`;
@@ -236,7 +237,7 @@ function homeContent(lang) {
         <h2>${escape(t.contact.title)}</h2>
         <p>${escape(t.start.title1)} ${escape(t.start.titleEm)}: ${escape(t.start.meta)}. ${emailLink}</p>
         <p>${escape(t.contact.whatsappLead)} <a href="https://wa.me/${WHATSAPP}">WhatsApp</a></p>
-        <p><a href="${BASE}${pre}cuestionario/">${escape(t.contact.brief)}</a> · <a href="https://www.instagram.com/casaiglesias.studio/">Instagram</a></p>
+        <p><a href="${BASE}${pre}cuestionario/">${escape(t.contact.brief)}</a> · <a href="${INSTAGRAM_URL}">Instagram</a></p>
         <p>${escape(t.chrome.footer)} · <a href="${BASE}${pre}privacidad/">${escape(t.chrome.privacy)}</a> · <a href="${BASE}blog/">Blog</a></p>
       </section>
       <section id="crear-cv">
@@ -547,7 +548,7 @@ ${posts.map(p => `  <url><loc>${SITE}blog/${p.slug}/</loc><lastmod>${day(p.date)
 ${t.studio.facts.map(([k, v]) => `- ${k.charAt(0) + k.slice(1).toLowerCase()}: ${v}`).join("\n")}
 - Email: ${EMAIL}
 - WhatsApp: +${WHATSAPP}
-- Instagram: https://www.instagram.com/casaiglesias.studio/
+- Instagram: ${INSTAGRAM_URL}
 - Web en: español, inglés, italiano, alemán, francés y hebreo (${LANGS.map(l => pageUrl(l, "")).join(", ")})
 
 ## Servicios y precios

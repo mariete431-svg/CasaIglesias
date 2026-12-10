@@ -7,12 +7,10 @@ import { BrandSeal } from "@/components/SiteChrome";
 import { useToast } from "@/components/Toast";
 import { loadSupabase } from "@/lib/asset";
 import { useLang, useLocalize, useT } from "@/i18n";
-import { WHATSAPP } from "@/content/portada";
+import { INSTAGRAM_URL, WHATSAPP_URL, EMAIL } from "@/config";
 
 const BookingChat = lazy(() => import("@/components/BookingChat").then(m => ({ default: m.BookingChat })));
 
-export const INSTAGRAM_URL = "https://www.instagram.com/casaiglesias.studio/";
-export const WHATSAPP_URL = `https://wa.me/${WHATSAPP}`;
 
 /** «04 / Cómo trabajo»: cambia el número de los textos por el del orden real de la portada. */
 export const sectionLabel = (raw: string, n: number) => `${String(n).padStart(2, "0")} / ${raw.replace(/^\s*\d+\s*\/\s*/, "")}`;
@@ -308,7 +306,7 @@ export function Contact({ label }: { label: string }) {
     </div>
     <p className="ci-contact-wa"><span>{t.whatsappLead}</span><a className="ci-btn is-line" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><MessageCircle /> {t.whatsappBtn} <ArrowUpRight /></a></p>
     <Reveal><div className="ci-contact-extra">
-      <a className="ci-mail" href="mailto:hola@casaiglesias.es">hola@casaiglesias.es <ArrowUpRight strokeWidth={1.2} /></a>
+      <a className="ci-mail" href={`mailto:${EMAIL}`}>{EMAIL} <ArrowUpRight strokeWidth={1.2} /></a>
       <div className="ci-contact-links">
         <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><MessageCircle /> WhatsApp <ArrowUpRight /></a>
         <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer"><AtSign /> Instagram <ArrowUpRight /></a>

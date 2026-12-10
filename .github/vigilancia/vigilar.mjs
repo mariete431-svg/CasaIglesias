@@ -17,12 +17,13 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const WEB = "https://casaiglesias.es";
-const SUPABASE = "https://uaojfcqpdngoqpjrmttx.supabase.co";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+// Dirección de la base de datos: la misma que usa la web (src/config.ts)
+const SUPABASE = readFileSync(join(RAIZ, "app/src/config.ts"), "utf8").match(/https:\/\/[a-z0-9]+\.supabase\.co/)?.[0];
 const MODO = process.argv[2] === "semana" ? "semana" : "hora";
 
-// La clave pública de Supabase se lee del propio código de la web (es pública a propósito)
-const CLAVE = readFileSync(join(RAIZ, "app/src/lib/supabase.ts"), "utf8").match(/sb_publishable_[A-Za-z0-9_-]+/)?.[0];
+// La clave pública de Supabase se lee de los datos de la web, src/config.ts (es pública a propósito)
+const CLAVE = readFileSync(join(RAIZ, "app/src/config.ts"), "utf8").match(/sb_publishable_[A-Za-z0-9_-]+/)?.[0];
 
 /** Cada comprobación añade aquí su resultado. nivel: "ok" | "aviso" | "fallo" */
 const resultados = [];

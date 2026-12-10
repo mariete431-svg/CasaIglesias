@@ -25,9 +25,8 @@ export const QR_FROM = 3;
 // Miles con punto también en 4 cifras (1.290 €), como en el panel y los presupuestos
 export const euros = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".")} €`;
 
-// WhatsApp de Casa Iglesias: a este número llegan los presupuestos de la sección de precios.
-// Formato internacional sin «+» ni espacios (34 = España).
-export const WHATSAPP = "34691886942";
+// WhatsApp de Casa Iglesias: vive en src/config.ts (un solo sitio para los datos de contacto).
+export { WHATSAPP } from "../config.ts";
 
 // Qué se pregunta en el presupuesto de cada plan (los textos están en «quote» de cada idioma)
 export type PlanId = "express" | "esencial" | "negocio" | "reservas" | "marcaBasica" | "marcaCompleta" | "pack";

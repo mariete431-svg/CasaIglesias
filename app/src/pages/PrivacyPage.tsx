@@ -4,7 +4,7 @@ import { Reveal } from "@/components/EditorialEffects";
 import { PageHero, SectionHeading, usePageTitle } from "@/components/SiteChrome";
 import { useLocalize, useT } from "@/i18n";
 
-const EMAIL = "hola@casaiglesias.es";
+import { EMAIL } from "@/config";
 
 export default function PrivacyPage() {
   const tr = useT();
