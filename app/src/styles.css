@@ -22,8 +22,8 @@
   --font-sans: "Inter", "Inter Fallback", sans-serif;
   --font-display: "Cormorant Garamond", Georgia, serif;
 }
-/* Paleta: blanco y amarillo bebé. La "tinta" (textos y botones oscuros) es un burdeos
-   casi negro, el guiño old money. Cambiando estas líneas cambia toda la web. */
+/* Colores base del diseño anterior. El diseño actual (Estilo C: marfil, tinta y burdeos)
+   está en casa.css, que se carga después y manda sobre estas variables. */
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.255 0.072 14);
@@ -486,30 +486,8 @@ html[data-scrolled="true"][data-header-visible="false"] .site-header { transform
 
 
 /* Empieza aquí: dos desplegables en la portada */
-.start-section { padding: 90px 0 110px; }
-.start-toggle { width: 100%; display: grid; grid-template-columns: 52px 1fr 44px; align-items: center; gap: 22px; padding: 28px 18px 28px 6px; background: none; border: 0; text-align: left; color: inherit; cursor: pointer; }
-.start-icon { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--border); border-radius: 50%; background: var(--background); transition: background .4s, border-color .4s, color .4s; }
-.start-icon svg { width: 20px; height: 20px; }
-.start-toggle:hover .start-icon { background: var(--foreground); border-color: var(--foreground); color: var(--background); }
-.start-text { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.start-text strong { font: 400 clamp(30px, 3.4vw, 48px)/1 var(--font-display); letter-spacing: -.015em; }
-.start-text strong em { font-weight: 300; }
-.start-text small { font-size: 12px; color: var(--muted-foreground); line-height: 1.5; }
-.start-plus { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 50%; transition: transform .5s cubic-bezier(.22,1,.36,1), background .3s; }
-.start-plus svg { width: 16px; height: 16px; stroke-width: 1.3; }
-.start-panel { overflow: hidden; }
 
 /* Calendario compacto dentro del desplegable */
-
-@media (max-width: 700px) {
-  .start-section { padding: 60px 0 70px; }
-  .start-toggle { grid-template-columns: 40px 1fr 36px; gap: 14px; padding: 22px 4px; }
-  .start-icon { width: 40px; height: 40px; }
-  .start-icon svg { width: 17px; height: 17px; }
-  .start-plus { width: 36px; height: 36px; }
-  .start-text strong { font-size: 29px; }
-  .start-text small { font-size: 11px; }
-}
 
 /* Opiniones de la gente */
 .testimonials-section { background: var(--secondary); }
@@ -590,8 +568,6 @@ html[data-scrolled="true"][data-header-visible="false"] .site-header { transform
 a, button { -webkit-tap-highlight-color: transparent; }
 .mobile-cta, .chip, .icon-button { transition-property: transform, background, color, border-color; }
 .hero-actions a:active, .hero-actions button:active, .header-book:active, .mobile-cta:active, .chip:active, .icon-button:active, .inline-form button:active, .form-actions button:active { transform: scale(.97); transition-duration: .1s; }
-.start-toggle:active .start-icon, .start-toggle:active .start-plus { transform: scale(.94); }
-.start-icon { transition: background .4s, border-color .4s, color .4s, transform .5s var(--ease-out); }
 
 /* Cabecera de cristal con un velo amarillo bebé */
 html[data-scrolled="true"] .site-header { background: color-mix(in oklab, var(--secondary) 72%, transparent); backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%); }
@@ -611,7 +587,7 @@ html[data-scrolled="true"] .site-header { background: color-mix(in oklab, var(--
     .section-rule, .facts { animation: draw-rule linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
     .section-rule { transform-origin: left; }
     /* Los títulos grandes se levantan desde atrás */
-    .section-pad h2, .start-section h2, .testimonials-intro h2 { animation: stand-up linear both; animation-timeline: view(); animation-range: entry 5% cover 38%; transform-origin: 50% 100%; }
+    .section-pad h2, .testimonials-intro h2 { animation: stand-up linear both; animation-timeline: view(); animation-range: entry 5% cover 38%; transform-origin: 50% 100%; }
     /* Filas de listas (trayectoria, proyectos, CV, panel): una tras otra al bajar */
     .project-row, .cv-entry, .week-row, .cv-skills li { animation: row-in linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; transform-origin: 50% 0%; }
     /* Las tarjetas de competencias y las cifras entran con profundidad */
@@ -641,13 +617,13 @@ html[data-scrolled="true"] .site-header { background: color-mix(in oklab, var(--
 :root { --marker: oklch(0.93 0.11 100); --butter: oklch(0.965 0.06 100); }
 
 /* Subrayado de rotulador amarillo detrás de las palabras en cursiva */
-h2 em, .start-text strong em { background: linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 88%, transparent 88%) no-repeat 0 0 / 100% 100%; padding: 0 .06em; margin: 0 -.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+h2 em { background: linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 88%, transparent 88%) no-repeat 0 0 / 100% 100%; padding: 0 .06em; margin: 0 -.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .hero-line-indent { position: relative; }
 .hero-line-indent::after { content: ""; position: absolute; z-index: -1; left: -.04em; right: -.06em; bottom: .16em; height: .2em; background: var(--marker); border-radius: 2px; transform-origin: left; animation: marker-in 1s var(--ease-out) 1.4s both; }
 @keyframes marker-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    h2 em, .start-text strong em { background-size: 0% 100%; animation: marker-draw linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+    h2 em { background-size: 0% 100%; animation: marker-draw linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
   }
 }
 @keyframes marker-draw { to { background-size: 100% 100%; } }
@@ -745,7 +721,6 @@ h2 em { display: inline-block; }
     /* Las cifras suben desde abajo */
     .admin-stats strong { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
     /* Los iconos de "Empieza aquí" giran al llegar */
-    .start-icon { animation: spin-in linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
     /* El correo se dibuja subrayado */
     .contact-email { background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 0% 3px; animation: underline-in linear both; animation-timeline: view(); animation-range: entry 30% cover 50%; }
   }
@@ -799,7 +774,7 @@ body { background: var(--background); }
 .editorial-cursor:not(.is-active) { background: var(--accent); }
 
 /* Palabras en cursiva en amarillo bebé, con un rotulador suave */
-h2 em, .start-text strong em, .hero-italic { color: var(--accent); }
+h2 em, .hero-italic { color: var(--accent); }
 
 /* Todo lo que se pinta de amarillo lleva el texto en burdeos */
 .hero-actions a:hover, .hero-actions button:hover, .header-book:hover, .calendar-day.selected, .stamp:hover, .testimonial-dots i { color: var(--ink); }
@@ -822,7 +797,7 @@ h2 em, .start-text strong em, .hero-italic { color: var(--accent); }
 /* Bajo "Iglesias." una línea fina amarilla en lugar de la barra */
 .hero-line-indent::after { height: .035em; bottom: .02em; background: var(--accent); opacity: .85; }
 /* Sobre burdeos, el rotulador pasa a ser un subrayado fino amarillo que se dibuja solo */
-h2 em, .start-text strong em { background-image: linear-gradient(transparent 88%, oklch(0.955 0.075 100 / .55) 88%, oklch(0.955 0.075 100 / .55) 94%, transparent 94%); }
+h2 em { background-image: linear-gradient(transparent 88%, oklch(0.955 0.075 100 / .55) 88%, oklch(0.955 0.075 100 / .55) 94%, transparent 94%); }
 
 /* =========================================================
    ARREGLOS DE LA AUDITORÍA (móvil y ordenador)
@@ -1177,7 +1152,7 @@ html[lang="he"] h2 em, html[lang="he"] h3 em, html[lang="he"] .hero-italic { fon
 html[dir="rtl"] .type-title { direction: ltr; text-align: right; margin-left: 0; margin-right: -8px; }
 html[dir="rtl"] .type-title .hero-line-indent { margin-left: 0; margin-right: 9vw; }
 html[dir="rtl"] .header-actions { margin-left: 0; margin-right: auto; }
-html[dir="rtl"] .hero-actions svg, html[dir="rtl"] .project-arrow, html[dir="rtl"] .contact-email svg, html[dir="rtl"] .contact-links svg, html[dir="rtl"] .header-book svg, html[dir="rtl"] .mobile-menu a svg, html[dir="rtl"] .form-actions svg, html[dir="rtl"] .start-toggle + * svg { transform: scaleX(-1); }
+html[dir="rtl"] .hero-actions svg, html[dir="rtl"] .project-arrow, html[dir="rtl"] .contact-email svg, html[dir="rtl"] .contact-links svg, html[dir="rtl"] .header-book svg, html[dir="rtl"] .mobile-menu a svg, html[dir="rtl"] .form-actions svg { transform: scaleX(-1); }
 html[dir="rtl"] .hero-actions svg { margin-left: 0; margin-right: 17px; }
 html[dir="rtl"] .mobile-menu a svg { margin-left: 0; margin-right: auto; }
 html[dir="rtl"] .form-actions button[type=submit] { margin-left: 0; margin-right: auto; }

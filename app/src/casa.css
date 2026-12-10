@@ -128,18 +128,6 @@ body { background: var(--ci-bur); color: var(--ci-cream); }
 .ci-hero-bottom a:hover { color: var(--ci-yellow); }
 
 /* ---------- 01 · Empieza aquí (reservar) ---------- */
-.ci-start-section { padding-block: clamp(60px, 8vw, 100px); }
-.ci-start { border-block: 1px solid var(--ci-line); }
-.ci-start-toggle { width: 100%; display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; padding: 30px 0; text-align: start; color: var(--ci-cream); }
-.ci-start-icon { width: 58px; height: 58px; border-radius: 50%; border: 1px solid color-mix(in oklab, var(--ci-yellow) 45%, transparent); display: grid; place-items: center; color: var(--ci-yellow); }
-.ci-start-icon svg { width: 24px; height: 24px; }
-.ci-start-text strong { display: block; font: 600 clamp(28px, 3.6vw, 48px)/1 var(--ci-disp); letter-spacing: -.04em; }
-.ci-start-text strong em { font-size: 1.08em; }
-.ci-start-text small { display: block; margin-top: 8px; color: var(--ci-soft); font-size: 13px; }
-.ci-start-plus { width: 48px; height: 48px; border-radius: 50%; background: var(--ci-yellow); color: var(--ci-ink); display: grid; place-items: center; transition: transform .5s var(--ci-ease); }
-.ci-start.is-open .ci-start-plus { transform: rotate(45deg); }
-.ci-start-panel { overflow: hidden; }
-.ci-start-inner { padding: 6px 0 40px; }
 
 /* ---------- 02 · Proyectos ---------- */
 .ci-controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
@@ -347,8 +335,6 @@ body { background: var(--ci-bur); color: var(--ci-cream); }
   .ci-showcase-caption strong { font-size: 24px; }
   .ci-showcase-caption span { display: none; }
   .ci-hero-bottom .ci-wrap > span:first-child { display: none; }
-  .ci-start-toggle { grid-template-columns: 1fr auto; gap: 16px; }
-  .ci-start-icon { display: none; }
   .ci-card > header, .ci-card > footer { padding-inline: 20px; }
   .ci-card > header { flex-direction: column; gap: 6px; }
   .ci-stage { padding: 0 20px; height: 220px; }
@@ -382,7 +368,7 @@ body { background: var(--ci-bur); color: var(--ci-cream); }
 .ci-home .testimonial { border-radius: 10px; border-color: transparent; }
 .ci-home .testimonials-intro button, .ci-home .opinion-form button[type="submit"], .ci-home .photo-picker label { border-radius: 999px; }
 .ci-home .ci-contact-title em { background: none; padding: 0; margin: 0; }
-.ci-home :is(.ci-contact-panel, .ci-start-inner) > :first-child:not(.ci-contact-form):not(.status-text) { border-radius: 10px; overflow: hidden; }
+.ci-home .ci-contact-panel > :first-child:not(.ci-contact-form):not(.status-text) { border-radius: 10px; overflow: hidden; }
 .ci-home .booking-form button[type="submit"] { border-radius: 999px; }
 @media (max-width: 560px) {
   .ci-footer-cols { grid-template-columns: 1fr 1fr; gap: 34px 20px; }
@@ -437,7 +423,7 @@ body { background: #F3ECDF; color: #2A1519; }
 .ci-home em, .ci-footer em, .ci-signature { font-style: normal; }
 
 /* Títulos finos y palabra clave en burdeos */
-.ci-home h2, .ci-hero h1, .ci-footer-title, .ci-start-text strong, .ci-subhead h3, .page-hero h1 { font-family: Inter, "Inter Fallback", system-ui, sans-serif; font-weight: 300; letter-spacing: -.05em; }
+.ci-home h2, .ci-hero h1, .ci-footer-title, .ci-subhead h3, .page-hero h1 { font-family: Inter, "Inter Fallback", system-ui, sans-serif; font-weight: 300; letter-spacing: -.05em; }
 .ci-hero h1 { font-size: clamp(48px, 6vw, 100px); line-height: .98; }
 .ci-home h2 { line-height: 1; }
 .ci-home em, .ci-footer em, .page-hero h1 .hero-italic {
@@ -453,7 +439,7 @@ body { background: #F3ECDF; color: #2A1519; }
 .ci-home .marquee-track > span { font-family: Inter, "Inter Fallback", sans-serif; font-style: normal; font-weight: 300; letter-spacing: -.03em; }
 
 /* Botones y piezas que eran amarillas: ahora burdeos con letra crema */
-.ci-btn.is-yellow, .header-book, .ci-start-plus { background: #5E1624; color: #FBF6EE; }
+.ci-btn.is-yellow, .header-book { background: #5E1624; color: #FBF6EE; }
 .ci-btn.is-yellow:hover, .header-book:hover { background: #3A0D16; color: #FBF6EE; }
 .ci-footer .ci-btn.is-yellow { background: #F7E49A; color: #2A1519; }
 .ci-footer .ci-btn.is-yellow:hover { background: #FBF6EE; }
@@ -541,22 +527,11 @@ body { background: #F3ECDF; color: #2A1519; }
 .ci-footer-giant::before { content: attr(data-text); }
 
 /* Reserva · paso «Tu proyecto» (el cuestionario dentro del calendario) */
-.booking-project { gap: 15px; }
-.booking-project-block { display: grid; gap: 15px; padding-top: 22px; margin-top: 6px; border-top: 1px solid var(--border); }
-.booking-project-block h4 { margin: 0; font: 300 clamp(24px, 2.4vw, 30px)/1.1 Inter, "Inter Fallback", sans-serif; letter-spacing: -.03em; color: var(--foreground); }
-.booking-project-block h4 em { font-style: normal; color: #5E1624; }
-.booking-project .form-hint { font-size: 12px; color: var(--muted-foreground); margin-top: -4px; }
-.booking-project .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.booking-project .chip { min-height: 40px; }
-.booking-project fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
-.booking-project legend { font-size: 12px; font-weight: 500; margin-bottom: 10px; padding: 0; }
-.booking-project .form-note { font-size: 12px; color: var(--muted-foreground); margin: 4px 0 0; }
-.booking-project legend > span[aria-hidden], .booking-project label > span[aria-hidden] { color: var(--destructive); }
 
 /* ===== Reserva en forma de charla + ficha (idea 4, 8/12/2026) ===== */
 .ci-chatbook { --cb-bur: #5E1624; --cb-ink: #2A1519; --cb-ivory: #F3ECDF; --cb-paper: #FBF6EE; --cb-line: #DCCFBF; --cb-grey: #7A6A66;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(20px, 3vw, 44px); align-items: start; color: var(--cb-ink); text-align: start; }
-.ci-home .ci-start-inner > .ci-chatbook, .ci-home .ci-contact-panel > .ci-chatbook { border-radius: 0; overflow: visible; }
+.ci-home .ci-contact-panel > .ci-chatbook { border-radius: 0; overflow: visible; }
 .ci-ficha { background: var(--cb-paper); border: 1px solid var(--cb-line); border-radius: 24px; padding: 30px 30px 24px; box-shadow: 0 30px 60px -44px rgba(94,22,36,.45); position: sticky; top: 100px; }
 .ci-ficha h3 { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px; font: 500 11px/1.4 Inter, "Inter Fallback", system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--cb-grey); }
 .ci-ficha h3 em { font-style: normal; color: var(--cb-bur); }
@@ -634,7 +609,7 @@ body { background: #F3ECDF; color: #2A1519; }
 #pagina, .seo-fallback { --font-display: Inter, "Inter Fallback", system-ui, sans-serif; --accent: #E9DDCB; --gold: #5E1624; }
 #pagina .ci-paper, #pagina .cv-paper, #pagina .pf-pages, #pagina .pf-page, .intro { --font-display: "Cormorant Garamond", Georgia, serif; }
 #pagina :is(h1, h2, h3, blockquote):not(:is(.ci-paper, .cv-paper, .pf-pages, .intro, .ci-home, .ci-footer) *),
-#pagina :is(.post-main strong, .post-nav-link span, .cv-lead, .legal h2, .contact-email, .career-main strong, .project-row strong) {
+#pagina :is(.post-main strong, .post-nav-link span, .cv-lead, .legal h2, .contact-email, .project-row strong) {
   font-family: Inter, "Inter Fallback", system-ui, sans-serif; font-weight: 300; letter-spacing: -.03em;
 }
 #pagina :is(h1, h2, h3, .cv-lead) em:not(:is(.ci-paper, .cv-paper, .pf-pages, .intro, .ci-home, .ci-footer) *) {
@@ -663,10 +638,6 @@ body { background: #F3ECDF; color: #2A1519; }
 .ci-cv-more a, .form-note a { display: inline-block; padding-block: 4px; }
 
 /* ===== Conversión (8 dic 2026): franja «Sin sorpresas», para quién es cada plan, oferta arriba y WhatsApp ===== */
-.ci-hero-wa { margin: 18px 0 0; font-size: 14px; }
-.ci-hero-wa a { display: inline-flex; align-items: center; gap: 6px; padding-block: 6px; color: var(--ci-soft); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in oklab, var(--ci-soft) 40%, transparent); }
-.ci-hero-wa a:hover { color: var(--ci-yellow); }
-.ci-hero-wa svg { width: 15px; height: 15px; }
 .ci-sample-tag { font-style: normal; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border: 1px solid var(--ci-line); border-radius: 99px; color: var(--ci-soft); white-space: nowrap; }
 .ci-showcase-caption .ci-sample-tag { align-self: center; }
 .ci-card header span .ci-sample-tag { margin-inline-start: 10px; }
