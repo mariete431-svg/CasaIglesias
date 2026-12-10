@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarCheck, MapPin, MessageCircle, Monitor, Palette, QrCode, Star, type LucideIcon } from "lucide-react";
 import { EditorialMarquee, Entrance, introPending, Reveal, Stamp, useMotionPreference } from "@/components/EditorialEffects";
 import { Contact, CvMagnet, Faq, InstagramFeed, Newsletter, Process, SectionHead, sectionLabel, WHATSAPP_URL } from "@/components/HomeSections";
 import { BrandSeal, usePageTitle } from "@/components/SiteChrome";
 import { asset } from "@/lib/asset";
 import { useLocalize, useT } from "@/i18n";
-import { BRAND_PLANS, BRAND_PRICES, EXTRA_PRICES, PACK_PRICES, PROJECTS, WEB_PLANS, euros, type Kind, type PlanId } from "@/content/portada";
+import { BRAND_PLANS, BRAND_PRICES, EXTRA_PRICES, PACK_PRICES, PROJECTS, QR_FROM, SERVICES, WEB_PLANS, euros, type Kind, type PlanId, type ServiceKey } from "@/content/portada";
 import { QuoteWizard, type QuotePlan } from "@/components/QuoteWizard";
 
 export const CV_PDF = asset("cv-mario-iglesias.pdf");
@@ -33,6 +33,10 @@ function useKindLabel() {
    cambiando solos (se paran al pasar el ratón, al elegir una
    con los puntos o con «reducir movimiento»).
    ========================================================= */
+// Etiquetas de servicios del inicio (mismo orden que «chips» en cada idioma)
+const HERO_CHIPS: [ServiceKey, LucideIcon][] = [["web", Monitor], ["reservas", CalendarCheck], ["carta", QrCode], ["google", MapPin], ["resenas", Star], ["marca", Palette]];
+const LOWEST_PRICE = Math.min(...SERVICES.filter(s => !s.monthly).map(s => s.price)); // sin contar la cuota mensual
+
 function Hero({ ready }: { ready: boolean }) {
   const t = useT();
   const reduced = useMotionPreference();
@@ -62,9 +66,12 @@ function Hero({ ready }: { ready: boolean }) {
       <p className="ci-lead"><strong>{t.hero.subtitle1}</strong> {t.hero.subtitle2}</p>
       <motion.div className="ci-actions" {...enter(.5)}>
         <a className="ci-btn is-yellow" href="#reservar" data-cursor={t.cursor.book}>{t.hero.book} <ArrowUpRight /></a>
-        <a className="ci-btn is-line" href="#proyectos">{t.hero.projects} <ArrowUpRight /></a>
+        <a className="ci-btn ci-btn-wa" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" /> {t.hero.whatsappBtn}</a>
       </motion.div>
-      <motion.p className="ci-hero-wa" {...enter(.58)}><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{t.hero.whatsapp} <ArrowRight /></a></motion.p>
+      {/* Lo que hago, de un vistazo: cada etiqueta baja a su fila en «Lo que hago» */}
+      <motion.ul className="ci-hero-chips" aria-label={t.hero.chipsLabel} {...enter(.56)}>{HERO_CHIPS.map(([key, Icon], i) =>
+        <li key={key}><a href={`#svc-${key}`}><Icon aria-hidden="true" />{t.hero.chips[i]}</a></li>)}</motion.ul>
+      <motion.p className="ci-hero-meta" {...enter(.6)}><i aria-hidden="true" />{t.hero.madeIn} · {t.hero.pricesFrom} {euros(LOWEST_PRICE)} · <a href="#proyectos">{t.hero.projects} <ArrowRight /></a></motion.p>
       <motion.p className="ci-signature" {...enter(.65)}><BrandSeal size={34} /><span>{t.hero.bottomLeft}</span></motion.p>
     </div>
 
@@ -88,6 +95,29 @@ function Hero({ ready }: { ready: boolean }) {
   </div>
     <div className="ci-hero-bottom"><div className="ci-wrap"><span aria-hidden="true" /><a href="#ventajas">{t.chrome.scrollHint.toUpperCase()} ↓</a></div></div>
   </section>;
+}
+
+/* ---------- 01 · Lo que hago: todos los servicios en una lista clara, con precio y un botón real ---------- */
+function Services({ label }: { label: string }) {
+  const t = useT();
+  const sv = t.services;
+  const wa = (name: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(sv.msg + name)}`;
+  return <section id="servicios" className="ci-section ci-services" aria-labelledby="services-title"><div className="ci-wrap">
+    <SectionHead label={label} />
+    <Reveal><div className="ci-intro"><h2 id="services-title">{sv.title1}<br /><em>{sv.titleEm}</em></h2><p>{sv.intro}</p></div></Reveal>
+    <ul className="ci-svc">{SERVICES.map(item => {
+      const [name, text] = sv.items[item.key]!;
+      const external = item.to === "wa";
+      return <li key={item.key} id={`svc-${item.key}`}>
+        <strong>{name}</strong>
+        <p>{text}</p>
+        <span className="ci-svc-price">{sv.from} <b>{euros(item.price)}</b>{item.monthly ? sv.perMonth : ""}</span>
+        <a href={external ? wa(name) : item.to} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} aria-label={`${external ? sv.ask : sv.see}: ${name}`}>
+          {external ? sv.ask : sv.see} {external ? <ArrowUpRight /> : <ArrowRight />}</a>
+      </li>;
+    })}</ul>
+    <Reveal><p className="ci-svc-help"><span>{sv.help}</span> <a className="ci-btn is-yellow" href={wa(sv.help)} target="_blank" rel="noopener noreferrer">{sv.helpCta} <ArrowUpRight /></a></p></Reveal>
+  </div></section>;
 }
 
 /* ---------- 01 · Sin sorpresas: lo que el cliente sabe antes de empezar (todo sale de los precios y las preguntas) ---------- */
@@ -184,14 +214,59 @@ function Pricing({ label }: { label: string }) {
     <SectionHead label={label} />
     <Reveal><div className="ci-intro"><h2>{t.title1}<br /><em>{t.titleEm}</em></h2><p>{t.intro}</p></div></Reveal>
     <Reveal><p className="ci-launch"><span className="eyebrow">{t.launchLabel}</span><span><strong>{t.launchStrong}</strong>{t.launch}</span></p></Reveal>
-    <div className="ci-plans">{packages.map(pack => <PriceCard key={pack.id} pack={pack} featured={pack.id === "reservas"} onQuote={setQuote} />)}</div>
+    <div className="ci-plans is-four">{packages.map(pack => <PriceCard key={pack.id} pack={pack} featured={pack.id === "reservas"} onQuote={setQuote} />)}</div>
     <Reveal><div className="ci-subhead"><h3>{t.brandTitle} <em>{t.brandTitleEm}</em></h3><p>{t.brandIntro}</p></div></Reveal>
     <div className="ci-plans">{brandPackages.map(pack => <PriceCard key={pack.id} pack={pack} onQuote={setQuote} />)}</div>
     <Reveal><div className="ci-more">
       <div><span className="eyebrow">{t.maintenanceLabel}</span><p><strong>{t.maintenancePrice}</strong> {t.maintenance}</p></div>
-      <div><span className="eyebrow">{t.extrasLabel}</span><p>{t.extras.map((name, i) => <span key={name}>{name} · <strong>{euros(EXTRA_PRICES[i]!)}</strong></span>)}</p></div>
+      <div><span className="eyebrow">{t.extrasLabel}</span><p>{t.extras.slice(0, QR_FROM).map((name, i) => <span key={name}>{name} · <strong>{euros(EXTRA_PRICES[i]!)}</strong></span>)}</p></div>
+      <div className="ci-qr"><span className="eyebrow">{t.qrLabel}</span>
+        <p>{t.extras.slice(QR_FROM).map((name, i) => <span key={name}>{name} · <strong>{euros(EXTRA_PRICES[QR_FROM + i]!)}</strong></span>)}</p>
+        <p className="ci-qr-text">{t.qrText}</p>
+        <a href={`${WHATSAPP_URL}?text=${encodeURIComponent(t.qrMsg)}`} target="_blank" rel="noopener noreferrer">{t.qrAsk} <ArrowRight /></a>
+      </div>
     </div></Reveal>
     <AnimatePresence>{quote && <QuoteWizard key={quote.id} plan={quote} onClose={() => setQuote(null)} />}</AnimatePresence>
+  </div></section>;
+}
+
+/* ---------- Precio en directo: banda burdeos con el precio enorme que cambia al tocar lo que necesitas.
+   Las tres primeras opciones suben de plan (Esencial, Negocio, Reservas); las otras suman extras.
+   El botón abre WhatsApp con el resumen ya escrito: no se guarda nada en la web. ---------- */
+const BAND_EXTRAS = [1, 3, 4]; // posiciones en EXTRA_PRICES: versión en inglés, carta QR, kit de reseñas
+function PriceBand() {
+  const t = useT();
+  const b = t.band;
+  const [picked, setPicked] = useState<Set<number>>(() => new Set());
+  const toggle = (i: number) => setPicked(prev => { const next = new Set(prev); next.has(i) ? next.delete(i) : next.add(i); return next; });
+  const tier = [2, 1, 0].find(i => picked.has(i)); // el plan más alto elegido
+  const planIndex = tier === undefined ? 0 : tier + 1;
+  const plan = t.pricing.packages[planIndex]!.name;
+  const extras = BAND_EXTRAS.map((e, k) => ({ on: picked.has(3 + k), label: b.options[3 + k]!, price: EXTRA_PRICES[e]! })).filter(x => x.on);
+  const total = PACK_PRICES[planIndex]!.price + extras.reduce((sum, x) => sum + x.price, 0);
+  const totalText = `${euros(total)} ${t.pricing.tax}`;
+  const href = `${WHATSAPP_URL}?text=${encodeURIComponent(b.msg(plan, extras.map(x => x.label).join(", "), totalText))}`;
+  return <section className="ci-band" aria-labelledby="band-title"><div className="ci-wrap">
+    <p className="eyebrow" id="band-title">{b.eyebrow} · <strong>{plan}</strong></p>
+    <p className="ci-band-price" aria-live="polite">{euros(total)}<small>{t.pricing.tax}</small></p>
+    <p className="ci-band-hint">{b.hint}</p>
+    <div className="ci-band-options" role="group" aria-label={b.hint}>{b.options.map((label, i) =>
+      <button key={label} type="button" aria-pressed={picked.has(i)} onClick={() => toggle(i)}>{label}</button>)}</div>
+    <a className="ci-btn is-yellow" href={href} target="_blank" rel="noopener noreferrer">{b.ask} <ArrowUpRight /></a>
+  </div></section>;
+}
+
+/* ---------- Escanéalo: QR real que abre la carta de ejemplo (public/carta-ejemplo). En el móvil, además, un botón ---------- */
+function ScanDemo() {
+  const t = useT().scan;
+  return <section id="carta-qr" className="ci-section ci-scan" aria-labelledby="scan-title"><div className="ci-wrap ci-scan-grid">
+    <Reveal><div>
+      <span className="eyebrow">{t.eyebrow}</span>
+      <h2 id="scan-title">{t.title1}<br /><em>{t.titleEm}</em></h2>
+      <p className="ci-muted">{t.text}</p>
+      <p className="ci-scan-actions"><a className="ci-btn is-line" href={asset("carta-ejemplo/")} target="_blank" rel="noopener">{t.open} <ArrowUpRight /></a><span>{t.price}</span></p>
+    </div></Reveal>
+    <Reveal delay={.08}><figure className="ci-scan-qr"><img src={asset("qr-carta-ejemplo.svg")} alt={t.alt} width={320} height={320} loading="lazy" decoding="async" /></figure></Reveal>
   </div></section>;
 }
 
@@ -221,14 +296,17 @@ export default function Home() {
     <Entrance onReveal={() => setHeroReady(true)} />
     <main id="inicio" className="ci-home">
       <Hero ready={heroReady} />
-      <NoSurprises label={sectionLabel(t.promise.label, 1)} />
-      <Projects label={sectionLabel(t.projects.label, 2)} />
-      <Pricing label={sectionLabel(t.pricing.label, 3)} />
-      <Process label={sectionLabel(t.process.label, 4)} />
+      <Services label={sectionLabel(t.services.label, 1)} />
+      <NoSurprises label={sectionLabel(t.promise.label, 2)} />
+      <Projects label={sectionLabel(t.projects.label, 3)} />
+      <PriceBand />
+      <Pricing label={sectionLabel(t.pricing.label, 4)} />
+      <ScanDemo />
+      <Process label={sectionLabel(t.process.label, 5)} />
       <EditorialMarquee />
-      <Studio label={sectionLabel(t.studio.label, 5)} />
-      <Faq label={sectionLabel(t.faq.label, 6)} />
-      <Contact label={sectionLabel(t.contact.label, 7)} />
+      <Studio label={sectionLabel(t.studio.label, 6)} />
+      <Faq label={sectionLabel(t.faq.label, 7)} />
+      <Contact label={sectionLabel(t.contact.label, 8)} />
       <InstagramFeed />
       <Newsletter />
       <CvMagnet />
