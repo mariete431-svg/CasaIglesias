@@ -6,6 +6,7 @@ import { Magnetic, ProfileParallax, Reveal } from "@/components/EditorialEffects
 import { PageHero, SectionHeading, usePageTitle } from "@/components/SiteChrome";
 import { asset } from "@/lib/asset";
 import { CV_PDF } from "@/pages/Home";
+import { EMAIL } from "@/config";
 
 const experience = [
   { date: "Marzo 2024 — Dic. 2025", role: "Ayudante de cocina", text: "Restaurante Marietta, Gourmetland. Adeje, Tenerife." },
@@ -25,7 +26,7 @@ export default function CvPage() {
       subtitle={<>Mario Iglesias Martínez. Atención al cliente y trabajo administrativo.<br className="desktop-break" /> Aprendiendo programación web.</>}
       actions={<>
         <Magnetic><Button variant="luxury" size="lg" asChild><a href={CV_PDF} target="_blank" rel="noopener noreferrer" data-cursor="Bajar">Descargar CV (PDF) <ArrowUpRight /></a></Button></Magnetic>
-        <Magnetic><Button variant="outlineLuxury" size="lg" asChild><a href="mailto:hola@casaiglesias.es" data-cursor="Escribir">Escribirme <ArrowUpRight /></a></Button></Magnetic>
+        <Magnetic><Button variant="outlineLuxury" size="lg" asChild><a href={`mailto:${EMAIL}`} data-cursor="Escribir">Escribirme <ArrowUpRight /></a></Button></Magnetic>
         <Magnetic><Button variant="outlineLuxury" size="lg" onClick={() => window.print()} data-cursor="Imprimir">Imprimir <Printer /></Button></Magnetic>
       </>}
       bottomHref="#sobre-mi"
@@ -79,7 +80,7 @@ export default function CvPage() {
     <section className="contact-section section-pad no-print"><div className="section-wrap"><Reveal>
       <SectionHeading label="06 / CONTACTO" />
       <h2 style={{ fontSize: "clamp(44px, 15vw, 230px)" }}>¿Hablamos<span>?</span></h2>
-      <a className="contact-email" href="mailto:hola@casaiglesias.es">hola@casaiglesias.es <ArrowUpRight strokeWidth={1.2} /></a>
+      <a className="contact-email" href={`mailto:${EMAIL}`}>{EMAIL} <ArrowUpRight strokeWidth={1.2} /></a>
       <div className="contact-links"><Link to="/#reservar">Reservar una reunión <ArrowUpRight size={16} /></Link><a href={CV_PDF} target="_blank" rel="noopener noreferrer">Descargar PDF <ArrowUpRight size={16} /></a></div>
     </Reveal></div></section>
   </main>;

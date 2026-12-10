@@ -1,0 +1,1 @@
+var e=`hola@casaiglesias.es`,t=`34691886942`,n=`https://wa.me/${t}`,r=`https://www.instagram.com/casaiglesias.studio/`,i=`https://uaojfcqpdngoqpjrmttx.supabase.co`,a=`sb_publishable_ZB2XOPmn8io8Dd92r2JzLw_QlrTTI5q`;export{t as a,i,r as n,n as o,a as r,e as t};

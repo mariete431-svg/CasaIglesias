@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { HeroDepth, HeroTitle, Magnetic, Reveal } from "@/components/EditorialEffects";
 import { LANGS, LANG_NAMES, type Lang, loadLang, localize, stripLang, useLang, useLocalize, useT } from "@/i18n";
 import { reopenConsent } from "@/lib/consent";
+import { EMAIL, INSTAGRAM_URL, WHATSAPP_URL } from "@/config";
 
 function useNavigation() {
   const t = useT().chrome.nav;
@@ -163,9 +164,9 @@ export function SiteFooter() {
         <Link to={local("/cuestionario")}>{tr.contact.brief.replace(/^.*\?\s*/, "")}</Link>
       </nav>
       <nav aria-label={t.footerContact}><h2>{t.footerContact}</h2>
-        <a href="mailto:hola@casaiglesias.es">hola@casaiglesias.es</a>
-        <a href="https://wa.me/34691886942" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a href="https://www.instagram.com/casaiglesias.studio/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram</a>
         <span>Santa Cruz de Tenerife</span>
       </nav>
       <div><h2>{t.language}</h2><LanguageSwitcher compact /></div>

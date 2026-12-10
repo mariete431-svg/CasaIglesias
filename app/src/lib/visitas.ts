@@ -6,6 +6,7 @@
  *  la zona horaria, cuánto tiempo se queda en la página, hasta dónde baja y un número al azar guardado en este
  *  navegador para saber si la misma persona vuelve. Nunca nombre, correo ni IP. */
 import { getConsent } from "./consent";
+import { SUPABASE_KEY, SUPABASE_URL } from "@/config";
 
 const K_ID = "cv:id";   // número al azar de este navegador
 const K_YO = "cv:yo";   // "1" en los aparatos de Mario: sus visitas se apuntan aparte
@@ -80,8 +81,8 @@ let first = true;
 /* Tiempo en la página y hasta dónde baja (solo con permiso) */
 type Open = { uid: string; start: number; visible: number; since: number | null; scroll: number; sent: number };
 let open: Open | null = null;
-const SB_URL = "https://uaojfcqpdngoqpjrmttx.supabase.co";
-const SB_KEY = "sb_publishable_ZB2XOPmn8io8Dd92r2JzLw_QlrTTI5q";
+const SB_URL = SUPABASE_URL;
+const SB_KEY = SUPABASE_KEY;
 
 function randomId(len: number) {
   try { const a = new Uint8Array(len); crypto.getRandomValues(a); return Array.from(a, n => (n % 36).toString(36)).join(""); }

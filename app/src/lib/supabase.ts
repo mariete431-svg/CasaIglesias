@@ -1,10 +1,10 @@
 import { createClient } from "@supabase/supabase-js";
+import { SUPABASE_KEY, SUPABASE_URL } from "@/config";
 
-// Base de datos de Mario. La clave "publishable" es pública a propósito:
-// los datos están protegidos por las reglas (RLS) de la base de datos.
+// Base de datos de Mario (dirección y clave pública en src/config.ts).
 export const supabase = createClient(
-  "https://uaojfcqpdngoqpjrmttx.supabase.co",
-  "sb_publishable_ZB2XOPmn8io8Dd92r2JzLw_QlrTTI5q",
+  SUPABASE_URL,
+  SUPABASE_KEY,
 );
 
 /**
@@ -13,8 +13,8 @@ export const supabase = createClient(
  * así que con la sesión de Mario abierta devolverían una lista vacía.
  */
 export const publicClient = createClient(
-  "https://uaojfcqpdngoqpjrmttx.supabase.co",
-  "sb_publishable_ZB2XOPmn8io8Dd92r2JzLw_QlrTTI5q",
+  SUPABASE_URL,
+  SUPABASE_KEY,
   { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: "sb-publico" } },
 );
 

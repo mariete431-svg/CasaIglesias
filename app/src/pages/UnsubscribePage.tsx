@@ -4,11 +4,12 @@ import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHero, usePageTitle } from "@/components/SiteChrome";
 import { useLocalize, useT } from "@/i18n";
+import { SUPABASE_URL } from "@/config";
 
 /* Baja del boletín: el enlace del email trae ?t=<token>. Solo se da de baja al pulsar
    el botón (los antivirus de correo que abren los enlaces no dan de baja a nadie).
    Confirmar la suscripción (doble confirmación): el enlace trae ?c=<token> y funciona igual, con su botón. */
-const FN = "https://uaojfcqpdngoqpjrmttx.supabase.co/functions/v1/avisos";
+const FN = `${SUPABASE_URL}/functions/v1/avisos`;
 
 export default function UnsubscribePage() {
   const t = useT().unsub;
