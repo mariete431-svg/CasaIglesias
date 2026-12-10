@@ -26,7 +26,7 @@
   --ci-faint: color-mix(in oklab, var(--ci-cream) 50%, transparent);
   --ci-pad: clamp(20px, 4.4vw, 64px);
   --ci-ease: cubic-bezier(.22, 1, .36, 1);
-  --ci-disp: "Inter Tight", Inter, "Inter Fallback", system-ui, sans-serif;
+  --ci-disp: Inter, "Inter Fallback", system-ui, sans-serif;
   --ci-serif: "Cormorant Garamond", Georgia, serif;
 }
 html { scroll-padding-top: 80px; }

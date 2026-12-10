@@ -1,0 +1,57 @@
+# Comprobación automática de cada Pull Request — SOLO MIRA, no publica nada.
+#
+# Cada vez que se abre o se actualiza una PR hacia main, GitHub construye la web desde cero
+# (igual que «npm run build» en el Mac) y comprueba dos cosas:
+#   1. Que el código no tiene errores y la web se construye.
+#   2. Que la PR trae la web ya construida: si alguien cambió el código pero olvidó
+#      «npm run build», los archivos de la raíz no coinciden y la comprobación falla.
+# Si sale una cruz roja en la PR, NO se fusiona: hay que arreglarlo antes.
+name: Comprobar web
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: comprobar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # Historial completo: el sitemap usa la fecha del último cambio de cada página
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Instalar librerías
+        working-directory: app
+        run: npm ci --no-audit --no-fund
+
+      - name: Construir la web (comprobar código + generar páginas)
+        working-directory: app
+        run: npm run build
+
+      - name: ¿La PR trae la web construida?
+        run: |
+          # Al construir se borran las piezas de la versión anterior que se guardan a propósito
+          # en assets/ (para quien tenga la web abierta al publicar): esos borrados no cuentan.
+          CAMBIOS=$(git status --porcelain | grep -v '^ D assets/' || true)
+          if [ -n "$CAMBIOS" ]; then
+            echo "::error::La web construida no coincide con la PR. Ejecuta «npm run build» dentro de app/ y sube los archivos generados."
+            echo "$CAMBIOS"
+            exit 1
+          fi
+          echo "Todo en orden: el código funciona y la web construida está al día."

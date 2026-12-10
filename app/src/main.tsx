@@ -19,9 +19,6 @@ import "@fontsource/heebo/hebrew-400.css";
 import "@fontsource/heebo/hebrew-500.css";
 // Letra del logo de Casa Iglesias (solo para el logo)
 import "@fontsource/bodoni-moda/latin-500.css";
-// Letra de los titulares del diseño nuevo
-import "@fontsource/inter-tight/latin-500.css";
-import "@fontsource/inter-tight/latin-600.css";
 import "./styles.css";
 // Diseño editorial burdeos (diciembre 2026): va después para mandar sobre el anterior
 import "./casa.css";
