@@ -681,8 +681,6 @@ body { background: #F3ECDF; color: #2A1519; }
 
 .ci-plan-for { margin: -4px 0 0; font-size: 14px; line-height: 1.45; color: var(--ci-cream); }
 .ci-plan.is-featured .ci-plan-for { color: inherit; }
-.ci-launch { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0 0 34px; padding: 14px 18px; border: 1px dashed color-mix(in oklab, var(--ci-yellow) 55%, transparent); border-radius: 8px; font-size: 14px; color: var(--ci-soft); }
-.ci-launch strong { color: var(--ci-yellow); font-weight: 600; }
 .ci-more { grid-template-columns: repeat(3, 1fr); }
 
 .ci-contact-wa { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; margin: 30px 0 0; font-size: 15px; color: var(--ci-soft); }

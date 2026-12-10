@@ -110,8 +110,6 @@ export const it: Dict = {
     extrasLabel: "EXTRA", extras: ["Pagina aggiuntiva", "Versione in inglese", "Scheda Google Business", "Menù digitale con QR", "Kit recensioni con QR"],
     qrLabel: "QR PER IL TUO LOCALE", qrText: "Il menù sul cellulare, in più lingue, con prezzi che cambi senza ristampare. E un QR sul bancone perché i clienti ti lascino una recensione su Google con un tocco.",
     qrAsk: "Chiedi su WhatsApp", qrMsg: "Ciao Mario, mi interessa il QR per il mio locale.",
-    launchLabel: "LANCIO", launchStrong: "-30% per i miei primi 3 clienti",
-    launch: ", in cambio di una recensione e del permesso di mostrare il lavoro.",
   },
   band: {
     eyebrow: "IL TUO SITO, DA", hint: "Tocca quello che ti serve e guarda subito il prezzo.",

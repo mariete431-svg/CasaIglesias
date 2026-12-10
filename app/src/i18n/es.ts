@@ -111,8 +111,6 @@ export const es = {
     extrasLabel: "EXTRAS", extras: ["Página adicional", "Versión en inglés", "Ficha de Google Business", "Carta digital con QR", "Kit de reseñas con QR"],
     qrLabel: "QR PARA TU LOCAL", qrText: "La carta en el móvil, en varios idiomas y con precios que cambias sin reimprimir. Y un QR en el mostrador para que tus clientes te dejen reseña en Google de un toque.",
     qrAsk: "Pedir por WhatsApp", qrMsg: "Hola Mario, me interesa el QR para mi local.",
-    launchLabel: "LANZAMIENTO", launchStrong: "-30 % a mis 3 primeros clientes",
-    launch: ", a cambio de una opinión y permiso para enseñar su trabajo.",
   },
   band: {
     eyebrow: "TU WEB, DESDE", hint: "Toca lo que necesitas y mira el precio al momento.",
