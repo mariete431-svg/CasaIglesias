@@ -110,8 +110,6 @@ export const de: Dict = {
     extrasLabel: "EXTRAS", extras: ["Zusätzliche Seite", "Englische Version", "Google-Unternehmensprofil", "Digitale Speisekarte mit QR", "QR-Bewertungsset"],
     qrLabel: "QR FÜR DEIN LOKAL", qrText: "Die Speisekarte auf dem Handy, in mehreren Sprachen, mit Preisen, die du ohne Neudruck änderst. Dazu ein QR an der Theke, damit Kunden dich mit einem Tipp auf Google bewerten.",
     qrAsk: "Per WhatsApp anfragen", qrMsg: "Hallo Mario, ich interessiere mich für den QR für mein Lokal.",
-    launchLabel: "START-ANGEBOT", launchStrong: "−30 % für meine ersten 3 Kunden",
-    launch: " – im Gegenzug für eine Bewertung und die Erlaubnis, ihr Projekt zu zeigen.",
   },
   band: {
     eyebrow: "DEINE WEBSITE, AB", hint: "Tippe an, was du brauchst, und sieh sofort den Preis.",

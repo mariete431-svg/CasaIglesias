@@ -5,7 +5,8 @@
 export type Frase = { texto: string; fecha?: string };
 
 export const frases: Frase[] = [
-  { texto: "Un precio claro abre más puertas que una oferta complicada.", fecha: "2026-12-10" },
+  { texto: "La confianza se gana cumpliendo lo que prometes, no con ofertas de última hora.", fecha: "2026-12-10" },
+  { texto: "Un precio claro abre más puertas que una oferta complicada." },
   { texto: "Tu web se ve en muchos aparatos distintos: tiene que funcionar bien en todos." },
   { texto: "Una web seria no se mueve mientras la lees." },
   { texto: "Lo primero que ve tu cliente debe aparecer antes de que tenga tiempo de irse." },

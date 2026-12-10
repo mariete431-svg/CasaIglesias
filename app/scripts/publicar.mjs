@@ -210,7 +210,7 @@ function homeContent(lang) {
       <section id="precios">
         <p>${escape(p.label)}</p>${heading("h2", p)}
         <p>${escape(p.intro)}</p>
-        <p><strong>${escape(p.launchLabel)}</strong> · ${escape(p.launchStrong)}${escape(p.launch)}</p>${priceBlock(p.packages, PACK_PRICES.map(x => x.price), p)}
+        ${priceBlock(p.packages, PACK_PRICES.map(x => x.price), p)}
         <h3>${escape(p.brandTitle)} <em>${escape(p.brandTitleEm)}</em></h3>
         <p>${escape(p.brandIntro)}</p>${priceBlock(p.brandPackages, BRAND_PRICES, p)}
         <p><strong>${escape(p.maintenanceLabel)}</strong> · ${escape(p.maintenancePrice)} ${escape(p.maintenance)}</p>
@@ -568,7 +568,6 @@ ${p.brandPackages.map((x, i) => pack(x, BRAND_PRICES[i])).join("\n")}
 
 - Mantenimiento: ${p.maintenancePrice} ${p.maintenance}
 - Extras: ${p.extras.map((name, i) => `${name} (${euros(EXTRA_PRICES[i])})`).join(", ")}
-- Lanzamiento: ${p.launchStrong}${p.launch}
 
 ## Cómo trabaja
 

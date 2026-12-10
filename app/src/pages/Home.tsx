@@ -213,7 +213,6 @@ function Pricing({ label }: { label: string }) {
   return <section id="precios" className="ci-section"><div className="ci-wrap">
     <SectionHead label={label} />
     <Reveal><div className="ci-intro"><h2>{t.title1}<br /><em>{t.titleEm}</em></h2><p>{t.intro}</p></div></Reveal>
-    <Reveal><p className="ci-launch"><span className="eyebrow">{t.launchLabel}</span><span><strong>{t.launchStrong}</strong>{t.launch}</span></p></Reveal>
     <div className="ci-plans is-four">{packages.map(pack => <PriceCard key={pack.id} pack={pack} featured={pack.id === "reservas"} onQuote={setQuote} />)}</div>
     <Reveal><div className="ci-subhead"><h3>{t.brandTitle} <em>{t.brandTitleEm}</em></h3><p>{t.brandIntro}</p></div></Reveal>
     <div className="ci-plans">{brandPackages.map(pack => <PriceCard key={pack.id} pack={pack} onQuote={setQuote} />)}</div>
