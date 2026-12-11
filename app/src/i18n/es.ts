@@ -208,7 +208,7 @@ export const es = {
       { q: "No tengo textos ni fotos, ¿es un problema?", a: "No. Te ayudo a escribir los textos y te digo qué fotos hacen falta y cómo hacerlas con el móvil. Si no tienes, buscamos fotos de calidad que encajen con tu negocio." },
       { q: "¿Puedo hacer cambios en la web después?", a: "Sí. Cada paquete incluye rondas de cambios antes de publicar. Después, con el mantenimiento (15 €/mes) tienes hasta 30 minutos de cambios al mes, o te los presupuesto aparte." },
       { q: "¿La web será mía?", a: "Sí. La web, los textos y las fotos son tuyos. Si un día quieres llevártela a otro sitio, te doy todo lo necesario." },
-      { q: "¿Solo trabajas en Tenerife?", a: "Estoy en Santa Cruz de Tenerife, pero trabajo online con negocios de toda España. Las reuniones son por teléfono o videollamada." },
+      { q: "¿Solo trabajas en Tenerife?", a: "Estoy en Santa Cruz de Tenerife y trabajo con negocios de toda la isla, del norte al sur (La Laguna, Puerto de la Cruz, Adeje, Arona…), y online con toda España. Las reuniones son por teléfono o videollamada." },
       { q: "¿Qué es el sistema de reservas?", a: "Un calendario en tu web donde tus clientes eligen día y hora solos, a cualquier hora. Te llega un aviso por email con cada reserva y lo gestionas desde un panel privado." },
       { q: "Ya tengo web, ¿puedes mejorarla?", a: "Claro. Reserva una reunión, la miramos juntos y te digo qué cambiaría y cuánto costaría, sin compromiso." },
       { q: "¿En qué idiomas me atiendes?", a: "Hablo español e inglés. La web está traducida a varios idiomas, pero las reuniones son en español o en inglés." },

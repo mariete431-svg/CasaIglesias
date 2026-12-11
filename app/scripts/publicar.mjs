@@ -15,6 +15,8 @@ import { PF } from "../src/content/portfolio.ts";
 import { BRAND_PRICES, EXTRA_PRICES, MAINTENANCE_PRICE, PACK_PRICES, PROJECTS, euros } from "../src/content/portada.ts";
 // Datos de contacto y base de datos: un solo sitio (src/config.ts)
 import { EMAIL, INSTAGRAM_URL, SITE_URL, SUPABASE_URL, WHATSAPP } from "../src/config.ts";
+// Final de cada artículo (servicio relacionado + lecturas relacionadas): el mismo que enseña la web
+import { CIERRE_BOTONES, cierreBlog, relacionados } from "../src/content/cierreBlog.ts";
 import { execFileSync } from "node:child_process";
 
 const app = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -112,7 +114,7 @@ const studioJson = (lang, description) => {
   for (const node of g["@graph"]) {
     if (node["@type"] === "WebSite") Object.assign(node, { inLanguage: lang, url, description });
     if (node["@type"] === "ProfessionalService") Object.assign(node, {
-      description, email: EMAIL, telephone: `+${WHATSAPP}`, priceRange: "€€", areaServed: [{ "@type": "Place", name: "Tenerife" }, { "@type": "Place", name: "Islas Canarias" }],
+      description, email: EMAIL, telephone: `+${WHATSAPP}`, priceRange: "€€", areaServed: [{ "@type": "Place", name: "Tenerife" }, { "@type": "Place", name: "Islas Canarias" }, { "@type": "Country", name: "España" }],
       availableLanguage: ["es", "en", "it", "de", "fr", "he"],
       knowsAbout: ["Diseño web", "Desarrollo web", "Reservas online", "Identidad visual", "SEO local"],
       hasOfferCatalog: offerCatalog(lang, url),
@@ -457,11 +459,21 @@ for (const post of posts) {
     { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}blog/` },
     { "@type": "ListItem", position: 3, name: post.title, item: `${SITE}${route}/` },
   ] };
+  const cierre = cierreBlog(post);
   const content = `<article class="seo-fallback is-article">
       <p><a href="${BASE}blog/">BLOG</a> · ${day(post.date)}</p>
       <h1>${escape(post.title)}</h1>
       <p>${escape(post.summary)}</p>
       ${post.html}
+      <aside>
+        <h2>${escape(cierre.title)}</h2>
+        <p>${escape(cierre.text)}</p>
+        <p><a href="${BASE}#precios">${CIERRE_BOTONES.prices}</a> · <a href="${escape(cierre.whatsapp)}">${CIERRE_BOTONES.whatsapp}</a></p>
+      </aside>
+      <nav aria-label="${CIERRE_BOTONES.related}">
+        <p>${CIERRE_BOTONES.related}</p>
+        <ul>${relacionados(post, posts).map(r => `<li><a href="${BASE}blog/${r.slug}/">${escape(r.title)}</a></li>`).join("")}</ul>
+      </nav>
       <p>Mario Iglesias · Escrito con ayuda de IA (Claude).</p>
     </article>`;
   writeFileSync(join(folder, "index.html"), pageHtml(route, { title: post.title.length > 44 ? post.title : `${post.title} — Casa Iglesias`, description: post.summary, index: true, jsonLd: `[${jsonLd},${JSON.stringify(crumbs)}]`, content, ogType: "article" }));

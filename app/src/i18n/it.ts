@@ -207,7 +207,7 @@ export const it: Dict = {
       { q: "Non ho testi né foto, è un problema?", a: "No. Ti aiuto a scrivere i testi e ti dico quali foto servono e come farle con il cellulare. Se non ne hai, cerchiamo foto di qualità adatte alla tua attività." },
       { q: "Posso modificare il sito in seguito?", a: "Sì. Ogni pacchetto include giri di modifiche prima della pubblicazione. Dopo, con la manutenzione (15 €/mese) hai fino a 30 minuti di modifiche al mese, oppure te le preventivo a parte." },
       { q: "Il sito sarà mio?", a: "Sì. Il sito, i testi e le foto sono tuoi. Se un giorno vuoi spostarlo altrove, ti do tutto il necessario." },
-      { q: "Lavori solo a Tenerife?", a: "Sono a Santa Cruz de Tenerife, ma lavoro online con attività di tutta la Spagna. Gli incontri sono al telefono o in videochiamata." },
+      { q: "Lavori solo a Tenerife?", a: "Sono a Santa Cruz de Tenerife e lavoro con attività di tutta l'isola, da nord a sud (La Laguna, Puerto de la Cruz, Adeje, Arona…), e online con tutta la Spagna. Gli incontri sono al telefono o in videochiamata." },
       { q: "Cos'è il sistema di prenotazioni?", a: "Un calendario sul tuo sito in cui i clienti scelgono da soli giorno e ora, a qualsiasi ora. Ricevi un'email per ogni prenotazione e gestisci tutto da un pannello privato." },
       { q: "Ho già un sito, puoi migliorarlo?", a: "Certo. Prenota una call, lo guardiamo insieme e ti dico cosa cambierei e quanto costerebbe, senza impegno." },
       { q: "In che lingue mi segui?", a: "Parlo spagnolo e inglese. Il sito è tradotto in varie lingue, ma gli incontri si svolgono in spagnolo o in inglese." },

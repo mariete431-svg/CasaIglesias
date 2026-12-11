@@ -1,7 +1,7 @@
 import { useMemo, type MouseEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import { marked } from "marked";
 import DOMPurify from "dompurify";
 import { Reveal, useMotionPreference } from "@/components/EditorialEffects";
@@ -9,6 +9,7 @@ import { usePageTitle } from "@/components/SiteChrome";
 import { formatPostDate, isoDay, posts } from "@/lib/blog";
 import NotFound from "@/pages/NotFound";
 import { EMAIL } from "@/config";
+import { CIERRE_BOTONES, cierreBlog, relacionados } from "@/content/cierreBlog";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -25,11 +26,14 @@ export default function BlogPostPage() {
   const html = useMemo(() => post ? toHtml(post.body) : "", [post]);
   const navigate = useNavigate();
   const reduced = useMotionPreference();
-  usePageTitle(post ? `${post.title} — Casa Iglesias` : "Artículo no encontrado — Casa Iglesias");
+  // Igual que en el HTML publicado: los títulos largos no llevan « — Casa Iglesias» (Google los cortaría)
+  usePageTitle(post ? (post.title.length > 44 ? post.title : `${post.title} — Casa Iglesias`) : "Artículo no encontrado — Casa Iglesias");
   if (!post) return <NotFound />;
 
   const newer = posts[index - 1];
   const older = posts[index + 1];
+  const cierre = cierreBlog(post);
+  const related = relacionados(post, posts);
 
   // Los enlaces internos del artículo cambian de página sin recargar la web
   const onArticleClick = (event: MouseEvent<HTMLDivElement>) => {
@@ -56,6 +60,21 @@ export default function BlogPostPage() {
 
       <div className="section-wrap">
         <div className="post-body" onClick={onArticleClick} dangerouslySetInnerHTML={{ __html: html }} />
+
+        <aside className="post-cta" aria-labelledby="post-cta-title">
+          <p className="post-cta-eyebrow">{cierre.eyebrow}</p>
+          <h2 id="post-cta-title">{cierre.title}</h2>
+          <p>{cierre.text}</p>
+          <p className="post-cta-actions">
+            <Link to="/#precios" className="ci-btn is-dark">{CIERRE_BOTONES.prices} <ArrowRight /></Link>
+            <a href={cierre.whatsapp} className="ci-btn is-outline" target="_blank" rel="noopener noreferrer"><MessageCircle /> {CIERRE_BOTONES.whatsapp} <ArrowUpRight /></a>
+          </p>
+        </aside>
+
+        {related.length > 0 && <nav className="post-related" aria-label={CIERRE_BOTONES.related}>
+          <p className="post-related-title">{CIERRE_BOTONES.related}</p>
+          <ul>{related.map(r => <li key={r.slug}><Link to={`/blog/${r.slug}/`}>{r.title}</Link></li>)}</ul>
+        </nav>}
 
         <Reveal><footer className="post-footer">
           <p className="post-signature">Mario Iglesias · Escrito con ayuda de IA (Claude). ¿Dudas o sugerencias? <a href={`mailto:${EMAIL}`}>Escríbeme</a>.</p>
