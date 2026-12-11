@@ -632,6 +632,25 @@ body { background: #F3ECDF; color: #2A1519; }
 @media (hover: hover) { #pagina .post-nav-link:hover { background: #E9DDCB; border-color: #E9DDCB; } }
 .post-header .hero-eyebrow > time, .post-meta-min { white-space: nowrap; }
 
+/* Final del artículo (11/12/2026): el servicio que resuelve lo que cuenta el artículo y tres lecturas relacionadas.
+   Mismo estilo que las páginas interiores: marfil, burdeos y sin amarillo. */
+.post-cta { max-width: 700px; margin-top: 48px; padding: clamp(26px, 4vw, 40px); border-radius: 6px; background: #E9DDCB; color: #2A1519; }
+.post-cta-eyebrow { font: 500 10.5px/1.5 Inter, "Inter Fallback", sans-serif; letter-spacing: .19em; color: #5E1624; margin: 0 0 14px; }
+#pagina .post-cta h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.1; margin: 0 0 12px; color: #2A1519; }
+.post-cta p { margin: 0; font-size: 16px; line-height: 1.7; }
+.post-cta .post-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.post-cta .ci-btn.is-dark:hover { background: #3A0D16; }
+.post-cta .ci-btn.is-outline { border-color: #5E162466; color: #5E1624; background: transparent; }
+.post-cta .ci-btn.is-outline:hover { border-color: #5E1624; background: #F3ECDF; }
+.post-related { max-width: 700px; margin-top: 40px; }
+.post-related-title { font: 500 11px/1.5 Inter, "Inter Fallback", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #5E1624; margin: 0 0 10px; }
+.post-related ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid #2A15191f; }
+.post-related li { border-bottom: 1px solid #2A15191f; }
+.post-related a { display: block; padding: 14px 0; font-size: 17px; line-height: 1.4; color: #2A1519; text-decoration: none; }
+.post-related a:hover, .post-related a:focus-visible { color: #5E1624; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 560px) { .post-cta .post-cta-actions .ci-btn { flex: 1 1 100%; white-space: normal; text-align: center; } }
+@media (prefers-reduced-motion: reduce) { .post-cta .ci-btn:hover { transform: none; } }
+
 /* Zonas de toque de al menos 24 px (WCAG 2.5.8): casillas, menú en hebreo y enlaces sueltos */
 .consent-row input { width: 24px; height: 24px; flex: 0 0 24px; }
 .desktop-nav .nav-link { min-width: 24px; justify-content: center; text-align: center; }

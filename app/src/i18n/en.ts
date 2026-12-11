@@ -207,7 +207,7 @@ export const en: Dict = {
       { q: "I don't have copy or photos. Is that a problem?", a: "Not at all. I help you write the copy and tell you which photos are needed and how to take them with your phone. If you have none, we find quality photos that suit your business." },
       { q: "Can I make changes to the website later?", a: "Yes. Every package includes rounds of changes before publishing. Afterwards, with maintenance (€15/month) you get up to 30 minutes of changes a month, or I quote them separately." },
       { q: "Will the website be mine?", a: "Yes. The website, the copy and the photos are yours. If one day you want to move it elsewhere, I'll give you everything you need." },
-      { q: "Do you only work in Tenerife?", a: "I'm based in Santa Cruz de Tenerife, but I work online with businesses all over Spain. Meetings are by phone or video call." },
+      { q: "Do you only work in Tenerife?", a: "I'm based in Santa Cruz de Tenerife and work with businesses all over the island, from north to south (La Laguna, Puerto de la Cruz, Adeje, Arona…), and online with all of Spain. Meetings are by phone or video call." },
       { q: "What is the booking system?", a: "A calendar on your website where your customers choose a day and time themselves, at any hour. You get an email for every booking and manage everything from a private dashboard." },
       { q: "I already have a website. Can you improve it?", a: "Of course. Book a call, we'll look at it together and I'll tell you what I'd change and how much it would cost, no strings attached." },
       { q: "Which languages do you speak?", a: "I speak Spanish and English. The website is translated into several languages, but meetings are held in Spanish or English." },

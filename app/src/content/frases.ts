@@ -5,7 +5,8 @@
 export type Frase = { texto: string; fecha?: string };
 
 export const frases: Frase[] = [
-  { texto: "Una web ligera se entiende antes y carga antes: quitar lo que sobra también es diseñar.", fecha: "2026-12-10" },
+  { texto: "Un buen consejo abre la conversación; un paso claro la convierte en cliente.", fecha: "2026-12-11" },
+  { texto: "Una web ligera se entiende antes y carga antes: quitar lo que sobra también es diseñar." },
   { texto: "Que tus clientes te encuentren igual en la web, en Google y en WhatsApp genera confianza." },
   { texto: "Revisar antes de publicar ahorra más disgustos que arreglar después." },
   { texto: "Quien conoce su isla sabe lo que buscan sus clientes: cuéntalo en tu web." },
